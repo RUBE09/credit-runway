@@ -1920,6 +1920,29 @@ tr[data-platform].is-linked td{background:var(--row-hover)}
 .section-fold:not([open])>summary h2{color:var(--muted)}
 .section-fold:not([open])>summary .fold-toggle{opacity:.8}
 @media(prefers-reduced-motion:reduce){.section-fold>.fold-body{animation:none}}
+/* ---- 背景装饰：极光 / 顶部光晕 / 颗粒噪点（纯 CSS，无脚本、无 canvas） ----
+   与 .wrap 的 z-index 配对，装饰层恒在内容之下；亮色主题与打印直接关闭。 */
+.bg-fx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:layout paint}
+.bg-fx .topglow{position:absolute;left:50%;top:-40vh;width:96vw;height:70vh;transform:translateX(-50%);
+  filter:blur(80px);background:radial-gradient(ellipse at center,rgba(109,90,240,.34),transparent 68%)}
+.bg-fx .aurora{position:absolute;inset:-20%;filter:blur(96px);opacity:.55}
+.bg-fx .aurora span{position:absolute;display:block;border-radius:50%}
+.bg-fx .a1{width:54vw;height:54vw;left:-10vw;top:-16vw;
+  background:radial-gradient(circle,rgba(139,92,246,.85),transparent 62%);
+  animation:bgdrift 26s ease-in-out infinite}
+.bg-fx .a2{width:48vw;height:48vw;right:-8vw;top:4vw;
+  background:radial-gradient(circle,rgba(34,211,238,.62),transparent 62%);
+  animation:bgdrift 32s ease-in-out infinite reverse}
+.bg-fx .a3{width:42vw;height:42vw;left:30vw;bottom:-16vw;
+  background:radial-gradient(circle,rgba(59,130,246,.7),transparent 62%);
+  animation:bgdrift 38s ease-in-out infinite}
+@keyframes bgdrift{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(4vw,3vw,0) scale(1.12)}}
+body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.022;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{position:relative;z-index:1}
+:root[data-theme="light"] .bg-fx,:root[data-theme="light"] body:after{display:none}
+@media print{.bg-fx,body:after{display:none!important}}
+@media(prefers-reduced-motion:reduce){.bg-fx .aurora span{animation:none!important}}
 """
 
     html_doc = """<!doctype html>
@@ -1932,6 +1955,10 @@ tr[data-platform].is-linked td{background:var(--row-hover)}
 <script>try{{var _q=location.search.match(/[?&]theme=(light|dark|auto)/);var _t=_q?_q[1]:localStorage.getItem('signin-stack-theme');if(_t!=='light'&&_t!=='dark'){{_t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}}document.documentElement.setAttribute('data-theme',_t);}}catch(e){{}}</script>
 </head>
 <body>
+<div class="bg-fx" aria-hidden="true">
+  <div class="topglow"></div>
+  <div class="aurora"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
+</div>
 <div class="wrap">
   <div class="hero">
     <div class="brand">
