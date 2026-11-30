@@ -579,7 +579,7 @@ def platform_balance_grid(daily):
         if first_value > 0:
             delta_text += "（%+.0f%%）" % (delta / first_value * 100.0)
         cells.append(
-            '<div class="pbal" style="--accent:%s">'
+            '<div class="pbal" style="--accent:%s" data-platform="%s">'
             '<div class="pbal-head"><span class="pbal-dot"></span>'
             '<span class="pbal-name">%s</span><b>%s</b></div>'
             '<svg viewBox="0 0 %d %d" role="img" aria-label="%s 余额走势">'
@@ -588,7 +588,8 @@ def platform_balance_grid(daily):
             '<circle cx="%.1f" cy="%.1f" r="2.2" fill="%s"/></svg>'
             '<div class="pbal-foot">30 天 <span style="color:%s">%s</span></div>'
             '</div>' % (
-                platform["accent"], esc(platform["name"]), esc(fmt_num(last_value)),
+                platform["accent"], esc(platform["name"]), esc(platform["name"]),
+                esc(fmt_num(last_value)),
                 width, height, esc(platform["name"]), path,
                 platform["accent"], last_x, last_y, platform["accent"],
                 tone, esc(delta_text)))
@@ -794,7 +795,7 @@ def card_html(platform, health):
         log_result = "今日已签 · 无轮换" if "refresh=unknown" in str(log_result) or "refresh=no" in str(log_result) else "今日已签"
     log_detail = log.get("Detail") or ("无日志（silent 模式）" if log.get("Status") == "INFO" else "")
     return """
-<article class="card status-{status}" style="--accent:{accent}">
+<article class="card status-{status}" style="--accent:{accent}" data-platform="{name}">
   <div class="card-top">
     <div>
       <div class="platform">{name}</div>
@@ -854,6 +855,9 @@ HINT_SHORT = {
 }
 
 
+EXPIRY_LABELS = {"e3": "3天到期", "e7": "7天到期", "e15": "15天到期", "e30": "30天到期"}
+
+
 def expiry_cells(items):
     """Render the 3/7/15/30-day expiry cells; zero values stay muted."""
     out = []
@@ -863,7 +867,8 @@ def expiry_cells(items):
         except (TypeError, ValueError):
             empty = True
         cls = "num %s%s" % (kind, " is-zero" if empty else "")
-        out.append('<td class="%s">%s</td>' % (cls, fmt_num(value)))
+        out.append('<td class="%s" data-label="%s">%s</td>'
+                   % (cls, EXPIRY_LABELS.get(kind, ""), fmt_num(value)))
     return "".join(out)
 
 
@@ -1009,21 +1014,25 @@ def runway_section(health):
     for row in rows:
         if row.get("status") == "unavailable":
             body.append(
-                '<tr class="muted"><td><b>%s</b></td>'
-                '<td class="mini-empty">—</td>'
-                '<td class="num">—</td><td class="num">—</td>'
+                '<tr class="muted" data-platform="%s"><td data-label="平台"><b>%s</b></td>'
+                '<td class="mini-empty" data-label="跑道">—</td>'
+                '<td class="num" data-label="日均">—</td>'
+                '<td class="num" data-label="余额">—</td>'
                 '<td class="num e3 is-zero">—</td><td class="num e7 is-zero">—</td>'
                 '<td class="num e15 is-zero">—</td><td class="num e30 is-zero">—</td>'
-                '<td class="runway-hint muted">未查</td></tr>' % esc(row.get("platform")))
+                '<td class="runway-hint muted" data-label="提示">未查</td></tr>'
+                % (esc(row.get("platform")), esc(row.get("platform"))))
             continue
         burn_text = ("无样本" if row.get("burn_source") == "none"
                      else fmt_num(row.get("daily_burn")))
         body.append(
-            '<tr><td><b>%s</b></td>'
-            '<td>%s</td>'
-            '<td class="num">%s</td><td class="num">%s</td>'
+            '<tr data-platform="%s"><td data-label="平台"><b>%s</b></td>'
+            '<td data-label="跑道">%s</td>'
+            '<td class="num" data-label="日均">%s</td>'
+            '<td class="num" data-label="余额">%s</td>'
             '%s'
-            '<td class="runway-hint %s" title="%s">%s</td></tr>' % (
+            '<td class="runway-hint %s" title="%s" data-label="提示">%s</td></tr>' % (
+                esc(row.get("platform")),
                 esc(row.get("platform")),
                 mini_runway(row),
                 burn_text,
@@ -1039,10 +1048,10 @@ def runway_section(health):
                 esc(runway_hint_short(row)),
             ))
     total_row = (
-        '<tr class="total-row"><td><b>合计</b></td>'
+        '<tr class="total-row"><td data-label="平台"><b>合计</b></td>'
         '<td class="mini-empty">—</td>'
         '<td class="num">—</td>'
-        '<td class="num">%s</td>'
+        '<td class="num" data-label="余额">%s</td>'
         '%s'
         '<td class="runway-hint muted">—</td></tr>' % (
             fmt_num(total),
@@ -1212,7 +1221,7 @@ def expiry_detail_section(health):
         if unknown > 0:
             foot.append("日期未知 %s" % fmt_num(unknown))
         cards.append("""
-<article class="exp-card" style="--accent:%s">
+<article class="exp-card" style="--accent:%s" data-platform="%s">
   <div class="exp-head">
     <div class="exp-title"><span class="exp-dot"></span><b>%s</b><small>%d 个到期日</small></div>
     <div class="exp-total"><b>%s</b><small>35 天内到期</small></div>
@@ -1221,7 +1230,7 @@ def expiry_detail_section(health):
   <div class="exp-chart">%s</div>
   %s
 </article>""" % (
-            platform["accent"], esc(platform["name"]), len(buckets),
+            platform["accent"], esc(platform["name"]), esc(platform["name"]), len(buckets),
             esc(fmt_num(total35)), "".join(chips),
             expiry_bars_svg(buckets, platform["name"]),
             ('<div class="exp-foot">%s</div>' % "".join(
@@ -1563,6 +1572,100 @@ if(window.matchMedia){
   });
   window.addEventListener('scroll',hide,{passive:true});
 })();
+(function(){
+  var linked=document.querySelectorAll('[data-platform]');
+  function mark(name,on){
+    for(var i=0;i<linked.length;i++){
+      if(linked[i].getAttribute('data-platform')===name){linked[i].classList.toggle('is-linked',on);}
+    }
+  }
+  document.addEventListener('mouseover',function(e){
+    var t=e.target.closest?e.target.closest('[data-platform]'):null;
+    if(t){mark(t.getAttribute('data-platform'),true);}
+  },true);
+  document.addEventListener('mouseout',function(e){
+    var t=e.target.closest?e.target.closest('[data-platform]'):null;
+    if(t){mark(t.getAttribute('data-platform'),false);}
+  },true);
+
+  var nav=document.querySelector('.section-nav');
+  if(nav){
+    var anchors=nav.querySelectorAll('a'), items=[], i;
+    for(i=0;i<anchors.length;i++){
+      var sec=document.getElementById(anchors[i].getAttribute('href').slice(1));
+      if(sec){items.push({link:anchors[i],el:sec});}
+    }
+    function setActive(id){
+      for(var k=0;k<items.length;k++){
+        items[k].link.classList.toggle('is-active',items[k].el.id===id);
+      }
+    }
+    if('IntersectionObserver' in window&&items.length){
+      var pending=false;
+      var updateActive=function(){
+        pending=false;
+        var y=(window.scrollY||document.documentElement.scrollTop||0)+150;
+        var cur=null;
+        for(var k=0;k<items.length;k++){
+          var el=items[k].el;
+          var top=el.getBoundingClientRect().top+(window.scrollY||0);
+          if(top<=y){cur=el.id;}
+        }
+        if(!cur&&items.length){cur=items[0].el.id;}
+        setActive(cur);
+      };
+      var schedule=function(){
+        if(pending){return;}
+        pending=true;
+        if(window.requestAnimationFrame){window.requestAnimationFrame(updateActive);}
+        else{setTimeout(updateActive,60);}
+      };
+      window.addEventListener('scroll',schedule,{passive:true});
+      window.addEventListener('resize',schedule,{passive:true});
+      updateActive();
+    }
+
+    var top=document.createElement('button');
+    top.type='button';
+    top.className='to-top';
+    top.setAttribute('aria-label','返回顶部');
+    top.textContent='↑';
+    document.body.appendChild(top);
+    top.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+    var onScroll=function(){
+      var y=window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0;
+      top.classList.toggle('is-on',y>420);
+    };
+    window.addEventListener('scroll',onScroll,{passive:true});
+    onScroll();
+  }
+
+  var FOLD_KEY='signin-stack-folds';
+  function foldState(){try{return JSON.parse(localStorage.getItem(FOLD_KEY)||'{}');}catch(e){return {};}}
+  var folds=document.querySelectorAll('details[id], details.diag'), saved=foldState();
+  for(var f=0;f<folds.length;f++){
+    var key=folds[f].id||('diag'+f);
+    folds[f].setAttribute('data-fold',key);
+    if(Object.prototype.hasOwnProperty.call(saved,key)){folds[f].open=!!saved[key];}
+    folds[f].addEventListener('toggle',function(){
+      var state=foldState();
+      state[this.getAttribute('data-fold')]=this.open;
+      try{localStorage.setItem(FOLD_KEY,JSON.stringify(state));}catch(e){}
+    });
+  }
+
+  var jump=document.querySelector('.pill[data-jump]');
+  if(jump){
+    jump.addEventListener('click',function(){
+      var target=document.querySelector(this.getAttribute('data-jump'));
+      if(!target){return;}
+      target.scrollIntoView({behavior:'smooth',block:'center'});
+      target.classList.remove('flash');
+      void target.offsetWidth;
+      target.classList.add('flash');
+    });
+  }
+})();
 </script>"""
     def _column_varies(key):
         """True when the column carries information for at least one row."""
@@ -1635,6 +1738,8 @@ if(window.matchMedia){
                  if online_total else "本次未查询在线额度；仅使用本地离线数据")
     mode_note += "；本页为生成时快照，刷新请重新运行“签到健康检查”"
     overall_class = STATUS_CLASS.get(overall, "info")
+    jump_attr = (' data-jump="#issues" role="button" tabindex="0"'
+                 if overall in ("WARN", "FAIL") else "")
     overall_text = {"OK": "全部正常", "WARN": "有提醒", "FAIL": "有异常"}.get(overall, overall)
 
     css = """
@@ -1706,6 +1811,40 @@ html{scroll-behavior:smooth}body{background:var(--page-bg);-webkit-font-smoothin
 :root{--tip-bg:rgba(15,23,42,.96);--tip-text:#e5e7eb;--tip-line:rgba(148,163,184,.24)}
 :root[data-theme="light"]{--tip-bg:#ffffff;--tip-text:#111827;--tip-line:rgba(15,23,42,.14)}
 """
+    css += """
+/* ---- 导航 / 联动 / 返回顶部 ---- */
+.section-nav a.is-active{color:var(--text);background:rgba(148,163,184,.16)}
+[data-platform].is-linked{outline:1px solid color-mix(in srgb,var(--accent,var(--blue)),transparent 40%);outline-offset:2px}
+tr[data-platform].is-linked td{background:var(--row-hover)}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:60;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--pill-bg);color:var(--muted);font-size:16px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:var(--shadow-1)}
+.to-top.is-on{display:flex}
+.to-top:hover{color:var(--text);border-color:var(--line-strong)}
+.pill[data-jump]{cursor:pointer}
+.flash{animation:spotflash 1.1s ease 1}
+@keyframes spotflash{0%,100%{background:transparent}35%{background:rgba(96,165,250,.16)}}
+/* ---- 移动端：跑道表卡片化（纯 CSS，不改 DOM 结构） ---- */
+@media(max-width:640px){
+  .runway-table{display:block;min-width:0;width:100%;font-size:var(--fs-base)}
+  .runway-table thead{display:none}
+  .runway-table tbody{display:block}
+  .runway-table tr{display:block;border:1px solid var(--line);border-radius:var(--r-4);padding:var(--sp-3) var(--sp-4);margin-bottom:var(--sp-3);background:var(--inset-bg-quiet)}
+  .runway-table td{display:grid;grid-template-columns:72px minmax(0,1fr);gap:var(--sp-3);align-items:center;border:0;padding:3px 0;white-space:normal;text-align:right}
+  .runway-table td:before{content:attr(data-label);color:var(--muted);font-weight:600;font-size:var(--fs-sm);text-align:left}
+  .runway-table tr.total-row{background:var(--row-hover)}
+  .runway-table .total-row td{background:none}
+}
+/* ---- 打印：强制亮色、去掉交互元素、避免卡片被切断 ---- */
+@media print{
+  .section-nav,.theme-switch,.to-top,.diag,.footer,.chart-tip{display:none!important}
+  .card,.chart-card,.exp-card,.window,.qstat,.panel,.mini,.today-usage,.expiry-group{break-inside:avoid;page-break-inside:avoid;box-shadow:none}
+  .wrap{max-width:none;padding:0}
+  .card:hover{transform:none}
+  .chart-card svg rect.tip-target{opacity:1!important}
+  a{text-decoration:none;color:inherit}
+}
+"""
+    # 打印时强制亮色令牌（复用亮色主题定义，避免第三份拷贝）
+    css += "@media print{" + _light_rules.replace(':root[data-theme="light"]', ':root') + "}"
 
     html_doc = """<!doctype html>
 <html lang="zh-CN">
@@ -1733,7 +1872,7 @@ html{scroll-behavior:smooth}body{background:var(--page-bg);-webkit-font-smoothin
           <button type="button" data-theme-set="light" aria-pressed="false">亮</button>
           <button type="button" data-theme-set="dark" aria-pressed="false">暗</button>
         </div>
-        <div class="pill {overall_class}"><span class="dot"></span>{overall_text}</div>
+        <div class="pill {overall_class}"{jump_attr}><span class="dot"></span>{overall_text}</div>
       </div>
       <div class="sub hero-time">{mode} · {generated}</div>
       <div class="sub hero-note">{mode_note}</div>
@@ -1803,6 +1942,7 @@ html{scroll-behavior:smooth}body{background:var(--page-bg);-webkit-font-smoothin
 </html>""".format(
         css=css,
         overall_class=overall_class,
+        jump_attr=jump_attr,
         overall_text=esc(overall_text),
         mode=mode,
         generated=esc(generated),
