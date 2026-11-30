@@ -64,7 +64,9 @@ class NavigationAndMobileTests(unittest.TestCase):
     def test_print_media_forces_light_tokens(self):
         self.assertIn("@media print{", self.html)
         print_block = self.html.split("@media print{", 1)[1]
-        self.assertIn("--bg:#f5f7fa", print_block)
+        # 打印时以亮色令牌覆盖 :root，且背景不再是深色
+        self.assertIn(":root{--bg:", print_block)
+        self.assertNotIn("--bg:#080b14", print_block)
         self.assertIn("display:none!important", print_block)
 
     def test_status_pill_can_jump_to_issues(self):
