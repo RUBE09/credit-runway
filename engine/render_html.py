@@ -1956,7 +1956,37 @@ tr[data-platform].is-linked td{background:var(--row-hover)}
 body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.022;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 .wrap{position:relative;z-index:1}
-:root[data-theme="light"] .bg-fx,:root[data-theme="light"] body:after{display:none}
+/* 亮色主题：参考 macOS 壁纸的柔和多色渐变——珊瑚 / 天蓝 / 薰衣草三层晕染，
+   外加一层斜向高光，亮度保持在 0.93 以上，白色卡片与深色正文的对比不受影响。 */
+:root[data-theme="light"] .bg-fx{
+  background:
+    radial-gradient(56% 54% at 2% -6%,rgba(255,166,132,.52),transparent 68%),
+    radial-gradient(52% 50% at 98% -8%,rgba(118,178,255,.48),transparent 68%),
+    radial-gradient(58% 56% at 82% 104%,rgba(158,140,255,.42),transparent 70%),
+    radial-gradient(48% 46% at -2% 98%,rgba(120,222,206,.34),transparent 72%),
+    linear-gradient(152deg,#fff4ec 0%,#ffedf2 20%,#f2f5ff 44%,#eef2ff 62%,#f6efff 82%,#fff7f0 100%)}
+:root[data-theme="light"] .bg-fx:after{content:"";position:absolute;left:-25%;top:-45%;width:150%;height:95%;
+  background:linear-gradient(102deg,transparent 32%,rgba(255,255,255,.7) 50%,transparent 68%);
+  filter:blur(60px);transform:rotate(-7deg)}
+:root[data-theme="light"] .bg-fx .topglow{
+  background:radial-gradient(ellipse at center,rgba(255,198,150,.5),transparent 70%)}
+:root[data-theme="light"] .bg-fx .aurora{opacity:.9;filter:blur(112px)}
+:root[data-theme="light"] .bg-fx .a1{
+  background:radial-gradient(circle,rgba(255,132,104,.62),transparent 60%)}
+:root[data-theme="light"] .bg-fx .a2{
+  background:radial-gradient(circle,rgba(104,168,255,.58),transparent 60%)}
+:root[data-theme="light"] .bg-fx .a3{
+  background:radial-gradient(circle,rgba(156,136,255,.58),transparent 60%)}
+:root[data-theme="light"] body:after{opacity:.012}
+@media(max-width:640px){
+  /* 窄屏下四角晕染会被裁掉，改为纵向分层，保证冷暖三段都看得见 */
+  :root[data-theme="light"] .bg-fx{
+    background:
+      radial-gradient(92% 34% at 8% -6%,rgba(255,166,132,.50),transparent 70%),
+      radial-gradient(90% 34% at 96% 18%,rgba(118,178,255,.44),transparent 72%),
+      radial-gradient(96% 36% at 78% 102%,rgba(158,140,255,.40),transparent 74%),
+      linear-gradient(160deg,#fff4ec 0%,#f5f2ff 52%,#f7f0ff 100%)}
+}
 @media print{.bg-fx,body:after{display:none!important}}
 @media(prefers-reduced-motion:reduce){.bg-fx .aurora span{animation:none!important}}
 """
