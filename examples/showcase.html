@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>签到栈 · 旗舰演示版</title>
+<style>
+:root{
+  --ink:#eef3ff;
+  --muted:#93a1bf;
+  --accent:#60a5fa;
+  --ok:#34d399;
+  --warn:#fbbf24;
+  --bad:#fb7185;
+  --glass:rgba(255,255,255,.05);
+  --glass-line:rgba(255,255,255,.12);
+  --r-lg:22px;
+  --r-md:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:#04060d;color:var(--ink);
+  font-family:"Inter","SF Pro Text","PingFang SC",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+body:after{
+  content:"";position:fixed;inset:0;z-index:70;pointer-events:none;opacity:.028;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.topglow{position:fixed;left:50%;top:-40vh;width:96vw;height:70vh;transform:translateX(-50%);
+  z-index:0;pointer-events:none;filter:blur(80px);
+  background:radial-gradient(ellipse at center,rgba(109,90,240,.42),transparent 68%)}
+.progress{position:fixed;left:0;top:0;height:2px;width:0;z-index:80;
+  background:linear-gradient(90deg,#34d399,#60a5fa,#a78bfa);
+  box-shadow:0 0 16px rgba(96,165,250,.9);transition:width .12s linear}
+.aurora{position:fixed;inset:-20%;z-index:0;pointer-events:none;filter:blur(96px);opacity:.72}
+.aurora span{position:absolute;display:block;border-radius:50%}
+.aurora .a1{width:54vw;height:54vw;left:-10vw;top:-16vw;background:radial-gradient(circle,rgba(139,92,246,.9),transparent 62%);animation:drift 26s ease-in-out infinite}
+.aurora .a2{width:48vw;height:48vw;right:-8vw;top:4vw;background:radial-gradient(circle,rgba(34,211,238,.72),transparent 62%);animation:drift 32s ease-in-out infinite reverse}
+.aurora .a3{width:42vw;height:42vw;left:30vw;bottom:-16vw;background:radial-gradient(circle,rgba(59,130,246,.8),transparent 62%);animation:drift 38s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(4vw,3vw,0) scale(1.12)}}
+
+.dotnav{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:65;
+  display:flex;flex-direction:column;gap:16px;align-items:flex-end}
+.dotnav a{display:flex;align-items:center;gap:10px;text-decoration:none;color:#b9c6e6;
+  font-size:11px;letter-spacing:.08em;opacity:.85;transition:opacity .3s,color .3s}
+.dotnav a span{padding:3px 9px;border-radius:999px;white-space:nowrap;
+  border:1px solid transparent;background:transparent;
+  opacity:0;transform:translateX(6px);
+  transition:opacity .25s,transform .25s,background .25s,border-color .25s}
+.dotnav a i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35);
+  transition:transform .3s,background .3s,box-shadow .3s}
+.dotnav a.on{opacity:1;color:#dbe6ff}
+.dotnav a.on i{background:#7dd3fc;transform:scale(1.5);box-shadow:0 0 14px #38bdf8}
+.dotnav a:hover{opacity:1}
+.dotnav a:hover span,.dotnav a:focus-visible span{opacity:1;transform:none;background:rgba(9,14,26,.92);
+  border-color:var(--glass-line)}
+.dotnav a:focus-visible{outline:2px solid #7dd3fc;outline-offset:4px;border-radius:999px}
+
+.wrap{position:relative;z-index:1;max-width:1380px;margin:0 auto;padding:52px 30px 100px}
+
+/* ---------- hero ---------- */
+.hero{padding:40px 0 10px;position:relative;isolation:isolate}
+.hero>*{position:relative;z-index:2}
+.orb{position:absolute;left:-6%;top:-30%;width:min(520px,92vw);height:min(520px,92vw);border-radius:50%;
+  background:radial-gradient(circle,rgba(96,165,250,.3),rgba(139,92,246,.14) 45%,transparent 68%);
+  filter:blur(50px);z-index:0;animation:breathe 12s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.14);opacity:1}}
+.horizon{position:absolute;left:0;right:0;bottom:-120px;height:420px;z-index:0;
+  perspective:560px;overflow:hidden;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 24%,#000 66%,transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0%,#000 24%,#000 66%,transparent 100%)}
+.hgrid{position:absolute;inset:36% -50% -60%;
+  background-image:linear-gradient(rgba(96,165,250,.55) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(96,165,250,.55) 1px,transparent 1px);
+  background-size:64px 64px;transform:rotateX(76deg);transform-origin:bottom center;opacity:.42}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
+  border:1px solid var(--glass-line);background:var(--glass);backdrop-filter:blur(12px);
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 12px var(--ok);display:block}
+h1.title{
+  margin:22px 0 12px;font-size:clamp(40px,6.4vw,82px);line-height:1.02;letter-spacing:-.04em;font-weight:800;
+  background:linear-gradient(100deg,#ffffff 0%,#c7d2fe 38%,#67e8f9 68%,#a78bfa 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+h1.title span{display:inline-block;opacity:0;transform:translateY(28px) rotate(2deg);
+  transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+h1.title span.lit{opacity:1;transform:none}
+.lede{max-width:670px;color:var(--muted);font-size:15px;line-height:1.78}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.meta-chip{
+  padding:8px 14px;border-radius:999px;font-size:12.5px;color:var(--muted);
+  border:1px solid var(--glass-line);background:var(--glass);backdrop-filter:blur(10px);
+}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:40px 0 0}
+.kpi{padding:24px 22px;border-radius:var(--r-lg);border:1px solid var(--glass-line);
+  background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.018));
+  backdrop-filter:blur(18px) saturate(140%);position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;inset:0 auto auto 0;width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent)}
+.kpi .k{font-size:12px;color:var(--muted);letter-spacing:.06em}
+.kpi .v{margin-top:10px;font-size:36px;font-weight:800;letter-spacing:-.035em;
+  font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff,#b9c6e6);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.kpi .s{margin-top:6px;font-size:11.5px;color:var(--muted)}
+
+/* ---------- 通用区块 ---------- */
+section{margin-top:76px;scroll-margin-top:40px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:24px}
+.sec-head h2{margin:0;font-size:23px;letter-spacing:-.01em}
+.sec-head .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--glass-line),transparent)}
+.sec-head .idx{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;
+  padding:2px 8px;border:1px solid var(--glass-line);border-radius:999px}
+
+/* ---------- 平台卡 ---------- */
+.grid-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(236px,1fr));gap:18px}
+.pcard{
+  position:relative;padding:22px 20px 18px;border-radius:var(--r-lg);
+  border:1px solid var(--glass-line);
+  background:linear-gradient(165deg,rgba(255,255,255,.08),rgba(255,255,255,.015));
+  backdrop-filter:blur(20px) saturate(150%);
+  transform-style:preserve-3d;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s;
+  overflow:hidden;
+}
+.pcard:hover{border-color:color-mix(in srgb,var(--accent) 55%,transparent);
+  box-shadow:0 26px 60px -22px color-mix(in srgb,var(--accent) 70%,transparent)}
+.pcard-glow{position:absolute;inset:-46% -20% auto;height:190px;pointer-events:none;
+  background:radial-gradient(circle at 50% 0%,color-mix(in srgb,var(--accent) 62%,transparent),transparent 70%);
+  opacity:.42;filter:blur(26px)}
+.pcard-head{display:flex;align-items:center;gap:9px;position:relative}
+.pcard-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 14px var(--accent)}
+.pcard-head h3{margin:0;font-size:14.5px;font-weight:650;letter-spacing:.01em}
+.chip{margin-left:auto;font-size:11px;padding:3px 9px;border-radius:999px;
+  border:1px solid rgba(52,211,153,.35);color:#6ee7b7;background:rgba(52,211,153,.1)}
+.chip.warn{border-color:rgba(251,191,36,.35);color:#fcd34d;background:rgba(251,191,36,.1)}
+.pcard-value{margin-top:18px;font-size:42px;font-weight:800;letter-spacing:-.05em;
+  font-variant-numeric:tabular-nums;line-height:1}
+.pcard-caption{margin-top:6px;font-size:11.5px;color:var(--muted)}
+.pcard-spark{margin-top:14px;height:44px}
+.spark{display:block;width:100%;height:44px;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--accent) 45%,transparent))}
+.pcard-track{margin-top:14px;height:5px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.pcard-track span{display:block;height:100%;border-radius:999px;
+  background:var(--accent);
+  background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 45%,transparent),var(--accent));
+  box-shadow:0 0 16px color-mix(in srgb,var(--accent) 70%,transparent);
+  width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.pcard-foot{display:flex;justify-content:space-between;gap:10px;margin-top:14px;
+  font-size:11px;color:var(--muted)}
+.pcard-expire{color:#fcd34d}
+.pcard-packs{white-space:nowrap}
+
+/* ---------- 跑道环 ---------- */
+.rings{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:48px 20px;padding:0 9px}
+.ring{
+  position:relative;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(from -90deg,var(--tone) var(--deg),rgba(255,255,255,.065) 0);
+  filter:drop-shadow(0 0 24px color-mix(in srgb,var(--tone) 42%,transparent));
+}
+.ring:after{content:"";position:absolute;inset:9px;border-radius:50%;background:#070b15;
+  border:1px solid rgba(255,255,255,.07)}
+.ring-ticks{position:absolute;inset:-9px;border-radius:50%;pointer-events:none;
+  background:repeating-conic-gradient(from -90deg,rgba(255,255,255,.24) 0 .6deg,transparent .6deg 6deg);
+  -webkit-mask:radial-gradient(circle,transparent 62%,#000 63%,#000 68%,transparent 69%);
+  mask:radial-gradient(circle,transparent 62%,#000 63%,#000 68%,transparent 69%);
+  opacity:.5}
+.ring-hole{position:relative;z-index:1;text-align:center}
+.ring-hole b{display:block;font-size:31px;font-weight:800;letter-spacing:-.04em;
+  font-variant-numeric:tabular-nums}
+.ring-hole small{font-size:11px;color:var(--muted)}
+.ring-name{position:absolute;bottom:-26px;left:0;right:0;text-align:center;
+  font-size:11.5px;color:var(--muted)}
+
+/* ---------- 面板 ---------- */
+.panel{padding:26px;border-radius:var(--r-lg);border:1px solid var(--glass-line);
+  background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.012));
+  backdrop-filter:blur(18px);position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;inset:0 0 auto;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.32),transparent)}
+
+/* ---------- 趋势 ---------- */
+.trend-wrap{position:relative;height:300px}
+.tplot{position:relative;height:100%}
+.trend{display:block;width:100%;height:100%;overflow:visible}
+.trend-line{stroke-dasharray:3000;stroke-dashoffset:3000;animation:draw 2.4s .25s cubic-bezier(.3,.7,.3,1) forwards;
+  filter:drop-shadow(0 0 12px rgba(96,165,250,.65))}
+.trend-area{opacity:0;animation:fade 1.6s 1s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+.tgrid{position:absolute;inset:0;pointer-events:none}
+.tgrid i{position:absolute;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,rgba(255,255,255,.09),rgba(255,255,255,.03))}
+.tgrid i:nth-child(1){top:12%}
+.tgrid i:nth-child(2){top:34%}
+.tgrid i:nth-child(3){top:56%}
+.tgrid i:nth-child(4){top:78%}
+.tdot{position:absolute;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;
+  background:#7dd3fc;box-shadow:0 0 0 3px rgba(125,211,252,.22),0 0 22px #38bdf8}
+.tdot:after{content:"";position:absolute;inset:-9px;border-radius:50%;
+  border:1px solid rgba(125,211,252,.55);animation:pulse 2.6s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+.tdot b{position:absolute;right:16px;top:-20px;font-size:12px;font-weight:700;
+  white-space:nowrap;color:#e8f1ff;font-variant-numeric:tabular-nums}
+.tx{display:flex;justify-content:space-between;margin-top:8px;font-size:11.5px;color:var(--muted)}
+
+/* ---------- 雷达 ---------- */
+.radar-panel{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:26px;align-items:center}
+.radar-box{display:flex;flex-direction:column;align-items:center;gap:16px}
+.radar{width:520px;max-width:100%;height:auto;flex:none}
+.radar-shape{opacity:0;transform:scale(.55);transform-origin:210px 210px;
+  transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in .radar-shape{opacity:1;transform:none}
+.radar-legend{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;
+  font-size:12.5px;color:var(--muted)}
+.radar-legend span{display:flex;align-items:center;gap:9px}
+.radar-legend i{width:9px;height:9px;border-radius:3px;display:block}
+.axis-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.axis-list li{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;
+  border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03);font-size:12.5px}
+.axis-k{color:var(--muted);min-width:56px}
+.axis-list i{width:7px;height:7px;border-radius:50%;flex:none}
+.axis-list b{font-size:15px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.axis-list em{margin-left:auto;font-style:normal;color:var(--muted);font-size:11.5px}
+.radar-note{margin-top:12px;font-size:11.5px;color:var(--muted);text-align:center}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+
+/* ---------- 额度地形 ---------- */
+.city-wrap{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:26px;align-items:center}
+.city{overflow:hidden}
+.city-svg{display:block;width:100%;height:auto}
+.cbar{opacity:0;transform:translateY(26px);
+  transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1);
+  transition-delay:calc(var(--i) * 70ms)}
+.reveal.in .cbar{opacity:1;transform:none}
+.reveal.in .cbar:hover{transform:translateY(-14px)}
+.cbar .cfront{transition:filter .3s}
+.cbar:hover .cfront{filter:brightness(1.2)}
+.city-legend{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.city-legend li{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.city-legend i{width:9px;height:9px;border-radius:3px;flex:none}
+.city-legend span{min-width:96px}
+.city-legend b{margin-left:auto;color:var(--ink);font-variant-numeric:tabular-nums;font-size:13.5px}
+
+/* ---------- 到期 ---------- */
+.expiry-wrap{display:grid;grid-template-columns:280px 1fr;gap:40px;align-items:center}
+.donut{width:230px;height:230px;border-radius:50%;background:conic-gradient(from -90deg, #34d399 0.00% 9.24%, #a78bfa 9.24% 32.96%, #60a5fa 32.96% 57.36%, #fb923c 57.36% 75.91%, #fb7185 75.91% 100.00%);
+  position:relative;filter:drop-shadow(0 0 40px rgba(124,58,237,.35))}
+.donut:after{content:"";position:absolute;inset:36px;border-radius:50%;background:#070b15;
+  border:1px solid rgba(255,255,255,.07)}
+.donut-hole{position:absolute;inset:0;display:grid;place-items:center;z-index:1;text-align:center}
+.donut-hole b{display:block;font-size:28px;font-weight:800;letter-spacing:-.03em}
+.donut-hole small{font-size:11px;color:var(--muted)}
+.exp-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.exp-list li{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted);
+  padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.055)}
+.exp-list li:last-child{border-bottom:0;padding-bottom:0}
+.exp-list i{width:9px;height:9px;border-radius:3px;flex:none}
+.exp-list b{color:var(--ink);font-weight:600;min-width:110px}
+.exp-list span{margin-left:auto;font-variant-numeric:tabular-nums}
+
+/* ---------- 页脚 ---------- */
+footer{margin-top:90px;padding-top:26px;border-top:1px solid var(--glass-line);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-size:12px;color:var(--muted)}
+
+/* ---------- 入场 ---------- */
+.reveal{opacity:0;transform:translateY(28px);
+  transition:opacity .85s cubic-bezier(.2,.8,.2,1),transform .85s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:1100px){
+  .radar-panel{grid-template-columns:1fr}
+  .city-wrap{grid-template-columns:1fr}
+  .dotnav{display:none}
+}
+@media(max-width:900px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .expiry-wrap{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .exp-list{width:100%}
+  .exp-list b{min-width:0}
+}
+@media(max-width:560px){
+  .wrap{padding:34px 18px 60px}
+  .kpis{grid-template-columns:1fr}
+  .pcard-value{font-size:36px}
+}
+@media(max-width:700px){
+  /* 窄屏下等距柱体缩得太小，数值交给右侧图例，避免 SVG 文字糊成一团 */
+  .cval{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+  .radar-shape{opacity:1;transform:none}
+  .cbar{opacity:1;transform:none}
+  .trend-line{stroke-dashoffset:0}
+  .trend-area{opacity:1}
+}
+@media print{
+  .reveal{opacity:1;transform:none}
+  .cbar{opacity:1;transform:none}
+  .trend-line{stroke-dashoffset:0}
+  .trend-area{opacity:1}
+  .dotnav,.progress{display:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="topglow"></div>
+<div class="aurora"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
+
+<nav class="dotnav" id="dotnav" aria-label="页面章节导航">
+  <a href="#top"><i></i><span>概览</span></a>
+  <a href="#s1"><i></i><span>平台矩阵</span></a>
+  <a href="#s2"><i></i><span>消耗跑道</span></a>
+  <a href="#s3"><i></i><span>能力矩阵</span></a>
+  <a href="#s4"><i></i><span>余额轨迹</span></a>
+  <a href="#s5"><i></i><span>到期分布</span></a>
+  <a href="#s6"><i></i><span>额度地形</span></a>
+</nav>
+
+<div class="wrap" id="top">
+  <header class="hero">
+    <div class="orb"></div>
+    <div class="horizon"><div class="hgrid"></div></div>
+    <div class="eyebrow"><i></i>Live snapshot · 2026-12-01 01:13</div>
+    <h1 class="title" data-split>签到栈 · 健康与额度</h1>
+    <p class="lede">
+      五个 AI 平台的额度、跑道与到期，被压进一张自包含的页面里。
+      下面每一个数字都来自本机真实快照，没有任何外部脚本或网络请求。
+    </p>
+    <div class="hero-meta">
+      <span class="meta-chip">5 / 5 平台在线</span>
+      <span class="meta-chip">总余额 20,092.95</span>
+      <span class="meta-chip">最短跑道 17 天</span>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi reveal"><div class="k">总余额</div>
+        <div class="v" data-count="20092.95" data-digits="2">20,092.95</div>
+        <div class="s">五个平台合计</div></div>
+      <div class="kpi reveal"><div class="k">在线平台</div>
+        <div class="v" data-count="5" data-digits="0">5</div>
+        <div class="s">共 5 个</div></div>
+      <div class="kpi reveal"><div class="k">最短跑道</div>
+        <div class="v" data-count="17" data-digits="0">17</div>
+        <div class="s">按近 7 天日均消耗</div></div>
+      <div class="kpi reveal"><div class="k">存量价值</div>
+        <div class="v" style="font-size:28px">¥354 – 391</div>
+        <div class="s">按套餐单价估算</div></div>
+    </div>
+  </header>
+
+  <section id="s1" aria-labelledby="sec-1">
+    <div class="sec-head reveal"><span class="idx">01</span><h2 id="sec-1">平台矩阵</h2><div class="rule"></div></div>
+    <div class="grid-cards">
+      <article class="pcard reveal" style="--accent:#34d399;--delay:0ms" data-tilt>
+        <div class="pcard-glow"></div>
+        <header class="pcard-head">
+          <span class="pcard-dot"></span>
+          <h3>WorkBuddy</h3>
+          <span class="chip ok">在线</span>
+        </header>
+        <div class="pcard-value" data-count="1100.04" data-digits="2">1,100.04</div>
+        <div class="pcard-caption">剩余额度</div>
+        <div class="pcard-spark"><svg class="spark" viewBox="0 0 200 44" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="sp0" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#34d399" stop-opacity=".38"/><stop offset="100%" stop-color="#34d399" stop-opacity="0"/></linearGradient></defs><polygon points="4.0,44 4.0,40.0 18.8,39.4 33.5,39.0 48.3,38.8 63.1,40.0 77.8,39.2 92.6,37.3 107.4,36.1 122.2,25.7 136.9,40.0 151.7,35.9 166.5,38.1 181.2,4.0 196.0,40.0 196.0,44" fill="url(#sp0)"/><polyline points="4.0,40.0 18.8,39.4 33.5,39.0 48.3,38.8 63.1,40.0 77.8,39.2 92.6,37.3 107.4,36.1 122.2,25.7 136.9,40.0 151.7,35.9 166.5,38.1 181.2,4.0 196.0,40.0" fill="none" stroke="#34d399" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+        <div class="pcard-track"><span data-w="95.2%"></span></div>
+        <div class="pcard-foot">
+          <span class="pcard-expire">还有 25 天到期 44.04</span>
+          <span class="pcard-packs">14 个活跃包</span>
+        </div>
+      </article>
+      <article class="pcard reveal" style="--accent:#a78bfa;--delay:90ms" data-tilt>
+        <div class="pcard-glow"></div>
+        <header class="pcard-head">
+          <span class="pcard-dot"></span>
+          <h3>Qoder CN</h3>
+          <span class="chip ok">在线</span>
+        </header>
+        <div class="pcard-value" data-count="1692.00" data-digits="2">1,692</div>
+        <div class="pcard-caption">剩余额度</div>
+        <div class="pcard-spark"><svg class="spark" viewBox="0 0 200 44" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="sp1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a78bfa" stop-opacity=".38"/><stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/></linearGradient></defs><polygon points="4.0,44 4.0,40.0 18.8,40.0 33.5,40.0 48.3,40.0 63.1,40.0 77.8,40.0 92.6,40.0 107.4,40.0 122.2,40.0 136.9,40.0 151.7,40.0 166.5,40.0 181.2,40.0 196.0,40.0 196.0,44" fill="url(#sp1)"/><polyline points="4.0,40.0 18.8,40.0 33.5,40.0 48.3,40.0 63.1,40.0 77.8,40.0 92.6,40.0 107.4,40.0 122.2,40.0 136.9,40.0 151.7,40.0 166.5,40.0 181.2,40.0 196.0,40.0" fill="none" stroke="#a78bfa" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+        <div class="pcard-track"><span data-w="99.5%"></span></div>
+        <div class="pcard-foot">
+          <span class="pcard-expire">还有 2 天到期 92</span>
+          <span class="pcard-packs">18 个活跃包</span>
+        </div>
+      </article>
+      <article class="pcard reveal" style="--accent:#60a5fa;--delay:180ms" data-tilt>
+        <div class="pcard-glow"></div>
+        <header class="pcard-head">
+          <span class="pcard-dot"></span>
+          <h3>Qoder Intl</h3>
+          <span class="chip ok">在线</span>
+        </header>
+        <div class="pcard-value" data-count="1680.00" data-digits="2">1,680</div>
+        <div class="pcard-caption">剩余额度</div>
+        <div class="pcard-spark"><svg class="spark" viewBox="0 0 200 44" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="sp2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#60a5fa" stop-opacity=".38"/><stop offset="100%" stop-color="#60a5fa" stop-opacity="0"/></linearGradient></defs><polygon points="4.0,44 4.0,40.0 18.8,36.1 33.5,36.1 48.3,36.1 63.1,40.0 77.8,21.5 92.6,11.2 107.4,22.7 122.2,40.0 136.9,40.0 151.7,4.0 166.5,22.7 181.2,14.2 196.0,19.8 196.0,44" fill="url(#sp2)"/><polyline points="4.0,40.0 18.8,36.1 33.5,36.1 48.3,36.1 63.1,40.0 77.8,21.5 92.6,11.2 107.4,22.7 122.2,40.0 136.9,40.0 151.7,4.0 166.5,22.7 181.2,14.2 196.0,19.8" fill="none" stroke="#60a5fa" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+        <div class="pcard-track"><span data-w="98.8%"></span></div>
+        <div class="pcard-foot">
+          <span class="pcard-expire">还有 0 天到期 80</span>
+          <span class="pcard-packs">18 个活跃包</span>
+        </div>
+      </article>
+      <article class="pcard reveal" style="--accent:#fb923c;--delay:270ms" data-tilt>
+        <div class="pcard-glow"></div>
+        <header class="pcard-head">
+          <span class="pcard-dot"></span>
+          <h3>MiniMax Code</h3>
+          <span class="chip ok">在线</span>
+        </header>
+        <div class="pcard-value" data-count="11000.00" data-digits="2">11,000</div>
+        <div class="pcard-caption">剩余额度</div>
+        <div class="pcard-spark"><svg class="spark" viewBox="0 0 200 44" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="sp3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fb923c" stop-opacity=".38"/><stop offset="100%" stop-color="#fb923c" stop-opacity="0"/></linearGradient></defs><polygon points="4.0,44 4.0,40.0 18.8,40.0 33.5,21.1 48.3,40.0 63.1,40.0 77.8,40.0 92.6,40.0 107.4,40.0 122.2,9.1 136.9,40.0 151.7,40.0 166.5,40.0 181.2,40.0 196.0,4.0 196.0,44" fill="url(#sp3)"/><polyline points="4.0,40.0 18.8,40.0 33.5,21.1 48.3,40.0 63.1,40.0 77.8,40.0 92.6,40.0 107.4,40.0 122.2,9.1 136.9,40.0 151.7,40.0 166.5,40.0 181.2,40.0 196.0,4.0" fill="none" stroke="#fb923c" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+        <div class="pcard-track"><span data-w="100.0%"></span></div>
+        <div class="pcard-foot">
+          <span class="pcard-expire">还有 10 天到期 400</span>
+          <span class="pcard-packs">20 个活跃包</span>
+        </div>
+      </article>
+      <article class="pcard reveal" style="--accent:#fb7185;--delay:360ms" data-tilt>
+        <div class="pcard-glow"></div>
+        <header class="pcard-head">
+          <span class="pcard-dot"></span>
+          <h3>Trae CN</h3>
+          <span class="chip ok">在线</span>
+        </header>
+        <div class="pcard-value" data-count="4620.91" data-digits="2">4,620.91</div>
+        <div class="pcard-caption">剩余额度</div>
+        <div class="pcard-spark"><svg class="spark" viewBox="0 0 200 44" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="sp4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fb7185" stop-opacity=".38"/><stop offset="100%" stop-color="#fb7185" stop-opacity="0"/></linearGradient></defs><polygon points="4.0,44 4.0,40.0 18.8,40.0 33.5,40.0 48.3,33.9 63.1,40.0 77.8,40.0 92.6,31.0 107.4,33.1 122.2,29.0 136.9,40.0 151.7,40.0 166.5,40.0 181.2,4.0 196.0,19.5 196.0,44" fill="url(#sp4)"/><polyline points="4.0,40.0 18.8,40.0 33.5,40.0 48.3,33.9 63.1,40.0 77.8,40.0 92.6,31.0 107.4,33.1 122.2,29.0 136.9,40.0 151.7,40.0 166.5,40.0 181.2,4.0 196.0,19.5" fill="none" stroke="#fb7185" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+        <div class="pcard-track"><span data-w="98.3%"></span></div>
+        <div class="pcard-foot">
+          <span class="pcard-expire">还有 1 天到期 420.91</span>
+          <span class="pcard-packs">34 个活跃包</span>
+        </div>
+      </article></div>
+  </section>
+
+  <section id="s2" aria-labelledby="sec-2">
+    <div class="sec-head reveal"><span class="idx">02</span><h2 id="sec-2">消耗跑道</h2><div class="rule"></div></div>
+    <div class="rings">
+      <div class="ring reveal" style="--accent:#34d399;--deg:360.0deg;--tone:#34d399">
+        <div class="ring-ticks"></div>
+        <div class="ring-hole">
+          <b>348</b><small>天</small>
+        </div>
+        <span class="ring-name">WorkBuddy</span>
+      </div>
+      <div class="ring reveal" style="--accent:#a78bfa;--deg:308.6deg;--tone:#34d399">
+        <div class="ring-ticks"></div>
+        <div class="ring-hole">
+          <b>30</b><small>天</small>
+        </div>
+        <span class="ring-name">Qoder CN</span>
+      </div>
+      <div class="ring reveal" style="--accent:#60a5fa;--deg:177.9deg;--tone:#34d399">
+        <div class="ring-ticks"></div>
+        <div class="ring-hole">
+          <b>17</b><small>天</small>
+        </div>
+        <span class="ring-name">Qoder Intl</span>
+      </div>
+      <div class="ring reveal" style="--accent:#fb923c;--deg:306.5deg;--tone:#34d399">
+        <div class="ring-ticks"></div>
+        <div class="ring-hole">
+          <b>30</b><small>天</small>
+        </div>
+        <span class="ring-name">MiniMax Code</span>
+      </div>
+      <div class="ring reveal" style="--accent:#fb7185;--deg:316.8deg;--tone:#34d399">
+        <div class="ring-ticks"></div>
+        <div class="ring-hole">
+          <b>31</b><small>天</small>
+        </div>
+        <span class="ring-name">Trae CN</span>
+      </div></div>
+  </section>
+
+  <section id="s3" aria-labelledby="sec-3">
+    <div class="sec-head reveal"><span class="idx">03</span><h2 id="sec-3">能力矩阵</h2><div class="rule"></div></div>
+    <div class="panel reveal radar-panel">
+      <div class="radar-box">
+        <svg class="radar" viewBox="0 0 460 420" role="img" aria-label="五个平台在余额、跑道、活跃包、到期充裕四个维度的对比雷达图"><polygon points="210.0,178.0 242.0,210.0 210.0,242.0 178.0,210.0" fill="none" stroke="rgba(255,255,255,0.07)"/><polygon points="210.0,146.0 274.0,210.0 210.0,274.0 146.0,210.0" fill="none" stroke="rgba(255,255,255,0.08)"/><polygon points="210.0,114.0 306.0,210.0 210.0,306.0 114.0,210.0" fill="none" stroke="rgba(255,255,255,0.10)"/><polygon points="210.0,82.0 338.0,210.0 210.0,338.0 82.0,210.0" fill="none" stroke="rgba(255,255,255,0.11)"/><line x1="210.0" y1="210.0" x2="210.0" y2="82.0" stroke="rgba(255,255,255,.07)"/><line x1="210.0" y1="210.0" x2="338.0" y2="210.0" stroke="rgba(255,255,255,.07)"/><line x1="210.0" y1="210.0" x2="210.0" y2="338.0" stroke="rgba(255,255,255,.07)"/><line x1="210.0" y1="210.0" x2="82.0" y2="210.0" stroke="rgba(255,255,255,.07)"/><polygon class="radar-shape" points="210.0,187.0 338.0,210.0 210.0,233.0 82.0,210.0" fill="#34d399" fill-opacity=".1" stroke="#34d399" stroke-width="2" stroke-linejoin="round"/><polygon class="radar-shape" points="210.0,134.5 285.5,210.0 210.0,259.3 134.5,210.0" fill="#a78bfa" fill-opacity=".1" stroke="#a78bfa" stroke-width="2" stroke-linejoin="round"/><polygon class="radar-shape" points="210.0,160.7 233.0,210.0 210.0,285.5 187.0,210.0" fill="#60a5fa" fill-opacity=".1" stroke="#60a5fa" stroke-width="2" stroke-linejoin="round"/><polygon class="radar-shape" points="210.0,82.0 259.3,210.0 210.0,311.8 108.2,210.0" fill="#fb923c" fill-opacity=".1" stroke="#fb923c" stroke-width="2" stroke-linejoin="round"/><polygon class="radar-shape" points="210.0,108.2 311.8,210.0 210.0,338.0 160.7,210.0" fill="#fb7185" fill-opacity=".1" stroke="#fb7185" stroke-width="2" stroke-linejoin="round"/><text x="210.0" y="58.0" text-anchor="middle" fill="#a9b6d4" font-size="13" letter-spacing=".06em">余额</text><text x="366.0" y="214.0" text-anchor="start" fill="#a9b6d4" font-size="13" letter-spacing=".06em">跑道</text><text x="210.0" y="370.0" text-anchor="middle" fill="#a9b6d4" font-size="13" letter-spacing=".06em">活跃包</text><text x="54.0" y="214.0" text-anchor="end" fill="#a9b6d4" font-size="13" letter-spacing=".06em">到期充裕</text></svg>
+        <div class="radar-legend"><span><i style="background:#34d399"></i>WorkBuddy</span><span><i style="background:#a78bfa"></i>Qoder CN</span><span><i style="background:#60a5fa"></i>Qoder Intl</span><span><i style="background:#fb923c"></i>MiniMax Code</span><span><i style="background:#fb7185"></i>Trae CN</span></div>
+        <div class="radar-note">四维已在平台间归一化，仅用于横向对比</div>
+      </div>
+      <ul class="axis-list"><li><span class="axis-k">余额</span><i style="background:#fb923c;box-shadow:0 0 12px #fb923c"></i><b>11,000</b><em>MiniMax Code</em></li><li><span class="axis-k">跑道</span><i style="background:#34d399;box-shadow:0 0 12px #34d399"></i><b>348 天</b><em>WorkBuddy</em></li><li><span class="axis-k">活跃包</span><i style="background:#fb7185;box-shadow:0 0 12px #fb7185"></i><b>34 个</b><em>Trae CN</em></li><li><span class="axis-k">到期充裕</span><i style="background:#34d399;box-shadow:0 0 12px #34d399"></i><b>25 天</b><em>WorkBuddy</em></li></ul>
+    </div>
+  </section>
+
+  <section id="s4" aria-labelledby="sec-4">
+    <div class="sec-head reveal"><span class="idx">04</span><h2 id="sec-4">余额轨迹</h2><div class="rule"></div></div>
+    <div class="panel reveal">
+      <div class="trend-wrap">
+        <div class="tplot">
+          <div class="tgrid"><i></i><i></i><i></i><i></i></div>
+          
+      <svg class="trend" viewBox="0 0 1320 300" preserveAspectRatio="none"
+           role="img" aria-label="最近三十天总余额走势">
+        <defs>
+          <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#34d399"/>
+            <stop offset="55%" stop-color="#60a5fa"/>
+            <stop offset="100%" stop-color="#a78bfa"/>
+          </linearGradient>
+          <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#60a5fa" stop-opacity=".38"/>
+            <stop offset="100%" stop-color="#60a5fa" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <polygon class="trend-area" points="160.3,276 160.3,270.0 203.8,245.2 247.2,241.9 290.7,227.8 334.1,208.8 377.6,198.6 421.0,216.1 464.5,206.9 551.4,189.9 594.8,172.1 638.3,157.7 681.7,137.2 768.6,111.1 812.1,94.4 855.5,83.9 899.0,72.5 942.4,61.6 985.9,75.5 1029.3,32.6 1072.8,51.9 1159.7,33.4 1203.1,30.0 1246.6,115.9 1290.0,99.1 1290.0,276" fill="url(#areaGrad)"/>
+        <polyline class="trend-line" points="160.3,270.0 203.8,245.2 247.2,241.9 290.7,227.8 334.1,208.8 377.6,198.6 421.0,216.1 464.5,206.9 551.4,189.9 594.8,172.1 638.3,157.7 681.7,137.2 768.6,111.1 812.1,94.4 855.5,83.9 899.0,72.5 942.4,61.6 985.9,75.5 1029.3,32.6 1072.8,51.9 1159.7,33.4 1203.1,30.0 1246.6,115.9 1290.0,99.1" fill="none"
+                  stroke="url(#lineGrad)" stroke-width="2.4"
+                  vector-effect="non-scaling-stroke"
+                  stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+          <div class="tdot" style="left:97.73%;top:33.03%"><b>20,093</b></div>
+        </div>
+      </div>
+      <div class="tx"><span>2026-11-02</span><span>2026-12-01</span></div>
+    </div>
+  </section>
+
+  <section id="s5" aria-labelledby="sec-5">
+    <div class="sec-head reveal"><span class="idx">05</span><h2 id="sec-5">到期分布</h2><div class="rule"></div></div>
+    <div class="panel reveal expiry-wrap">
+      <div class="donut"><div class="donut-hole"><b>5</b><small>个平台</small></div></div>
+      <ul class="exp-list"><li><i style="background:#34d399;box-shadow:0 0 10px #34d399"></i><b>WorkBuddy</b><span>25 天后 · 1,100.04</span></li><li><i style="background:#a78bfa;box-shadow:0 0 10px #a78bfa"></i><b>Qoder CN</b><span>2 天后 · 1,692</span></li><li><i style="background:#60a5fa;box-shadow:0 0 10px #60a5fa"></i><b>Qoder Intl</b><span>0 天后 · 1,680</span></li><li><i style="background:#fb923c;box-shadow:0 0 10px #fb923c"></i><b>MiniMax Code</b><span>10 天后 · 11,000</span></li><li><i style="background:#fb7185;box-shadow:0 0 10px #fb7185"></i><b>Trae CN</b><span>1 天后 · 4,620.91</span></li></ul>
+    </div>
+  </section>
+
+  <section id="s6" aria-labelledby="sec-6">
+    <div class="sec-head reveal"><span class="idx">06</span><h2 id="sec-6">额度地形</h2><div class="rule"></div></div>
+    <div class="panel reveal city-wrap">
+      <div class="city"><svg class="city-svg" viewBox="0 0 1200 430" preserveAspectRatio="xMidYMid meet" role="img" aria-label="五个平台剩余额度的等距柱状对比"><defs><linearGradient id="cg0" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#34d399" stop-opacity=".95"/><stop offset="100%" stop-color="#34d399" stop-opacity=".28"/></linearGradient><linearGradient id="cg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a78bfa" stop-opacity=".95"/><stop offset="100%" stop-color="#a78bfa" stop-opacity=".28"/></linearGradient><linearGradient id="cg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#60a5fa" stop-opacity=".95"/><stop offset="100%" stop-color="#60a5fa" stop-opacity=".28"/></linearGradient><linearGradient id="cg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fb923c" stop-opacity=".95"/><stop offset="100%" stop-color="#fb923c" stop-opacity=".28"/></linearGradient><linearGradient id="cg4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fb7185" stop-opacity=".95"/><stop offset="100%" stop-color="#fb7185" stop-opacity=".28"/></linearGradient></defs><line x1="44.0" y1="378.0" x2="1080.0" y2="378.0" stroke="#60a5fa" stroke-opacity=".2"/><line x1="66.0" y1="365.0" x2="1102.0" y2="365.0" stroke="#60a5fa" stroke-opacity=".2"/><line x1="88.0" y1="352.0" x2="1124.0" y2="352.0" stroke="#60a5fa" stroke-opacity=".2"/><line x1="110.0" y1="339.0" x2="1146.0" y2="339.0" stroke="#60a5fa" stroke-opacity=".2"/><line x1="132.0" y1="326.0" x2="1168.0" y2="326.0" stroke="#60a5fa" stroke-opacity=".2"/><line x1="154.0" y1="313.0" x2="1190.0" y2="313.0" stroke="#60a5fa" stroke-opacity=".2"/><line x1="44.0" y1="378.0" x2="154.0" y2="313.0" stroke="#60a5fa" stroke-opacity=".12"/><line x1="152.0" y1="378.0" x2="262.0" y2="313.0" stroke="#60a5fa" stroke-opacity=".12"/><line x1="260.0" y1="378.0" x2="370.0" y2="313.0" stroke="#60a5fa" stroke-opacity=".12"/><line x1="368.0" y1="378.0" x2="478.0" y2="313.0" stroke="#60a5fa" stroke-opacity=".12"/><line x1="476.0" y1="378.0" x2="586.0" y2="313.0" stroke="#60a5fa" stroke-opacity=".12"/><line x1="584.0" y1="378.0" x2="694.0" y2="313.0" stroke="#60a5fa" stroke-opacity=".12"/><line x1="692.0" y1="378.0" x2="802.0" y2="313.0" stroke="#60a5fa" stroke-opacity=".12"/><line x1="800.0" y1="378.0" x2="910.0" y2="313.0" stroke="#60a5fa" stroke-opacity=".12"/><line x1="908.0" y1="378.0" x2="1018.0" y2="313.0" stroke="#60a5fa" stroke-opacity=".12"/><line x1="1016.0" y1="378.0" x2="1126.0" y2="313.0" stroke="#60a5fa" stroke-opacity=".12"/><line x1="1124.0" y1="378.0" x2="1234.0" y2="313.0" stroke="#60a5fa" stroke-opacity=".12"/>
+      <g class="cbar" style="--i:0;--accent:#34d399">
+        <ellipse cx="187.0" cy="380.0" rx="81.0" ry="17"
+                 fill="#34d399" opacity=".22"/>
+        <polygon points="200.0,274.3 262.0,243.3 262.0,341.0 200.0,372.0"
+                 fill="#34d399" opacity=".38"/>
+        <polygon points="112.0,274.3 174.0,243.3 262.0,243.3 200.0,274.3"
+                 fill="#34d399" opacity=".92"/>
+        <rect class="cfront" x="112.0" y="274.3" width="88.0" height="97.7"
+              fill="url(#cg0)"/>
+        <text class="cval" x="187.0" y="229.3" text-anchor="middle"
+              fill="#e9f0ff" font-size="21" font-weight="700">1,100</text>
+        <title>WorkBuddy · 1,100</title>
+      </g>
+      <g class="cbar" style="--i:1;--accent:#a78bfa">
+        <ellipse cx="395.0" cy="380.0" rx="81.0" ry="17"
+                 fill="#a78bfa" opacity=".22"/>
+        <polygon points="408.0,257.3 470.0,226.3 470.0,341.0 408.0,372.0"
+                 fill="#a78bfa" opacity=".38"/>
+        <polygon points="320.0,257.3 382.0,226.3 470.0,226.3 408.0,257.3"
+                 fill="#a78bfa" opacity=".92"/>
+        <rect class="cfront" x="320.0" y="257.3" width="88.0" height="114.7"
+              fill="url(#cg1)"/>
+        <text class="cval" x="395.0" y="212.3" text-anchor="middle"
+              fill="#e9f0ff" font-size="21" font-weight="700">1,692</text>
+        <title>Qoder CN · 1,692</title>
+      </g>
+      <g class="cbar" style="--i:2;--accent:#60a5fa">
+        <ellipse cx="603.0" cy="380.0" rx="81.0" ry="17"
+                 fill="#60a5fa" opacity=".22"/>
+        <polygon points="616.0,257.6 678.0,226.6 678.0,341.0 616.0,372.0"
+                 fill="#60a5fa" opacity=".38"/>
+        <polygon points="528.0,257.6 590.0,226.6 678.0,226.6 616.0,257.6"
+                 fill="#60a5fa" opacity=".92"/>
+        <rect class="cfront" x="528.0" y="257.6" width="88.0" height="114.4"
+              fill="url(#cg2)"/>
+        <text class="cval" x="603.0" y="212.6" text-anchor="middle"
+              fill="#e9f0ff" font-size="21" font-weight="700">1,680</text>
+        <title>Qoder Intl · 1,680</title>
+      </g>
+      <g class="cbar" style="--i:3;--accent:#fb923c">
+        <ellipse cx="811.0" cy="380.0" rx="81.0" ry="17"
+                 fill="#fb923c" opacity=".22"/>
+        <polygon points="824.0,98.0 886.0,67.0 886.0,341.0 824.0,372.0"
+                 fill="#fb923c" opacity=".38"/>
+        <polygon points="736.0,98.0 798.0,67.0 886.0,67.0 824.0,98.0"
+                 fill="#fb923c" opacity=".92"/>
+        <rect class="cfront" x="736.0" y="98.0" width="88.0" height="274.0"
+              fill="url(#cg3)"/>
+        <text class="cval" x="811.0" y="53.0" text-anchor="middle"
+              fill="#e9f0ff" font-size="21" font-weight="700">11,000</text>
+        <title>MiniMax Code · 11,000</title>
+      </g>
+      <g class="cbar" style="--i:4;--accent:#fb7185">
+        <ellipse cx="1019.0" cy="380.0" rx="81.0" ry="17"
+                 fill="#fb7185" opacity=".22"/>
+        <polygon points="1032.0,194.5 1094.0,163.5 1094.0,341.0 1032.0,372.0"
+                 fill="#fb7185" opacity=".38"/>
+        <polygon points="944.0,194.5 1006.0,163.5 1094.0,163.5 1032.0,194.5"
+                 fill="#fb7185" opacity=".92"/>
+        <rect class="cfront" x="944.0" y="194.5" width="88.0" height="177.5"
+              fill="url(#cg4)"/>
+        <text class="cval" x="1019.0" y="149.5" text-anchor="middle"
+              fill="#e9f0ff" font-size="21" font-weight="700">4,621</text>
+        <title>Trae CN · 4,621</title>
+      </g></svg></div>
+      <ul class="city-legend"><li><i style="background:#34d399;box-shadow:0 0 12px #34d399"></i><span>WorkBuddy</span><b>1,100</b></li><li><i style="background:#a78bfa;box-shadow:0 0 12px #a78bfa"></i><span>Qoder CN</span><b>1,692</b></li><li><i style="background:#60a5fa;box-shadow:0 0 12px #60a5fa"></i><span>Qoder Intl</span><b>1,680</b></li><li><i style="background:#fb923c;box-shadow:0 0 12px #fb923c"></i><span>MiniMax Code</span><b>11,000</b></li><li><i style="background:#fb7185;box-shadow:0 0 12px #fb7185"></i><span>Trae CN</span><b>4,621</b></li></ul>
+    </div>
+  </section>
+
+  <footer>
+    <span>只读快照 · 根目录 credit-runway</span>
+    <span>全部数据与样式内联，无外部依赖</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- 星空粒子 ----------
+  var canvas=document.getElementById('stars');
+  var ctx=canvas.getContext('2d');
+  var stars=[], w=0, h=0, dpr=Math.min(window.devicePixelRatio||1,2);
+  var mouse={x:0,y:0}, target={x:0,y:0};
+
+  function resize(){
+    w=canvas.width=Math.floor(innerWidth*dpr);
+    h=canvas.height=Math.floor(innerHeight*dpr);
+    canvas.style.width=innerWidth+'px';
+    canvas.style.height=innerHeight+'px';
+    var count=Math.round(innerWidth*innerHeight/4200);
+    stars=[];
+    for(var i=0;i<count;i++){
+      var bright=Math.random()<.1;
+      stars.push({
+        x:Math.random()*w, y:Math.random()*h,
+        r:(bright?Math.random()*1.1+1.7:Math.random()*1.1+.55)*dpr,
+        a:bright?Math.random()*.2+.8:Math.random()*.42+.26,
+        vy:(Math.random()*.14+.03)*dpr,
+        global:bright,
+        hue:Math.random()<.2?'rgba(167,139,250,':'rgba(190,215,255,'
+      });
+    }
+    // 降级模式下没有 rAF 循环，尺寸变化后需立刻补画一帧，否则画布为空
+    if(reduced){draw();}
+  }
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    ctx.globalCompositeOperation='lighter';
+    for(var i=0;i<stars.length;i++){
+      var s=stars[i];
+      var cx=s.x+target.x*s.r*6, cy=s.y+target.y*s.r*6;
+      if(s.global){
+        ctx.beginPath();
+        ctx.fillStyle=s.hue+(s.a*.16)+')';
+        ctx.arc(cx,cy,s.r*3.4,0,6.2832);
+        ctx.fill();
+      }
+      ctx.beginPath();
+      ctx.fillStyle=s.hue+s.a+')';
+      ctx.arc(cx,cy,s.r,0,6.2832);
+      ctx.fill();
+      if(!reduced){
+        s.y-=s.vy;
+        if(s.y<-4){s.y=h+4;s.x=Math.random()*w;}
+      }
+    }
+    ctx.globalCompositeOperation='source-over';
+    if(!reduced){requestAnimationFrame(draw);}
+  }
+  window.addEventListener('resize',resize);
+  window.addEventListener('mousemove',function(e){
+    target.x=(e.clientX/innerWidth-.5)*.6;
+    target.y=(e.clientY/innerHeight-.5)*.6;
+  });
+  resize(); draw();
+
+  // ---------- 滚动进度 ----------
+  var bar=document.getElementById('progress');
+  function paintProgress(){
+    var doc=document.documentElement;
+    var max=doc.scrollHeight-doc.clientHeight;
+    bar.style.width=(max>0?(doc.scrollTop/max*100):0)+'%';
+  }
+  window.addEventListener('scroll',paintProgress,{passive:true});
+  window.addEventListener('resize',paintProgress);
+  paintProgress();
+
+  // ---------- 标题逐字入场 ----------
+  var title=document.querySelector('[data-split]');
+  if(title&&!reduced){
+    var text=title.textContent.trim();
+    title.textContent='';
+    for(var i=0;i<text.length;i++){
+      var span=document.createElement('span');
+      span.textContent=text[i]===' '?'\u00a0':text[i];
+      span.style.transitionDelay=(160+i*36)+'ms';
+      title.appendChild(span);
+    }
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        var spans=title.querySelectorAll('span');
+        for(var k=0;k<spans.length;k++){spans[k].classList.add('lit');}
+      });
+    });
+  }
+
+  // ---------- 数字滚动 ----------
+  function animateCount(el){
+    if(el.dataset.done){return;}
+    el.dataset.done='1';
+    var target=parseFloat(el.dataset.count||'0');
+    var digits=parseInt(el.dataset.digits||'0',10);
+    if(!isFinite(target)){el.textContent='—';return;}
+    if(reduced){el.textContent=target.toLocaleString('zh-CN',{minimumFractionDigits:digits,maximumFractionDigits:digits});return;}
+    var start=performance.now(), dur=1500;
+    function step(now){
+      var p=Math.min(1,(now-start)/dur);
+      var eased=1-Math.pow(1-p,3);
+      el.textContent=(target*eased).toLocaleString('zh-CN',{minimumFractionDigits:digits,maximumFractionDigits:digits});
+      if(p<1){requestAnimationFrame(step);}
+    }
+    requestAnimationFrame(step);
+  }
+
+  // ---------- 滚动入场 ----------
+  var reveals=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          var delay=entry.target.style.getPropertyValue('--delay')||'0ms';
+          setTimeout(function(){entry.target.classList.add('in');},parseInt(delay)||0);
+          io.unobserve(entry.target);
+        }
+      });
+    },{rootMargin:'0px 0px -12% 0px',threshold:.12});
+    reveals.forEach(function(el){io.observe(el);});
+  }else{
+    reveals.forEach(function(el){el.classList.add('in');});
+  }
+  document.querySelectorAll('.kpi .v[data-count]').forEach(animateCount);
+  document.querySelectorAll('.pcard-value[data-count]').forEach(animateCount);
+
+  // ---------- 平台卡进度条 ----------
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      document.querySelectorAll('.pcard-track span').forEach(function(el){
+        el.style.width=el.getAttribute('data-w')||el.style.width;
+      });
+    });
+  });
+
+  // ---------- 侧边导航联动 ----------
+  var links=[].slice.call(document.querySelectorAll('.dotnav a'));
+  var targets=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function paintNav(){
+    var mid=innerHeight*.42, best=0;
+    for(var i=0;i<targets.length;i++){
+      var el=targets[i];
+      if(el&&el.getBoundingClientRect().top<=mid){best=i;}
+    }
+    links.forEach(function(a,i){a.classList.toggle('on',i===best);});
+  }
+  window.addEventListener('scroll',paintNav,{passive:true});
+  window.addEventListener('resize',paintNav);
+  paintNav();
+
+  // ---------- 卡片 3D 倾斜 ----------
+  if(!reduced){
+    document.querySelectorAll('[data-tilt]').forEach(function(card){
+      card.addEventListener('mousemove',function(e){
+        var r=card.getBoundingClientRect();
+        var px=(e.clientX-r.left)/r.width-.5;
+        var py=(e.clientY-r.top)/r.height-.5;
+        card.style.transform='perspective(900px) rotateX('+(-py*7).toFixed(2)+'deg) rotateY('+(px*9).toFixed(2)+'deg) translateY(-4px)';
+      });
+      card.addEventListener('mouseleave',function(){
+        card.style.transform='';
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
