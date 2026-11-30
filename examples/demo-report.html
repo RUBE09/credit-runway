@@ -27,7 +27,54 @@ html{scroll-behavior:smooth}body{background:var(--page-bg);-webkit-font-smoothin
 @media(max-width:560px){.card-expiry-note{justify-content:flex-start;gap:2px var(--sp-3)}.card-expiry-note span{white-space:normal}}
 @media(max-width:760px){.expiry-cards{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+:root[data-theme="light"]{--bg:#f5f7fa;--line:rgba(15,23,42,.12);--line-soft:rgba(15,23,42,.07);--line-strong:rgba(15,23,42,.2);--line-hair:rgba(15,23,42,.09);--line-hair-2:rgba(15,23,42,.11);--text:#111827;--text-strong:#0f172a;--text-soft:#334155;--muted:#5b6b80;--muted-2:#64748b;--green:#047857;--yellow:#a16207;--red:#be123c;--blue:#1d4ed8;--violet:#6d28d9;--ok:var(--green);--warn:var(--yellow);--bad:var(--red);--info:var(--blue);--code-bg:#0f172a;--code-text:#cbd5e1;--chart-dot-ring:#ffffff;--page-bg:radial-gradient(1100px 600px at 8% -10%,rgba(124,58,237,.10),transparent 55%),radial-gradient(900px 500px at 100% 0,rgba(6,182,212,.10),transparent 48%),radial-gradient(900px 600px at 50% 110%,rgba(59,130,246,.06),transparent 60%),var(--bg);--card-bg:linear-gradient(180deg,#ffffff,#f1f4f9);--panel-bg:linear-gradient(180deg,#ffffff,#f6f8fb);--flat-bg:linear-gradient(180deg,#ffffff,#f3f6fa);--stats-bg:linear-gradient(180deg,#ffffff,#f4f7fb);--expcard-bg:linear-gradient(180deg,#ffffff,#f4f6fa);--today-bg:linear-gradient(180deg,#ffffff,#f6f8fc);--inset-bg:rgba(15,23,42,.04);--inset-bg-soft:rgba(15,23,42,.035);--inset-bg-deep:rgba(15,23,42,.05);--inset-bg-quiet:rgba(15,23,42,.03);--inset-bg-3:rgba(15,23,42,.04);--row-hover:rgba(124,58,237,.06);--row-stripe:rgba(15,23,42,.02);--nav-bg:rgba(245,247,250,.85);--pill-bg:rgba(255,255,255,.8);--selection:rgba(124,58,237,.18);--ok-bg:rgba(4,120,87,.08);--ok-bg-soft:rgba(4,120,87,.1);--ok-line:rgba(4,120,87,.3);--ok-line-soft:rgba(4,120,87,.25);--warn-bg:rgba(161,98,7,.08);--warn-bg-soft:rgba(161,98,7,.1);--warn-line:rgba(161,98,7,.3);--warn-line-soft:rgba(161,98,7,.25);--bad-bg:rgba(190,18,60,.07);--bad-bg-soft:rgba(190,18,60,.09);--bad-line:rgba(190,18,60,.28);--bad-line-soft:rgba(190,18,60,.22);--info-bg:rgba(29,78,216,.07);--info-bg-soft:rgba(29,78,216,.09);--info-line:rgba(29,78,216,.28);--info-line-soft:rgba(29,78,216,.2);--shadow-1:0 10px 28px rgba(15,23,42,.08);--shadow-2:0 16px 38px rgba(15,23,42,.14);--glow-violet:0 0 30px rgba(124,58,237,.22);--panel:rgba(255,255,255,.9);--panel2:rgba(255,255,255,.95)}
+:root[data-theme="light"] h1{background:linear-gradient(90deg,#0f172a,#6d28d9 55%,#0e7490);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme="light"] th{background:rgba(15,23,42,.04)}
+:root[data-theme="light"] .today-pos{color:#047857}
+:root[data-theme="light"] .today-neg{color:#be123c}
+:root[data-theme="light"] .today-pill.today-pos{background:rgba(4,120,87,.1);color:#047857}
+:root[data-theme="light"] .today-pill.today-neg{background:rgba(190,18,60,.1);color:#be123c}
+:root[data-theme="light"] .today-bar-fill.is-pos{background:linear-gradient(90deg,rgba(4,120,87,.25),#059669);box-shadow:0 0 8px rgba(4,120,87,.2)}
+:root[data-theme="light"] .today-bar-fill.is-neg{background:linear-gradient(270deg,rgba(190,18,60,.25),#e11d48);box-shadow:0 0 8px rgba(190,18,60,.2)}
+:root[data-theme="light"] .runway-table th.e3,:root[data-theme="light"] .runway-table td.e3{color:#be123c}
+:root[data-theme="light"] .runway-table th.e7,:root[data-theme="light"] .runway-table td.e7{color:#c2410c}
+:root[data-theme="light"] .runway-table th.e15,:root[data-theme="light"] .runway-table td.e15{color:#a16207}
+:root[data-theme="light"] .runway-table th.e30,:root[data-theme="light"] .runway-table td.e30{color:#1d4ed8}
+:root[data-theme="light"] .exp-chip{border-left-color:color-mix(in srgb,var(--tone),#000 25%)}
+:root[data-theme="light"] .exp-chip i{color:color-mix(in srgb,var(--tone),#000 25%)}
+:root[data-theme="light"] .card:hover{border-color:rgba(15,23,42,.18)}
+:root[data-theme="light"] .card-expiry-note{color:#a16207;background:rgba(161,98,7,.08);border-color:rgba(161,98,7,.22)}
+:root[data-theme="light"] .note{background:rgba(15,23,42,.04);border-color:rgba(15,23,42,.16)}
+:root[data-theme="light"] .issues li{background:rgba(15,23,42,.03)}
+@media (prefers-color-scheme: light){
+:root:not([data-theme]){--bg:#f5f7fa;--line:rgba(15,23,42,.12);--line-soft:rgba(15,23,42,.07);--line-strong:rgba(15,23,42,.2);--line-hair:rgba(15,23,42,.09);--line-hair-2:rgba(15,23,42,.11);--text:#111827;--text-strong:#0f172a;--text-soft:#334155;--muted:#5b6b80;--muted-2:#64748b;--green:#047857;--yellow:#a16207;--red:#be123c;--blue:#1d4ed8;--violet:#6d28d9;--ok:var(--green);--warn:var(--yellow);--bad:var(--red);--info:var(--blue);--code-bg:#0f172a;--code-text:#cbd5e1;--chart-dot-ring:#ffffff;--page-bg:radial-gradient(1100px 600px at 8% -10%,rgba(124,58,237,.10),transparent 55%),radial-gradient(900px 500px at 100% 0,rgba(6,182,212,.10),transparent 48%),radial-gradient(900px 600px at 50% 110%,rgba(59,130,246,.06),transparent 60%),var(--bg);--card-bg:linear-gradient(180deg,#ffffff,#f1f4f9);--panel-bg:linear-gradient(180deg,#ffffff,#f6f8fb);--flat-bg:linear-gradient(180deg,#ffffff,#f3f6fa);--stats-bg:linear-gradient(180deg,#ffffff,#f4f7fb);--expcard-bg:linear-gradient(180deg,#ffffff,#f4f6fa);--today-bg:linear-gradient(180deg,#ffffff,#f6f8fc);--inset-bg:rgba(15,23,42,.04);--inset-bg-soft:rgba(15,23,42,.035);--inset-bg-deep:rgba(15,23,42,.05);--inset-bg-quiet:rgba(15,23,42,.03);--inset-bg-3:rgba(15,23,42,.04);--row-hover:rgba(124,58,237,.06);--row-stripe:rgba(15,23,42,.02);--nav-bg:rgba(245,247,250,.85);--pill-bg:rgba(255,255,255,.8);--selection:rgba(124,58,237,.18);--ok-bg:rgba(4,120,87,.08);--ok-bg-soft:rgba(4,120,87,.1);--ok-line:rgba(4,120,87,.3);--ok-line-soft:rgba(4,120,87,.25);--warn-bg:rgba(161,98,7,.08);--warn-bg-soft:rgba(161,98,7,.1);--warn-line:rgba(161,98,7,.3);--warn-line-soft:rgba(161,98,7,.25);--bad-bg:rgba(190,18,60,.07);--bad-bg-soft:rgba(190,18,60,.09);--bad-line:rgba(190,18,60,.28);--bad-line-soft:rgba(190,18,60,.22);--info-bg:rgba(29,78,216,.07);--info-bg-soft:rgba(29,78,216,.09);--info-line:rgba(29,78,216,.28);--info-line-soft:rgba(29,78,216,.2);--shadow-1:0 10px 28px rgba(15,23,42,.08);--shadow-2:0 16px 38px rgba(15,23,42,.14);--glow-violet:0 0 30px rgba(124,58,237,.22);--panel:rgba(255,255,255,.9);--panel2:rgba(255,255,255,.95)}
+:root:not([data-theme]) h1{background:linear-gradient(90deg,#0f172a,#6d28d9 55%,#0e7490);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root:not([data-theme]) th{background:rgba(15,23,42,.04)}
+:root:not([data-theme]) .today-pos{color:#047857}
+:root:not([data-theme]) .today-neg{color:#be123c}
+:root:not([data-theme]) .today-pill.today-pos{background:rgba(4,120,87,.1);color:#047857}
+:root:not([data-theme]) .today-pill.today-neg{background:rgba(190,18,60,.1);color:#be123c}
+:root:not([data-theme]) .today-bar-fill.is-pos{background:linear-gradient(90deg,rgba(4,120,87,.25),#059669);box-shadow:0 0 8px rgba(4,120,87,.2)}
+:root:not([data-theme]) .today-bar-fill.is-neg{background:linear-gradient(270deg,rgba(190,18,60,.25),#e11d48);box-shadow:0 0 8px rgba(190,18,60,.2)}
+:root:not([data-theme]) .runway-table th.e3,:root:not([data-theme]) .runway-table td.e3{color:#be123c}
+:root:not([data-theme]) .runway-table th.e7,:root:not([data-theme]) .runway-table td.e7{color:#c2410c}
+:root:not([data-theme]) .runway-table th.e15,:root:not([data-theme]) .runway-table td.e15{color:#a16207}
+:root:not([data-theme]) .runway-table th.e30,:root:not([data-theme]) .runway-table td.e30{color:#1d4ed8}
+:root:not([data-theme]) .exp-chip{border-left-color:color-mix(in srgb,var(--tone),#000 25%)}
+:root:not([data-theme]) .exp-chip i{color:color-mix(in srgb,var(--tone),#000 25%)}
+:root:not([data-theme]) .card:hover{border-color:rgba(15,23,42,.18)}
+:root:not([data-theme]) .card-expiry-note{color:#a16207;background:rgba(161,98,7,.08);border-color:rgba(161,98,7,.22)}
+:root:not([data-theme]) .note{background:rgba(15,23,42,.04);border-color:rgba(15,23,42,.16)}
+:root:not([data-theme]) .issues li{background:rgba(15,23,42,.03)}
+}
+.theme-switch{display:inline-flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--pill-bg)}
+.hero-actions{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap;justify-content:flex-end}
+.theme-switch button{appearance:none;border:0;background:none;color:var(--muted);font:inherit;font-size:var(--fs-sm2);font-weight:650;line-height:1.5;padding:3px 9px;border-radius:var(--r-pill);cursor:pointer}
+.theme-switch button:hover{color:var(--text)}
+.theme-switch button[aria-pressed="true"]{background:rgba(148,163,184,.16);color:var(--text)}
 </style>
+<script>try{var _q=location.search.match(/[?&]theme=(light|dark|auto)/);var _t=_q?_q[1]:localStorage.getItem('signin-stack-theme');if(_t!=='light'&&_t!=='dark'){_t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.setAttribute('data-theme',_t);}catch(e){}</script>
 </head>
 <body>
 <div class="wrap">
@@ -40,7 +87,14 @@ html{scroll-behavior:smooth}body{background:var(--page-bg);-webkit-font-smoothin
       </div>
     </div>
     <div class="hero-side">
-      <div class="pill warn"><span class="dot"></span>有提醒</div>
+      <div class="hero-actions">
+        <div class="theme-switch" role="group" aria-label="配色主题">
+          <button type="button" data-theme-set="auto" aria-pressed="false">自动</button>
+          <button type="button" data-theme-set="light" aria-pressed="false">亮</button>
+          <button type="button" data-theme-set="dark" aria-pressed="false">暗</button>
+        </div>
+        <div class="pill warn"><span class="dot"></span>有提醒</div>
+      </div>
       <div class="sub hero-time">ONLINE · 2026-12-01 01:13:52</div>
       <div class="sub hero-note">在线查询 5/5 成功；不领取，仅 MiniMax 登录凭证过期时在本地续期；本页为生成时快照，刷新请重新运行“签到健康检查”</div>
     </div>
@@ -234,7 +288,7 @@ html{scroll-behavior:smooth}body{background:var(--page-bg);-webkit-font-smoothin
     <div class="s">占总余额 94%；不考虑消耗（含周期额度）</div>
   </div>
 </div>
-<div class="table-wrap"><table class="runway-table"><thead><tr><th>平台</th><th>跑道</th><th class="num">日均</th><th class="num">余额</th><th class="num e3">3天到期</th><th class="num e7">7天到期</th><th class="num e15">15天到期</th><th class="num e30">30天到期</th><th>提示</th></tr></thead><tbody><tr><td><b>WorkBuddy</b></td><td><div class="mini-runway tone-red" title="消耗 1.1 天 · 到期 348 天 · 有效 1.1 天"><div class="mini-runway-top"><span class="mini-runway-days">1.1 天</span><span class="mini-runway-sub" title="到期 348 天">到期 348 天</span></div><div class="mini-track" role="img" aria-label="跑道：有效 1.1 天，消耗跑道 1.1 天，到期上限 348 天"><span class="mini-fill" style="width:3.14%"></span><span class="mini-expiry" style="left:100.00%"></span><span class="mini-tick" style="left:8.57%"></span><span class="mini-tick" style="left:20.00%"></span><span class="mini-tick" style="left:42.86%"></span><span class="mini-tick" style="left:85.71%"></span></div></div></td><td class="num">1,014.36</td><td class="num">1,100.04</td><td class="num e3 is-zero">0</td><td class="num e7 is-zero">0</td><td class="num e15 is-zero">0</td><td class="num e30">481.04</td><td class="runway-hint warn" title="有效跑道不足 7 天">不足</td></tr><tr><td><b>Qoder CN</b></td><td><div class="mini-runway tone-blue" title="消耗 108 天 · 到期 30 天 · 有效 30 天"><div class="mini-runway-top"><span class="mini-runway-days">30 天</span><span class="mini-runway-sub" title="到期 30 天">到期 30 天</span></div><div class="mini-track" role="img" aria-label="跑道：有效 30 天，消耗跑道 108 天，到期上限 30 天"><span class="mini-fill" style="width:85.71%"></span><span class="mini-expiry" style="left:85.71%"></span><span class="mini-tick" style="left:8.57%"></span><span class="mini-tick" style="left:20.00%"></span><span class="mini-tick" style="left:42.86%"></span><span class="mini-tick" style="left:85.71%"></span></div></div></td><td class="num">15.69</td><td class="num">1,692</td><td class="num e3">192</td><td class="num e7">592</td><td class="num e15">1,292</td><td class="num e30">1,692</td><td class="runway-hint warn" title="7 天内到期占比较高">到期</td></tr><tr><td><b>Qoder Intl</b></td><td><div class="mini-runway tone-blue" title="消耗 63 天 · 到期 17 天 · 有效 17 天"><div class="mini-runway-top"><span class="mini-runway-days">17 天</span><span class="mini-runway-sub" title="到期 17 天">到期 17 天</span></div><div class="mini-track" role="img" aria-label="跑道：有效 17 天，消耗跑道 63 天，到期上限 17 天"><span class="mini-fill" style="width:49.71%"></span><span class="mini-expiry" style="left:49.71%"></span><span class="mini-tick" style="left:8.57%"></span><span class="mini-tick" style="left:20.00%"></span><span class="mini-tick" style="left:42.86%"></span><span class="mini-tick" style="left:85.71%"></span></div></div></td><td class="num">26.75</td><td class="num">1,680</td><td class="num e3">280</td><td class="num e7">680</td><td class="num e15">1,380</td><td class="num e30">1,680</td><td class="runway-hint warn" title="7 天内到期占比较高">到期</td></tr><tr><td><b>MiniMax Code</b></td><td><div class="mini-runway tone-blue" title="消耗 24 天 · 到期 30 天 · 有效 24 天"><div class="mini-runway-top"><span class="mini-runway-days">24 天</span><span class="mini-runway-sub" title="到期 30 天">到期 30 天</span></div><div class="mini-track" role="img" aria-label="跑道：有效 24 天，消耗跑道 24 天，到期上限 30 天"><span class="mini-fill" style="width:70.00%"></span><span class="mini-expiry" style="left:85.43%"></span><span class="mini-tick" style="left:8.57%"></span><span class="mini-tick" style="left:20.00%"></span><span class="mini-tick" style="left:42.86%"></span><span class="mini-tick" style="left:85.71%"></span></div></div></td><td class="num">449.44</td><td class="num">11,000</td><td class="num e3 is-zero">0</td><td class="num e7 is-zero">0</td><td class="num e15">2,000</td><td class="num e30">11,000</td><td class="runway-hint ok" title="">正常</td></tr><tr><td><b>Trae CN</b></td><td><div class="mini-runway tone-blue" title="消耗 24 天 · 到期 31 天 · 有效 24 天"><div class="mini-runway-top"><span class="mini-runway-days">24 天</span><span class="mini-runway-sub" title="到期 31 天">到期 31 天</span></div><div class="mini-track" role="img" aria-label="跑道：有效 24 天，消耗跑道 24 天，到期上限 31 天"><span class="mini-fill" style="width:69.14%"></span><span class="mini-expiry" style="left:88.29%"></span><span class="mini-tick" style="left:8.57%"></span><span class="mini-tick" style="left:20.00%"></span><span class="mini-tick" style="left:42.86%"></span><span class="mini-tick" style="left:85.71%"></span></div></div></td><td class="num">191.07</td><td class="num">4,620.91</td><td class="num e3">620.91</td><td class="num e7">1,620.91</td><td class="num e15">2,520.91</td><td class="num e30">4,020.91</td><td class="runway-hint warn" title="7 天内到期占比较高">到期</td></tr><tr class="total-row"><td><b>合计</b></td><td class="mini-empty">—</td><td class="num">—</td><td class="num">20,092.95</td><td class="num e3">1,092.91</td><td class="num e7">2,892.91</td><td class="num e15">7,192.91</td><td class="num e30">18,873.95</td><td class="runway-hint muted">—</td></tr></tbody></table></div><div class="runway-table-note">跑道条按 35 天轴，超过 35 天显示满格；悬停看消耗/到期。到期列按 3/7/15/30 天累计，含当前周期额度（周期额度按本周期一笔一次性包计，计入消耗跑道但不作到期上限）。Qoder 加购配额按 30 天上限估算，不是官方逐包到期日。</div></div>
+<div class="table-wrap"><table class="runway-table"><thead><tr><th>平台</th><th>跑道</th><th class="num">日均</th><th class="num">余额</th><th class="num e3">3天到期</th><th class="num e7">7天到期</th><th class="num e15">15天到期</th><th class="num e30">30天到期</th><th>提示</th></tr></thead><tbody><tr><td><b>WorkBuddy</b></td><td><div class="mini-runway tone-red" title="消耗 1.1 天 · 到期 348 天 · 有效 1.1 天"><div class="mini-runway-top"><span class="mini-runway-days">1.1 天</span><span class="mini-runway-sub" title="到期 348 天">到期 348 天</span></div><div class="mini-track" role="img" aria-label="跑道：有效 1.1 天，消耗跑道 1.1 天，到期上限 348 天"><span class="mini-fill" style="width:3.14%"></span><span class="mini-expiry" style="left:100.00%"></span><span class="mini-tick" style="left:8.57%"></span><span class="mini-tick" style="left:20.00%"></span><span class="mini-tick" style="left:42.86%"></span><span class="mini-tick" style="left:85.71%"></span></div></div></td><td class="num">1,014.36</td><td class="num">1,100.04</td><td class="num e3 is-zero">0</td><td class="num e7 is-zero">0</td><td class="num e15 is-zero">0</td><td class="num e30">481.04</td><td class="runway-hint warn" title="有效跑道不足 7 天">不足</td></tr><tr><td><b>Qoder CN</b></td><td><div class="mini-runway tone-blue" title="消耗 108 天 · 到期 30 天 · 有效 30 天"><div class="mini-runway-top"><span class="mini-runway-days">30 天</span><span class="mini-runway-sub" title="到期 30 天">到期 30 天</span></div><div class="mini-track" role="img" aria-label="跑道：有效 30 天，消耗跑道 108 天，到期上限 30 天"><span class="mini-fill" style="width:85.71%"></span><span class="mini-expiry" style="left:85.71%"></span><span class="mini-tick" style="left:8.57%"></span><span class="mini-tick" style="left:20.00%"></span><span class="mini-tick" style="left:42.86%"></span><span class="mini-tick" style="left:85.71%"></span></div></div></td><td class="num">15.69</td><td class="num">1,692</td><td class="num e3">192</td><td class="num e7">592</td><td class="num e15">1,292</td><td class="num e30">1,692</td><td class="runway-hint warn" title="7 天内到期占比较高">到期</td></tr><tr><td><b>Qoder Intl</b></td><td><div class="mini-runway tone-blue" title="消耗 63 天 · 到期 17 天 · 有效 17 天"><div class="mini-runway-top"><span class="mini-runway-days">17 天</span><span class="mini-runway-sub" title="到期 17 天">到期 17 天</span></div><div class="mini-track" role="img" aria-label="跑道：有效 17 天，消耗跑道 63 天，到期上限 17 天"><span class="mini-fill" style="width:49.71%"></span><span class="mini-expiry" style="left:49.71%"></span><span class="mini-tick" style="left:8.57%"></span><span class="mini-tick" style="left:20.00%"></span><span class="mini-tick" style="left:42.86%"></span><span class="mini-tick" style="left:85.71%"></span></div></div></td><td class="num">26.75</td><td class="num">1,680</td><td class="num e3">280</td><td class="num e7">680</td><td class="num e15">1,380</td><td class="num e30">1,680</td><td class="runway-hint warn" title="7 天内到期占比较高">到期</td></tr><tr><td><b>MiniMax Code</b></td><td><div class="mini-runway tone-blue" title="消耗 24 天 · 到期 30 天 · 有效 24 天"><div class="mini-runway-top"><span class="mini-runway-days">24 天</span><span class="mini-runway-sub" title="到期 30 天">到期 30 天</span></div><div class="mini-track" role="img" aria-label="跑道：有效 24 天，消耗跑道 24 天，到期上限 30 天"><span class="mini-fill" style="width:70.00%"></span><span class="mini-expiry" style="left:85.14%"></span><span class="mini-tick" style="left:8.57%"></span><span class="mini-tick" style="left:20.00%"></span><span class="mini-tick" style="left:42.86%"></span><span class="mini-tick" style="left:85.71%"></span></div></div></td><td class="num">449.44</td><td class="num">11,000</td><td class="num e3 is-zero">0</td><td class="num e7 is-zero">0</td><td class="num e15">2,000</td><td class="num e30">11,000</td><td class="runway-hint ok" title="">正常</td></tr><tr><td><b>Trae CN</b></td><td><div class="mini-runway tone-blue" title="消耗 24 天 · 到期 31 天 · 有效 24 天"><div class="mini-runway-top"><span class="mini-runway-days">24 天</span><span class="mini-runway-sub" title="到期 31 天">到期 31 天</span></div><div class="mini-track" role="img" aria-label="跑道：有效 24 天，消耗跑道 24 天，到期上限 31 天"><span class="mini-fill" style="width:69.14%"></span><span class="mini-expiry" style="left:88.29%"></span><span class="mini-tick" style="left:8.57%"></span><span class="mini-tick" style="left:20.00%"></span><span class="mini-tick" style="left:42.86%"></span><span class="mini-tick" style="left:85.71%"></span></div></div></td><td class="num">191.07</td><td class="num">4,620.91</td><td class="num e3">620.91</td><td class="num e7">1,620.91</td><td class="num e15">2,520.91</td><td class="num e30">4,020.91</td><td class="runway-hint warn" title="7 天内到期占比较高">到期</td></tr><tr class="total-row"><td><b>合计</b></td><td class="mini-empty">—</td><td class="num">—</td><td class="num">20,092.95</td><td class="num e3">1,092.91</td><td class="num e7">2,892.91</td><td class="num e15">7,192.91</td><td class="num e30">18,873.95</td><td class="runway-hint muted">—</td></tr></tbody></table></div><div class="runway-table-note">跑道条按 35 天轴，超过 35 天显示满格；悬停看消耗/到期。到期列按 3/7/15/30 天累计，含当前周期额度（周期额度按本周期一笔一次性包计，计入消耗跑道但不作到期上限）。Qoder 加购配额按 30 天上限估算，不是官方逐包到期日。</div></div>
 
   <div class="section" id="trend"><h2>积分趋势</h2>
 <div class="quant-summary">
@@ -726,6 +780,31 @@ document.addEventListener('click',function(e){
 });
 if(location.hash){openFold(location.hash.slice(1));}
 window.addEventListener('hashchange',function(){openFold(location.hash.slice(1));});
+var THEME_KEY='signin-stack-theme';
+function savedTheme(){var q=location.search.match(/[?&]theme=(light|dark|auto)/);if(q){return q[1];}var t=null;try{t=localStorage.getItem(THEME_KEY);}catch(e){}return (t==='light'||t==='dark')?t:'auto';}
+function paintTheme(mode){
+  var root=document.documentElement;
+  if(mode==='auto'){
+    var light=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches;
+    root.setAttribute('data-theme',light?'light':'dark');
+  }else{root.setAttribute('data-theme',mode);}
+  var btns=document.querySelectorAll('[data-theme-set]');
+  for(var i=0;i<btns.length;i++){btns[i].setAttribute('aria-pressed',String(btns[i].getAttribute('data-theme-set')===mode));}
+}
+paintTheme(savedTheme());
+document.addEventListener('click',function(e){
+  var btn=e.target.closest?e.target.closest('[data-theme-set]'):null;
+  if(!btn){return;}
+  var mode=btn.getAttribute('data-theme-set');
+  try{if(mode==='auto'){localStorage.removeItem(THEME_KEY);}else{localStorage.setItem(THEME_KEY,mode);}}catch(err){}
+  paintTheme(mode);
+});
+if(window.matchMedia){
+  var schemeQuery=window.matchMedia('(prefers-color-scheme: light)');
+  var onScheme=function(){if(savedTheme()==='auto'){paintTheme('auto');}};
+  if(schemeQuery.addEventListener){schemeQuery.addEventListener('change',onScheme);}
+  else if(schemeQuery.addListener){schemeQuery.addListener(onScheme);}
+}
 </script>
 </body>
 </html>

@@ -1408,6 +1408,31 @@ document.addEventListener('click',function(e){
 });
 if(location.hash){openFold(location.hash.slice(1));}
 window.addEventListener('hashchange',function(){openFold(location.hash.slice(1));});
+var THEME_KEY='signin-stack-theme';
+function savedTheme(){var q=location.search.match(/[?&]theme=(light|dark|auto)/);if(q){return q[1];}var t=null;try{t=localStorage.getItem(THEME_KEY);}catch(e){}return (t==='light'||t==='dark')?t:'auto';}
+function paintTheme(mode){
+  var root=document.documentElement;
+  if(mode==='auto'){
+    var light=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches;
+    root.setAttribute('data-theme',light?'light':'dark');
+  }else{root.setAttribute('data-theme',mode);}
+  var btns=document.querySelectorAll('[data-theme-set]');
+  for(var i=0;i<btns.length;i++){btns[i].setAttribute('aria-pressed',String(btns[i].getAttribute('data-theme-set')===mode));}
+}
+paintTheme(savedTheme());
+document.addEventListener('click',function(e){
+  var btn=e.target.closest?e.target.closest('[data-theme-set]'):null;
+  if(!btn){return;}
+  var mode=btn.getAttribute('data-theme-set');
+  try{if(mode==='auto'){localStorage.removeItem(THEME_KEY);}else{localStorage.setItem(THEME_KEY,mode);}}catch(err){}
+  paintTheme(mode);
+});
+if(window.matchMedia){
+  var schemeQuery=window.matchMedia('(prefers-color-scheme: light)');
+  var onScheme=function(){if(savedTheme()==='auto'){paintTheme('auto');}};
+  if(schemeQuery.addEventListener){schemeQuery.addEventListener('change',onScheme);}
+  else if(schemeQuery.addListener){schemeQuery.addListener(onScheme);}
+}
 </script>"""
     def _column_varies(key):
         """True when the column carries information for at least one row."""
@@ -1507,6 +1532,39 @@ html{scroll-behavior:smooth}body{background:var(--page-bg);-webkit-font-smoothin
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 """
 
+    # ---- 亮色主题：只覆写令牌 + 少量需要换色的结构性规则（暗色为默认） ----
+    _light_rules = """
+:root[data-theme="light"]{--bg:#f5f7fa;--line:rgba(15,23,42,.12);--line-soft:rgba(15,23,42,.07);--line-strong:rgba(15,23,42,.2);--line-hair:rgba(15,23,42,.09);--line-hair-2:rgba(15,23,42,.11);--text:#111827;--text-strong:#0f172a;--text-soft:#334155;--muted:#5b6b80;--muted-2:#64748b;--green:#047857;--yellow:#a16207;--red:#be123c;--blue:#1d4ed8;--violet:#6d28d9;--ok:var(--green);--warn:var(--yellow);--bad:var(--red);--info:var(--blue);--code-bg:#0f172a;--code-text:#cbd5e1;--chart-dot-ring:#ffffff;--page-bg:radial-gradient(1100px 600px at 8% -10%,rgba(124,58,237,.10),transparent 55%),radial-gradient(900px 500px at 100% 0,rgba(6,182,212,.10),transparent 48%),radial-gradient(900px 600px at 50% 110%,rgba(59,130,246,.06),transparent 60%),var(--bg);--card-bg:linear-gradient(180deg,#ffffff,#f1f4f9);--panel-bg:linear-gradient(180deg,#ffffff,#f6f8fb);--flat-bg:linear-gradient(180deg,#ffffff,#f3f6fa);--stats-bg:linear-gradient(180deg,#ffffff,#f4f7fb);--expcard-bg:linear-gradient(180deg,#ffffff,#f4f6fa);--today-bg:linear-gradient(180deg,#ffffff,#f6f8fc);--inset-bg:rgba(15,23,42,.04);--inset-bg-soft:rgba(15,23,42,.035);--inset-bg-deep:rgba(15,23,42,.05);--inset-bg-quiet:rgba(15,23,42,.03);--inset-bg-3:rgba(15,23,42,.04);--row-hover:rgba(124,58,237,.06);--row-stripe:rgba(15,23,42,.02);--nav-bg:rgba(245,247,250,.85);--pill-bg:rgba(255,255,255,.8);--selection:rgba(124,58,237,.18);--ok-bg:rgba(4,120,87,.08);--ok-bg-soft:rgba(4,120,87,.1);--ok-line:rgba(4,120,87,.3);--ok-line-soft:rgba(4,120,87,.25);--warn-bg:rgba(161,98,7,.08);--warn-bg-soft:rgba(161,98,7,.1);--warn-line:rgba(161,98,7,.3);--warn-line-soft:rgba(161,98,7,.25);--bad-bg:rgba(190,18,60,.07);--bad-bg-soft:rgba(190,18,60,.09);--bad-line:rgba(190,18,60,.28);--bad-line-soft:rgba(190,18,60,.22);--info-bg:rgba(29,78,216,.07);--info-bg-soft:rgba(29,78,216,.09);--info-line:rgba(29,78,216,.28);--info-line-soft:rgba(29,78,216,.2);--shadow-1:0 10px 28px rgba(15,23,42,.08);--shadow-2:0 16px 38px rgba(15,23,42,.14);--glow-violet:0 0 30px rgba(124,58,237,.22);--panel:rgba(255,255,255,.9);--panel2:rgba(255,255,255,.95)}
+:root[data-theme="light"] h1{background:linear-gradient(90deg,#0f172a,#6d28d9 55%,#0e7490);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme="light"] th{background:rgba(15,23,42,.04)}
+:root[data-theme="light"] .today-pos{color:#047857}
+:root[data-theme="light"] .today-neg{color:#be123c}
+:root[data-theme="light"] .today-pill.today-pos{background:rgba(4,120,87,.1);color:#047857}
+:root[data-theme="light"] .today-pill.today-neg{background:rgba(190,18,60,.1);color:#be123c}
+:root[data-theme="light"] .today-bar-fill.is-pos{background:linear-gradient(90deg,rgba(4,120,87,.25),#059669);box-shadow:0 0 8px rgba(4,120,87,.2)}
+:root[data-theme="light"] .today-bar-fill.is-neg{background:linear-gradient(270deg,rgba(190,18,60,.25),#e11d48);box-shadow:0 0 8px rgba(190,18,60,.2)}
+:root[data-theme="light"] .runway-table th.e3,:root[data-theme="light"] .runway-table td.e3{color:#be123c}
+:root[data-theme="light"] .runway-table th.e7,:root[data-theme="light"] .runway-table td.e7{color:#c2410c}
+:root[data-theme="light"] .runway-table th.e15,:root[data-theme="light"] .runway-table td.e15{color:#a16207}
+:root[data-theme="light"] .runway-table th.e30,:root[data-theme="light"] .runway-table td.e30{color:#1d4ed8}
+:root[data-theme="light"] .exp-chip{border-left-color:color-mix(in srgb,var(--tone),#000 25%)}
+:root[data-theme="light"] .exp-chip i{color:color-mix(in srgb,var(--tone),#000 25%)}
+:root[data-theme="light"] .card:hover{border-color:rgba(15,23,42,.18)}
+:root[data-theme="light"] .card-expiry-note{color:#a16207;background:rgba(161,98,7,.08);border-color:rgba(161,98,7,.22)}
+:root[data-theme="light"] .note{background:rgba(15,23,42,.04);border-color:rgba(15,23,42,.16)}
+:root[data-theme="light"] .issues li{background:rgba(15,23,42,.03)}
+"""
+    _auto_rules = _light_rules.replace(':root[data-theme="light"]', ':root:not([data-theme])')
+    css = (css + _light_rules
+           + "@media (prefers-color-scheme: light){" + _auto_rules + "}")
+    css += """
+.theme-switch{display:inline-flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--pill-bg)}
+.hero-actions{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap;justify-content:flex-end}
+.theme-switch button{appearance:none;border:0;background:none;color:var(--muted);font:inherit;font-size:var(--fs-sm2);font-weight:650;line-height:1.5;padding:3px 9px;border-radius:var(--r-pill);cursor:pointer}
+.theme-switch button:hover{color:var(--text)}
+.theme-switch button[aria-pressed="true"]{background:rgba(148,163,184,.16);color:var(--text)}
+"""
+
     html_doc = """<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -1514,6 +1572,7 @@ html{scroll-behavior:smooth}body{background:var(--page-bg);-webkit-font-smoothin
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>签到栈 · 健康与额度</title>
 <style>{css}</style>
+<script>try{{var _q=location.search.match(/[?&]theme=(light|dark|auto)/);var _t=_q?_q[1]:localStorage.getItem('signin-stack-theme');if(_t!=='light'&&_t!=='dark'){{_t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}}document.documentElement.setAttribute('data-theme',_t);}}catch(e){{}}</script>
 </head>
 <body>
 <div class="wrap">
@@ -1526,7 +1585,14 @@ html{scroll-behavior:smooth}body{background:var(--page-bg);-webkit-font-smoothin
       </div>
     </div>
     <div class="hero-side">
-      <div class="pill {overall_class}"><span class="dot"></span>{overall_text}</div>
+      <div class="hero-actions">
+        <div class="theme-switch" role="group" aria-label="配色主题">
+          <button type="button" data-theme-set="auto" aria-pressed="false">自动</button>
+          <button type="button" data-theme-set="light" aria-pressed="false">亮</button>
+          <button type="button" data-theme-set="dark" aria-pressed="false">暗</button>
+        </div>
+        <div class="pill {overall_class}"><span class="dot"></span>{overall_text}</div>
+      </div>
       <div class="sub hero-time">{mode} · {generated}</div>
       <div class="sub hero-note">{mode_note}</div>
     </div>
