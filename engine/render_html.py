@@ -1683,6 +1683,31 @@ if(window.matchMedia){
   };
   if(window.requestAnimationFrame){window.requestAnimationFrame(restoreFolds);}else{setTimeout(restoreFolds,0);}
 
+  // 锚点跳到折叠板块时先展开，再定位，避免滚动落点偏移
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a){return;}
+    var id=a.getAttribute('href').slice(1);
+    var target=id?document.getElementById(id):null;
+    if(target&&target.tagName==='DETAILS'&&!target.open){
+      e.preventDefault();
+      target.open=true;
+      target.scrollIntoView({block:'start'});
+      if(window.history&&history.replaceState){history.replaceState(null,'','#'+id);}
+    }
+  });
+  // 打印时展开全部折叠区，避免内容缺失
+  window.addEventListener('beforeprint',function(){
+    var all=document.querySelectorAll('details'), i;
+    for(i=0;i<all.length;i++){
+      if(!all[i].open){all[i].setAttribute('data-print-closed','1');all[i].open=true;}
+    }
+  });
+  window.addEventListener('afterprint',function(){
+    var closed=document.querySelectorAll('details[data-print-closed]'), i;
+    for(i=0;i<closed.length;i++){closed[i].removeAttribute('data-print-closed');closed[i].open=false;}
+  });
+
   var jump=document.querySelector('.pill[data-jump]');
   if(jump){
     jump.addEventListener('click',function(){
@@ -1882,6 +1907,20 @@ tr[data-platform].is-linked td{background:var(--row-hover)}
 """
     # 打印时强制亮色令牌（复用亮色主题定义，避免第三份拷贝）
     css += "@media print{" + _light_rules.replace(':root[data-theme="light"]', ':root') + "}"
+    css += """
+/* ---- 折叠交互：整行可点、箭头旋转、内容淡入 ---- */
+.section-fold>summary{padding:2px 10px 2px 2px;margin-left:-2px;border-radius:var(--r-3);transition:background var(--dur) ease}
+.section-fold>summary:hover{background:color-mix(in srgb,var(--text) 7%,transparent)}
+.section-fold>summary:hover h2,.section-fold>summary:hover .fold-toggle{color:var(--text)}
+.section-fold .fold-toggle{display:inline-flex;align-items:center;gap:var(--sp-2);padding:2px 10px}
+.section-fold .fold-toggle:after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-3px;transition:transform var(--dur) ease}
+.section-fold[open] .fold-toggle:after{transform:rotate(-135deg);margin-top:2px}
+.section-fold>.fold-body{animation:foldIn 200ms ease}
+@keyframes foldIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.section-fold:not([open])>summary h2{color:var(--muted)}
+.section-fold:not([open])>summary .fold-toggle{opacity:.8}
+@media(prefers-reduced-motion:reduce){.section-fold>.fold-body{animation:none}}
+"""
 
     html_doc = """<!doctype html>
 <html lang="zh-CN">
@@ -1945,10 +1984,20 @@ tr[data-platform].is-linked td{background:var(--row-hover)}
     <div class="fold-body">{expiry_html}</div>
   </details>
 
-  <div class="section" id="credit"><h2>积分量化</h2>{credit_html}</div>
+  <details class="section section-fold" id="credit" open>
+    <summary><h2>积分量化</h2><span class="fold-toggle" aria-hidden="true"></span></summary>
+    <div class="fold-body">{credit_html}</div>
+  </details>
 
-  <div class="section" id="tasks"><h2>任务状态</h2><div class="panel">{task_html}</div></div>
-  <div class="section" id="logs"><h2>日志与最近结果</h2><div class="panel">{log_html}</div></div>
+  <details class="section section-fold" id="tasks" open>
+    <summary><h2>任务状态</h2><span class="fold-toggle" aria-hidden="true"></span></summary>
+    <div class="fold-body"><div class="panel">{task_html}</div></div>
+  </details>
+
+  <details class="section section-fold" id="logs" open>
+    <summary><h2>日志与最近结果</h2><span class="fold-toggle" aria-hidden="true"></span></summary>
+    <div class="fold-body"><div class="panel">{log_html}</div></div>
+  </details>
 
   <div class="section" id="lifecycle"><h2>生命周期</h2><div class="life">{lifecycle_html}</div></div>
 
