@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# 渲染副产物：每周摘要跟着输出目录生成，不入库
+examples/weekly-*.md

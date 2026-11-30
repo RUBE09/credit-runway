@@ -1,0 +1,291 @@
+{
+  "tokens": [
+    {
+      "Platform": "WorkBuddy",
+      "Expiry": "-",
+      "Days": "-",
+      "Status": "OK",
+      "Detail": "本地凭据可读"
+    },
+    {
+      "Platform": "Qoder CN",
+      "Expiry": "2026-12-01 08:13",
+      "Days": "0.3",
+      "Status": "WARN",
+      "Detail": "登录凭证即将过期"
+    },
+    {
+      "Platform": "Qoder Intl",
+      "Expiry": "2026-12-28 15:27",
+      "Days": "27.6",
+      "Status": "OK",
+      "Detail": "登录态可读（离线快速检查）"
+    },
+    {
+      "Platform": "Trae CN",
+      "Expiry": "2026-12-07 18:26",
+      "Days": "6.7",
+      "Status": "WARN",
+      "Detail": "登录凭证不足 7 天"
+    },
+    {
+      "Platform": "MiniMax Code",
+      "Expiry": "-",
+      "Days": "-",
+      "Status": "OK",
+      "Detail": "auth-state=authenticated"
+    }
+  ],
+  "checks": [
+    {
+      "Category": "Task",
+      "Item": "WorkBuddyAutoSignin",
+      "Status": "OK",
+      "Detail": "正常"
+    },
+    {
+      "Category": "Task",
+      "Item": "WorkBuddyGrowthPoll",
+      "Status": "OK",
+      "Detail": "正常"
+    },
+    {
+      "Category": "Task",
+      "Item": "QoderDailyCredits",
+      "Status": "OK",
+      "Detail": "正常"
+    },
+    {
+      "Category": "Task",
+      "Item": "QoderIntlDailyCredits",
+      "Status": "OK",
+      "Detail": "正常"
+    },
+    {
+      "Category": "Task",
+      "Item": "MiniMaxCodeSignin",
+      "Status": "OK",
+      "Detail": "正常"
+    },
+    {
+      "Category": "Task",
+      "Item": "TraeAutoSignin",
+      "Status": "OK",
+      "Detail": "正常"
+    },
+    {
+      "Category": "Token",
+      "Item": "WorkBuddy",
+      "Status": "OK",
+      "Detail": "本地凭据可读"
+    },
+    {
+      "Category": "Token",
+      "Item": "Qoder CN",
+      "Status": "WARN",
+      "Detail": "登录凭证即将过期"
+    },
+    {
+      "Category": "Token",
+      "Item": "Qoder Intl",
+      "Status": "OK",
+      "Detail": "登录态可读（离线快速检查）"
+    },
+    {
+      "Category": "Token",
+      "Item": "Trae CN",
+      "Status": "WARN",
+      "Detail": "登录凭证不足 7 天"
+    },
+    {
+      "Category": "Token",
+      "Item": "MiniMax Code",
+      "Status": "OK",
+      "Detail": "auth-state=authenticated"
+    },
+    {
+      "Category": "Log",
+      "Item": "WorkBuddy",
+      "Status": "OK",
+      "Detail": "CLAIMED：成功领取 100 积分（连续 34 天，累计 3400 积分）"
+    },
+    {
+      "Category": "Log",
+      "Item": "Qoder CN",
+      "Status": "OK",
+      "Detail": "CLAIMED：成功领取 100 Credits（act-20261116-854），领取后 30 天有效"
+    },
+    {
+      "Category": "Log",
+      "Item": "Qoder Intl",
+      "Status": "OK",
+      "Detail": "CLAIMED：成功领取 100 Credits（act-20261116-177），领取后 30 天有效"
+    },
+    {
+      "Category": "Log",
+      "Item": "MiniMax Code",
+      "Status": "OK",
+      "Detail": "CLAIMED：成功领取 1000 积分（连签第 4 天）"
+    },
+    {
+      "Category": "Log",
+      "Item": "Trae CN",
+      "Status": "OK",
+      "Detail": "exit=0; refresh=no"
+    },
+    {
+      "Category": "Lifecycle",
+      "Item": "本地备份",
+      "Status": "OK",
+      "Detail": "迁移前备份存在"
+    },
+    {
+      "Category": "Lifecycle",
+      "Item": "备份密码",
+      "Status": "OK",
+      "Detail": "密码文件存在"
+    },
+    {
+      "Category": "Lifecycle",
+      "Item": "人工复核",
+      "Status": "OK",
+      "Detail": "距离上次复核 30 天"
+    }
+  ],
+  "warn_count": 2,
+  "root": "C:\\stack-root",
+  "logs": [
+    {
+      "Platform": "WorkBuddy",
+      "Path": "apps\\workbuddy-auto-signin\\signin.log",
+      "Size": "42.6 KB",
+      "LastWrite": "12-01 00:05",
+      "LastResult": "CLAIMED",
+      "Status": "OK",
+      "Detail": "CLAIMED：成功领取 100 积分（连续 34 天，累计 3400 积分）",
+      "Tail": "[2026-10-30 20:57:51] {\"result\": \"ERROR\", \"report\": \"读取登录凭据失败（PermissionError: [Errno 13] Permission denied: 'C:\\stack-root'），请重新登录 WorkBuddy 桌面端\", \"needs_attention\": true}\n[2026-10-30 20:58:26] {\"result\": \"ERROR\", \"report\": \"读取登录凭据失败（PermissionError: [Errno 13] Permission denied: 'C:\\stack-root'），请重新登录 WorkBuddy 桌面端\", \"needs_attention\": true}\n[2026-10-30 21:00:12] {\"result\": \"ALREADY\", \"report\": \"今日已签过（今日 +100，连续 2 天，累计 200 积分）；领取任务「探索优秀灵感」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「体验「资料库」」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「体验「腾讯轻量云」专家」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「体验「和平精英」主题」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「体验 WorkBuddy 「发现应用」」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「关注「腾讯 WorkBuddy」官方公众号」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「体验「无畏契约拼豆专家」」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「体验「中国电商运营专家」」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「体验「抖音策略师」」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「体验「商家宣传页与海报设计师」」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「体验「直播电商教练」」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「召唤 3 次专家团」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「和 AI 聊天 5 次」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「尝鲜热门技能」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「召唤 5 次专家」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「使用 5 个模板」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「设置自动化任务」失败：prerequisite not met: first_buddy (no buddy instance found)；领任务奖「桌面端对话1次」+credit100+energy5；领任务奖「领取一只 Buddy」+credit300+energy8；开 Buddy 盲盒 ×1（新 Buddy）；派 Buddy 去咖啡馆（2 小时后回）（能量 3，连签 2 天，本次 +共 400 积分）\", \"today_credit\": 100, \"streak_days\": 2, \"total_credits\": 200, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"领取任务「探索优秀灵感」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「体验「资料库」」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「体验「腾讯轻量云」专家」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「体验「和平精英」主题」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「体验 WorkBuddy 「发现应用」」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「关注「腾讯 WorkBuddy」官方公众号」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「体验「无畏契约拼豆专家」」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「体验「中国电商运营专家」」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「体验「抖音策略师」」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「体验「商家宣传页与海报设计师」」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「体验「直播电商教练」」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「召唤 3 次专家团」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「和 AI 聊天 5 次」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「尝鲜热门技能」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「召唤 5 次专家」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「使用 5 个模板」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「设置自动化任务」失败：prerequisite not met: first_buddy (no buddy instance found)；领任务奖「桌面端对话1次」+credit100+energy5；领任务奖「领取一只 Buddy」+credit300+energy8；开 Buddy 盲盒 ×1（新 Buddy）；派 Buddy 去咖啡馆（2 小时后回）（能量 3，连签 2 天，本次 +共 400 积分）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-10-31 00:05:11] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 积分（连续 3 天，累计 300 积分）；领旅行礼物 +8 积分；领取任务「探索优秀灵感」（进度开始计）；领取任务「体验「资料库」」（进度开始计）；领取任务「体验「腾讯轻量云」专家」（进度开始计）；领取任务「体验「和平精英」主题」（进度开始计）；领取任务「体验 WorkBuddy 「发现应用」」（进度开始计）；领取任务「关注「腾讯 WorkBuddy」官方公众号」（进度开始计）；领取任务「体验「无畏契约拼豆专家」」（进度开始计）；领取任务「体验「中国电商运营专家」」（进度开始计）；领取任务「体验「抖音策略师」」（进度开始计）；领取任务「体验「商家宣传页与海报设计师」」（进度开始计）；领取任务「体验「直播电商教练」」（进度开始计）；领取任务「召唤 3 次专家团」（进度开始计）；领取任务「和 AI 聊天 5 次」（进度开始计）；领取任务「尝鲜热门技能」（进度开始计）；领取任务「召唤 5 次专家」（进度开始计）；领取任务「使用 5 个模板」（进度开始计）；领取任务「设置自动化任务」（进度开始计）；派 Buddy 去咖啡馆（3 小时后回）（能量 3，连签 2 天，本次 +共 8 积分）\", \"credit\": 100, \"streak_days\": 3, \"total_credits\": 300, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"领旅行礼物 +8 积分；领取任务「探索优秀灵感」（进度开始计）；领取任务「体验「资料库」」（进度开始计）；领取任务「体验「腾讯轻量云」专家」（进度开始计）；领取任务「体验「和平精英」主题」（进度开始计）；领取任务「体验 WorkBuddy 「发现应用」」（进度开始计）；领取任务「关注「腾讯 WorkBuddy」官方公众号」（进度开始计）；领取任务「体验「无畏契约拼豆专家」」（进度开始计）；领取任务「体验「中国电商运营专家」」（进度开始计）；领取任务「体验「抖音策略师」」（进度开始计）；领取任务「体验「商家宣传页与海报设计师」」（进度开始计）；领取任务「体验「直播电商教练」」（进度开始计）；领取任务「召唤 3 次专家团」（进度开始计）；领取任务「和 AI 聊天 5 次」（进度开始计）；领取任务「尝鲜热门技能」（进度开始计）；领取任务「召唤 5 次专家」（进度开始计）；领取任务「使用 5 个模板」（进度开始计）；领取任务「设置自动化任务」（进度开始计）；派 Buddy 去咖啡馆（3 小时后回）（能量 3，连签 2 天，本次 +共 8 积分）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false}\n[2026-10-31 01:00:09] {\"result\": \"ALREADY\", \"report\": \"今日已签过（今日 +100，连续 3 天，累计 300 积分）；Buddy 旅行中（咖啡馆，约 2.1 小时后回）；领任务奖「和 AI 聊天 5 次」+credit100+energy5；领任务奖「尝鲜热门技能」+credit100+energy5；Buddy 盲盒跳过：旅行尚未结束或礼物尚未领到（能量 13，连签 3 天，本次 +共 200 积分）\", \"today_credit\": 100, \"streak_days\": 3, \"total_credits\": 300, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"Buddy 旅行中（咖啡馆，约 2.1 小时后回）；领任务奖「和 AI 聊天 5 次」+credit100+energy5；领任务奖「尝鲜热门技能」+credit100+energy5；Buddy 盲盒跳过：旅行尚未结束或礼物尚未领到（能量 13，连签 3 天，本次 +共 200 积分）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-10-31 21:00:05] {\"result\": \"ALREADY\", \"report\": \"今日已签过（今日 +100，连续 3 天，累计 300 积分）；领旅行礼物 +7 积分；今日旅行名额已用完（能量 3，连签 3 天，本次 +共 7 积分）\", \"today_credit\": 100, \"streak_days\": 3, \"total_credits\": 300, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"领旅行礼物 +7 积分；今日旅行名额已用完（能量 3，连签 3 天，本次 +共 7 积分）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-11-01 00:05:05] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 积分（连续 4 天，累计 400 积分）\", \"credit\": 100, \"streak_days\": 4, \"total_credits\": 400, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"派 Buddy 去咖啡馆（1 小时后回）（能量 3，连签 0 天）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false}\n[2026-11-01 10:23:05] {\"result\": \"ALREADY\", \"report\": \"今日已签过（今日 +100，连续 4 天，累计 400 积分）\", \"today_credit\": 100, \"streak_days\": 4, \"total_credits\": 400, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"今日旅行名额已用完（能量 3，连签 1 天）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false}\n[2026-11-01 22:13:40] {\"result\": \"ALREADY\", \"report\": \"今日已签过（今日 +100，连续 4 天，累计 400 积分）\", \"today_credit\": 100, \"streak_days\": 4, \"total_credits\": 400, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"今日旅行名额已用完（能量 3，连签 1 天）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false}\n[2026-11-02 00:05:06] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 积分（连续 5 天，累计 500 积分）\", \"credit\": 100, \"streak_days\": 5, \"total_credits\": 500, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"派 Buddy 去咖啡馆（2 小时后回）（能量 3，连签 1 天）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false}\n[2026-11-02 14:03:47] {\"result\": \"ALREADY\", \"report\": \"今日已签过（今日 +100，连续 5 天，累计 500 积分）；领旅行礼物 +10 积分；今日旅行名额已用完（能量 3，连签 1 天，本次 +共 10 积分）\", \"today_credit\": 100, \"streak_days\": 5, \"total_credits\": 500, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"领旅行礼物 +10 积分；今日旅行名额已用完（能量 3，连签 1 天，本次 +共 10 积分）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-11-03 00:05:07] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 积分（连续 6 天，累计 600 积分）\", \"credit\": 100, \"streak_days\": 6, \"total_credits\": 600, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"派 Buddy 去咖啡馆（1 小时后回）（能量 3，连签 0 天）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false}\n[2026-11-03 12:51:15] {\"result\": \"ALREADY\", \"report\": \"今日已签过（今日 +100，连续 6 天，累计 600 积分）；领旅行礼物 +6 积分；今日旅行名额已用完（能量 3，连签 0 天，本次 +共 6 积分）\", \"today_credit\": 100, \"streak_days\": 6, \"total_credits\": 600, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"领旅行礼物 +6 积分；今日旅行名额已用完（能量 3，连签 0 天，本次 +共 6 积分）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-11-04 00:05:06] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 积分（连续 7 天，累计 700 积分）\", \"credit\": 100, \"streak_days\": 7, \"total_credits\": 700, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"派 Buddy 去咖啡馆（3 小时后回）（能量 3，连签 1 天）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false}\n[2026-11-04 13:50:37] {\"result\": \"ALREADY\", \"report\": \"今日已签过（今日 +100，连续 7 天，累计 700 积分）；领旅行礼物 +7 积分；今日旅行名额已用完（能量 3，连签 2 天，本次 +共 7 积分）\", \"today_credit\": 100, \"streak_days\": 7, \"total_credits\": 700, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"领旅行礼物 +7 积分；今日旅行名额已用完（能量 3，连签 2 天，本次 +共 7 积分）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-11-05 00:05:09] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 积分（连续 8 天，累计 800 积分）\", \"credit\": 100, \"streak_days\": 8, \"total_credits\": 800, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"派 Buddy 去咖啡馆（1 小时后回）（能量 3，连签 2 天）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false}\n[2026-11-05 16:22:00] {\"result\": \"ALREADY\", \"report\": \"今日已签过（今日 +100，连续 8 天，累计 800 积分）；领旅行礼物 +8 积分；今日旅行名额已用完（能量 3，连签 3 天，本次 +共 8 积分）\", \"today_credit\": 100, \"streak_days\": 8, \"total_credits\": 800, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"领旅行礼物 +8 积分；今日旅行名额已用完（能量 3，连签 3 天，本次 +共 8 积分）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-11-06 00:05:08] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 积分（连续 9 天，累计 900 积分）\", \"credit\": 100, \"streak_days\": 9, \"total_credits\": 900, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"派 Buddy 去咖啡馆（2 小时后回）（能量 3，连签 3 天）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false}\n[2026-11-06 18:37:14] {\"result\": \"ALREADY\", \"report\": \"今日已签过（今日 +100，连续 9 天，累计 900 积分）；领旅行礼物 +7 积分；今日旅行名额已用完（能量 3，连签 3 天，本次 +共 7 积分）\", \"today_credit\": 100, \"streak_days\": 9, \"total_credits\": 900, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"领旅行礼物 +7 积分；今日旅行名额已用完（能量 3，连签 3 天，本次 +共 7 积分）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-11-07 00:05:06] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 积分（连续 10 天，累计 1000 积分）\", \"credit\": 100, \"streak_days\": 10, \"total_credits\": 1000, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"派 Buddy 去咖啡馆（1 小时后回）（能量 3，连签 0 天）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false}\n[2026-11-07 10:58:15] {\"result\": \"AUTH_ERROR\", \"reason\": \"HELPER_TIMEOUT\", \"report\": \"凭据处理超时，已停止子进程，请稍后重试\", \"needs_attention\": true}\n[2026-11-07 11:58:46] {\"result\": \"ALREADY\", \"report\": \"今日已签过（今日 +100，连续 10 天，累计 1000 积分）；领旅行礼物 +6 积分；今日旅行名额已用完（能量 3，连签 1 天，本次 +共 6 积分）\", \"today_credit\": 100, \"streak_days\": 10, \"total_credits\": 1000, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"领旅行礼物 +6 积分；今日旅行名额已用完（能量 3，连签 1 天，本次 +共 6 积分）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-11-08 00:05:06] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 积分（连续 11 天，累计 1100 积分）\", \"credit\": 100, \"streak_days\": 11, \"total_credits\": 1100, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"派 Buddy 去咖啡馆（2 小时后回）（能量 3，连签 1 天）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false}\n[2026-11-08 05:00:04] {\"result\": \"ALREADY\", \"report\": \"今日已签过（今日 +100，连续 11 天，累计 1100 积分）；领旅行礼物 +5 积分；今日旅行名额已用完（能量 3，连签 1 天，本次 +共 5 积分）\", \"today_credit\": 100, \"streak_days\": 11, \"total_credits\": 1100, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"领旅行礼物 +5 积分；今日旅行名额已用完（能量 3，连签 1 天，本次 +共 5 积分）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-11-09 00:05:09] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 积分（连续 12 天，累计 1200 积分）\", \"credit\": 100, \"streak_days\": 12, \"total_credits\": 1200, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"派 Buddy 去咖啡馆（3 小时后回）（能量 3，连签 2 天）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false}\n[2026-11-09 10:07:10] {\"result\": \"ALREADY\", \"report\": \"今日已签过（今日 +100，连续 12 天，累计 1200 积分）；领旅行礼物 +7 积分；今日旅行名额已用完（能量 3，连签 3 天，本次 +共 7 积分）\", \"today_credit\": 100, \"streak_days\": 12, \"total_credits\": 1200, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"领旅行礼物 +7 积分；今日旅行名额已用完（能量 3，连签 3 天，本次 +共 7 积分）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-11-10 00:05:08] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 积分（连续 13 天，累计 1300 积分）\", \"credit\": 100, \"streak_days\": 13, \"total_credits\": 1300, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"派 Buddy 去咖啡馆（3 小时后回）（能量 3，连签 3 天）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false}\n[2026-11-10 12:19:15] {\"result\": \"ALREADY\", \"report\": \"今日已签过（今日 +100，连续 13 天，累计 1300 积分）；领旅行礼物 +10 积分；今日旅行名额已用完（能量 3，连签 3 天，本次 +共 10 积分）\", \"today_credit\": 100, \"streak_days\": 13, \"total_credits\": 1300, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"领旅行礼物 +10 积分；今日旅行名额已用完（能量 3，连签 3 天，本次 +共 10 积分）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-11-10 22:49:52] {\"result\": \"ALREADY\", \"report\": \"今日已签过（今日 +100，连续 13 天，累计 1300 积分）\", \"today_credit\": 100, \"streak_days\": 13, \"total_credits\": 1300, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"今日旅行名额已用完；领取任务「分享一个技能给好友」（进度开始计）（能量 3，连签 3 天）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-11-11 00:05:07] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 积分（连续 14 天，累计 1400 积分）\", \"credit\": 100, \"streak_days\": 14, \"total_credits\": 1400, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"派 Buddy 去咖啡馆（3 小时后回）（能量 3，连签 0 天）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false}\n[2026-11-11 12:56:01] {\"result\": \"ALREADY\", \"report\": \"今日已签过（今日 +100，连续 14 天，累计 1400 积分）；领旅行礼物 +5 积分；今日旅行名额已用完（能量 3，连签 0 天，本次 +共 5 积分）\", \"today_credit\": 100, \"streak_days\": 14, \"total_credits\": 1400, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"领旅行礼物 +5 积分；今日旅行名额已用完（能量 3，连签 0 天，本次 +共 5 积分）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-11-12 00:05:08] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 积分（连续 15 天，累计 1500 积分）\", \"credit\": 100, \"streak_days\": 15, \"total_credits\": 1500, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"派 Buddy 去咖啡馆（2 小时后回）（能量 3，连签 1 天）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false}\n[2026-11-12 07:36:35] {\"result\": \"ALREADY\", \"report\": \"今日已签过（今日 +100，连续 15 天，累计 1500 积分）；领旅行礼物 +7 积分；今日旅行名额已用完（能量 3，连签 1 天，本次 +共 7 积分）\", \"today_credit\": 100, \"streak_days\": 15, \"total_credits\": 1500, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"领旅行礼物 +7 积分；今日旅行名额已用完（能量 3，连签 1 天，本次 +共 7 积分）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-11-13 20:08:48] {\"result\": \"ALREADY\", \"report\": \"今日已签过（服务端判定已领取）（今日 +100，连续 15 天，累计 1500 积分）\", \"today_credit\": 100, \"streak_days\": 15, \"total_credits\": 1500, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"派 Buddy 去咖啡馆（4 小时后回）（能量 3，连签 0 天）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false}\n[2026-11-13 20:08:49] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 积分（连续 16 天，累计 1600 积分）；服务端拒绝此操作（HTTP 403），请检查账号权限或活动条件；不能据此判断登录过期\", \"credit\": 100, \"streak_days\": 16, \"total_credits\": 1600, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"服务端拒绝此操作（HTTP 403），请检查账号权限或活动条件；不能据此判断登录过期\", \"growth_result\": \"FORBIDDEN\", \"needs_attention\": true, \"trigger\": \"poll\"}\n[2026-11-14 00:05:07] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 积分（连续 17 天，累计 1700 积分）\", \"credit\": 100, \"streak_days\": 17, \"total_credits\": 1700, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"Buddy 旅行中（咖啡馆，约 4 分钟后回）；Buddy 盲盒跳过：旅行尚未结束或礼物尚未领到（能量 3，连签 0 天）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false}\n[2026-11-14 01:00:09] {\"result\": \"ALREADY\", \"report\": \"今日已签过（今日 +100，连续 17 天，累计 1700 积分）；领旅行礼物 +10 积分；派 Buddy 去咖啡馆（4 小时后回）（能量 3，连签 0 天，本次 +共 10 积分）\", \"today_credit\": 100, \"streak_days\": 17, \"total_credits\": 1700, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"领旅行礼物 +10 积分；派 Buddy 去咖啡馆（4 小时后回）（能量 3，连签 0 天，本次 +共 10 积分）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-11-14 09:00:06] {\"result\": \"ALREADY\", \"report\": \"今日已签过（今日 +100，连续 17 天，累计 1700 积分）；领旅行礼物失败：grant credits failed；Buddy 盲盒跳过：旅行尚未结束或礼物尚未领到（能量 3，连签 0 天）\", \"today_credit\": 100, \"streak_days\": 17, \"total_credits\": 1700, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"领旅行礼物失败：grant credits failed；Buddy 盲盒跳过：旅行尚未结束或礼物尚未领到（能量 3，连签 0 天）\", \"growth_result\": \"GROWTH\", \"needs_attention\": true, \"trigger\": \"poll\"}\n[2026-11-15 00:05:06] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 积分（连续 18 天，累计 1800 积分）\", \"credit\": 100, \"streak_days\": 18, \"total_credits\": 1800, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"派 Buddy 去咖啡馆（3 小时后回）（能量 3，连签 1 天）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false}\n[2026-11-15 05:00:05] {\"result\": \"ALREADY\", \"report\": \"今日已签过（今日 +100，连续 18 天，累计 1800 积分）；领旅行礼物 +10 积分；今日旅行名额已用完（能量 3，连签 2 天，本次 +共 10 积分）\", \"today_credit\": 100, \"streak_days\": 18, \"total_credits\": 1800, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"领旅行礼物 +10 积分；今日旅行名额已用完（能量 3，连签 2 天，本次 +共 10 积分）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-11-16 13:00:06] {\"result\": \"ALREADY\", \"report\": \"今日已签过（服务端判定已领取）（今日 +100，连续 18 天，累计 1800 积分）\", \"today_credit\": 100, \"streak_days\": 18, \"total_credits\": 1800, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"派 Buddy 去咖啡馆（4 小时后回）（能量 3，连签 2 天）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false}\n[2026-11-16 13:00:07] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 积分（连续 19 天，累计 1900 积分）；服务端拒绝此操作（HTTP 403），请检查账号权限或活动条件；不能据此判断登录过期\", \"credit\": 100, \"streak_days\": 19, \"total_credits\": 1900, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"服务端拒绝此操作（HTTP 403），请检查账号权限或活动条件；不能据此判断登录过期\", \"growth_result\": \"FORBIDDEN\", \"needs_attention\": true, \"trigger\": \"poll\"}\n[2026-11-16 15:05:42] {\"result\": \"ALREADY\", \"report\": \"今日已签过（今日 +100，连续 19 天，累计 1900 积分）\", \"today_credit\": 100, \"streak_days\": 19, \"total_credits\": 1900, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"Buddy 旅行中（咖啡馆，约 1.9 小时后回）；Buddy 盲盒跳过：旅行尚未结束或礼物尚未领到（能量 3，连签 2 天）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-11-16 17:57:47] {\"result\": \"ALREADY\", \"report\": \"今日已签过（今日 +100，连续 19 天，累计 1900 积分）；领旅行礼物 +10 积分；今日旅行名额已用完（能量 3，连签 3 天，本次 +共 10 积分）\", \"today_credit\": 100, \"streak_days\": 19, \"total_credits\": 1900, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"领旅行礼物 +10 积分；今日旅行名额已用完（能量 3，连签 3 天，本次 +共 10 积分）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-11-17 00:05:08] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 积分（连续 20 天，累计 2000 积分）\", \"credit\": 100, \"streak_days\": 20, \"total_credits\": 2000, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"派 Buddy 去咖啡馆（4 小时后回）（能量 3，连签 3 天）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false}\n[2026-11-17 12:12:18] {\"result\": \"ALREADY\", \"report\": \"今日已签过（今日 +100，连续 20 天，累计 2000 积分）；领旅行礼物 +7 积分；今日旅行名额已用完（能量 3，连签 3 天，本次 +共 7 积分）\", \"today_credit\": 100, \"streak_days\": 20, \"total_credits\": 2000, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"领旅行礼物 +7 积分；今日旅行名额已用完（能量 3，连签 3 天，本次 +共 7 积分）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-11-18 12:38:15] {\"result\": \"ALREADY\", \"report\": \"今日已签过（服务端判定已领取）（今日 +100，连续 20 天，累计 2000 积分）\", \"today_credit\": 100, \"streak_days\": 20, \"total_credits\": 2000, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"派 Buddy 去咖啡馆（4 小时后回）（能量 3，连签 4 天）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false}\n[2026-11-18 12:38:16] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 积分（连续 21 天，累计 2100 积分）\", \"credit\": 100, \"streak_days\": 21, \"total_credits\": 2100, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"派 Buddy 跳过：Buddy 已在旅行中（能量 3，连签 4 天）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-11-18 18:37:05] {\"result\": \"ALREADY\", \"report\": \"今日已签过（今日 +100，连续 21 天，累计 2100 积分）；领旅行礼物 +6 积分；今日旅行名额已用完（能量 3，连签 4 天，本次 +共 6 积分）\", \"today_credit\": 100, \"streak_days\": 21, \"total_credits\": 2100, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"领旅行礼物 +6 积分；今日旅行名额已用完（能量 3，连签 4 天，本次 +共 6 积分）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-11-19 12:48:49] {\"result\": \"ALREADY\", \"report\": \"今日已签过（服务端判定已领取）（今日 +100，连续 21 天，累计 2100 积分）\", \"today_credit\": 100, \"streak_days\": 21, \"total_credits\": 2100, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"派 Buddy 去咖啡馆（4 小时后回）（能量 3，连签 0 天）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-11-19 12:48:49] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 积分（连续 22 天，累计 2200 积分）\", \"credit\": 100, \"streak_days\": 22, \"total_credits\": 2200, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"派 Buddy 跳过：Buddy 已在旅行中（能量 3，连签 0 天）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false}\n[2026-11-19 17:00:04] {\"result\": \"ALREADY\", \"report\": \"今日已签过（今日 +100，连续 22 天，累计 2200 积分）；领旅行礼物 +8 积分；今日旅行名额已用完（能量 3，连签 1 天，本次 +共 8 积分）\", \"today_credit\": 100, \"streak_days\": 22, \"total_credits\": 2200, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"领旅行礼物 +8 积分；今日旅行名额已用完（能量 3，连签 1 天，本次 +共 8 积分）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-11-20 10:27:45] {\"result\": \"ALREADY\", \"report\": \"今日已签过（服务端判定已领取）（今日 +100，连续 22 天，累计 2200 积分）\", \"today_credit\": 100, \"streak_days\": 22, \"total_credits\": 2200, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"派 Buddy 去咖啡馆（1 小时后回）（能量 3，连签 1 天）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-11-20 10:27:46] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 积分（连续 23 天，累计 2300 积分）\", \"credit\": 100, \"streak_days\": 23, \"total_credits\": 2300, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"派 Buddy 跳过：Buddy 已在旅行中（能量 3，连签 1 天）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false}\n[2026-11-20 13:00:06] {\"result\": \"ALREADY\", \"report\": \"今日已签过（今日 +100，连续 23 天，累计 2300 积分）；领旅行礼物 +9 积分；今日旅行名额已用完（能量 3，连签 1 天，本次 +共 9 积分）\", \"today_credit\": 100, \"streak_days\": 23, \"total_credits\": 2300, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"领旅行礼物 +9 积分；今日旅行名额已用完（能量 3，连签 1 天，本次 +共 9 积分）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-11-21 00:05:08] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 积分（连续 24 天，累计 2400 积分）\", \"credit\": 100, \"streak_days\": 24, \"total_credits\": 2400, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"派 Buddy 去咖啡馆（4 小时后回）（能量 3，连签 2 天）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false}\n[2026-11-21 23:10:30] {\"result\": \"ALREADY\", \"report\": \"今日已签过（今日 +100，连续 24 天，累计 2400 积分）；领旅行礼物 +5 积分；今日旅行名额已用完（能量 3，连签 2 天，本次 +共 5 积分）\", \"today_credit\": 100, \"streak_days\": 24, \"total_credits\": 2400, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"领旅行礼物 +5 积分；今日旅行名额已用完（能量 3，连签 2 天，本次 +共 5 积分）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-11-22 00:05:06] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 积分（连续 25 天，累计 2500 积分）\", \"credit\": 100, \"streak_days\": 25, \"total_credits\": 2500, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"派 Buddy 去咖啡馆（1 小时后回）（能量 3，连签 0 天）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false}\n[2026-11-22 14:43:42] {\"result\": \"ALREADY\", \"report\": \"今日已签过（今日 +100，连续 25 天，累计 2500 积分）；领旅行礼物 +9 积分；今日旅行名额已用完（能量 3，连签 0 天，本次 +共 9 积分）\", \"today_credit\": 100, \"streak_days\": 25, \"total_credits\": 2500, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"领旅行礼物 +9 积分；今日旅行名额已用完（能量 3，连签 0 天，本次 +共 9 积分）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-11-23 00:05:08] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 积分（连续 26 天，累计 2600 积分）\", \"credit\": 100, \"streak_days\": 26, \"total_credits\": 2600, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"派 Buddy 去咖啡馆（1 小时后回）（能量 3，连签 0 天）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false}\n[2026-11-23 12:45:54] {\"result\": \"ALREADY\", \"report\": \"今日已签过（今日 +100，连续 26 天，累计 2600 积分）；领旅行礼物 +7 积分；今日旅行名额已用完（能量 3，连签 0 天，本次 +共 7 积分）\", \"today_credit\": 100, \"streak_days\": 26, \"total_credits\": 2600, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"领旅行礼物 +7 积分；今日旅行名额已用完（能量 3，连签 0 天，本次 +共 7 积分）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-11-24 14:09:36] {\"result\": \"ALREADY\", \"report\": \"今日已签过（服务端判定已领取）（今日 +100，连续 26 天，累计 2600 积分）\", \"today_credit\": 100, \"streak_days\": 26, \"total_credits\": 2600, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"派 Buddy 去异人之下（3 小时后回）（能量 3，连签 1 天）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false}\n[2026-11-24 14:09:36] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 积分（连续 27 天，累计 2700 积分）\", \"credit\": 100, \"streak_days\": 27, \"total_credits\": 2700, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"派 Buddy 跳过：Buddy 已在旅行中（能量 3，连签 1 天）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-11-24 18:32:23] {\"result\": \"ALREADY\", \"report\": \"今日已签过（今日 +100，连续 27 天，累计 2700 积分）；领旅行礼物 +7 积分；今日旅行名额已用完（能量 3，连签 2 天，本次 +共 7 积分）\", \"today_credit\": 100, \"streak_days\": 27, \"total_credits\": 2700, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"领旅行礼物 +7 积分；今日旅行名额已用完（能量 3，连签 2 天，本次 +共 7 积分）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-11-25 00:05:06] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 积分（连续 28 天，累计 2800 积分）\", \"credit\": 100, \"streak_days\": 28, \"total_credits\": 2800, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"派 Buddy 去异人之下（4 小时后回）（能量 3，连签 2 天）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false}\n[2026-11-25 07:51:26] {\"result\": \"ALREADY\", \"report\": \"今日已签过（今日 +100，连续 28 天，累计 2800 积分）；领旅行礼物 +10 积分；今日旅行名额已用完（能量 3，连签 3 天，本次 +共 10 积分）\", \"today_credit\": 100, \"streak_days\": 28, \"total_credits\": 2800, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"领旅行礼物 +10 积分；今日旅行名额已用完（能量 3，连签 3 天，本次 +共 10 积分）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-11-26 00:05:06] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 积分（连续 29 天，累计 2900 积分）\", \"credit\": 100, \"streak_days\": 29, \"total_credits\": 2900, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"派 Buddy 去异人之下（4 小时后回）（能量 3，连签 3 天）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false}\n[2026-11-26 14:56:43] {\"result\": \"ALREADY\", \"report\": \"今日已签过（今日 +100，连续 29 天，累计 2900 积分）；领旅行礼物 +6 积分；今日旅行名额已用完（能量 3，连签 4 天，本次 +共 6 积分）\", \"today_credit\": 100, \"streak_days\": 29, \"total_credits\": 2900, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"领旅行礼物 +6 积分；今日旅行名额已用完（能量 3，连签 4 天，本次 +共 6 积分）\", \"growth_result\": \"GROWTH\", \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-11-26 22:34:34] {\"result\": \"ALREADY\", \"report\": \"今日已签过（今日 +100，连续 29 天，累计 2900 积分）\", \"today_credit\": 100, \"streak_days\": 29, \"total_credits\": 2900, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"今日旅行名额已用完（能量 3，连签 4 天）\", \"growth_result\": \"GROWTH\", \"growth_credits\": 0, \"credits_gained\": 0, \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-11-26 22:35:39] {\"result\": \"ALREADY\", \"report\": \"今日已签过（今日 +100，连续 29 天，累计 2900 积分）\", \"today_credit\": 100, \"streak_days\": 29, \"total_credits\": 2900, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"今日旅行名额已用完（能量 3，连签 4 天）\", \"growth_result\": \"GROWTH\", \"growth_credits\": 0, \"credits_gained\": 0, \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-11-27 00:05:06] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 积分（连续 30 天，累计 3000 积分）\", \"credit\": 100, \"streak_days\": 30, \"total_credits\": 3000, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"派 Buddy 去异人之下（4 小时后回）（能量 3，连签 4 天）\", \"growth_result\": \"GROWTH\", \"growth_credits\": 0, \"credits_gained\": 100, \"needs_attention\": false}\n[2026-11-27 08:13:12] {\"result\": \"ALREADY\", \"report\": \"今日已签过（今日 +100，连续 30 天，累计 3000 积分）；领旅行礼物 +7 积分；今日旅行名额已用完（能量 3，连签 5 天，本次 +共 7 积分）\", \"today_credit\": 100, \"streak_days\": 30, \"total_credits\": 3000, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"领旅行礼物 +7 积分；今日旅行名额已用完（能量 3，连签 5 天，本次 +共 7 积分）\", \"growth_result\": \"GROWTH\", \"growth_credits\": 7, \"credits_gained\": 7, \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-11-28 00:05:06] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 积分（连续 31 天，累计 3100 积分）\", \"credit\": 100, \"streak_days\": 31, \"total_credits\": 3100, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"派 Buddy 去异人之下（4 小时后回）（能量 3，连签 5 天）\", \"growth_result\": \"GROWTH\", \"growth_credits\": 0, \"credits_gained\": 100, \"needs_attention\": false}\n[2026-11-28 12:34:12] {\"result\": \"ALREADY\", \"report\": \"今日已签过（今日 +100，连续 31 天，累计 3100 积分）；领旅行礼物 +8 积分；今日旅行名额已用完（能量 3，连签 5 天，本次 +共 8 积分）\", \"today_credit\": 100, \"streak_days\": 31, \"total_credits\": 3100, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"领旅行礼物 +8 积分；今日旅行名额已用完（能量 3，连签 5 天，本次 +共 8 积分）\", \"growth_result\": \"GROWTH\", \"growth_credits\": 8, \"credits_gained\": 8, \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-11-29 00:05:07] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 积分（连续 32 天，累计 3200 积分）\", \"credit\": 100, \"streak_days\": 32, \"total_credits\": 3200, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"派 Buddy 去异人之下（4 小时后回）（能量 3，连签 6 天）\", \"growth_result\": \"GROWTH\", \"growth_credits\": 0, \"credits_gained\": 100, \"needs_attention\": false}\n[2026-11-29 15:30:55] {\"result\": \"ALREADY\", \"report\": \"今日已签过（今日 +100，连续 32 天，累计 3200 积分）；领旅行礼物 +6 积分；今日旅行名额已用完（能量 3，连签 6 天，本次 +共 6 积分）\", \"today_credit\": 100, \"streak_days\": 32, \"total_credits\": 3200, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"领旅行礼物 +6 积分；今日旅行名额已用完（能量 3，连签 6 天，本次 +共 6 积分）\", \"growth_result\": \"GROWTH\", \"growth_credits\": 6, \"credits_gained\": 6, \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-11-29 17:00:06] {\"result\": \"ALREADY\", \"report\": \"今日已签过（今日 +100，连续 32 天，累计 3200 积分）\", \"today_credit\": 100, \"streak_days\": 32, \"total_credits\": 3200, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"今日旅行名额已用完；连登兑换「入门」（+2 能量 +1 补登卡 +1 次抽奖）；开盲盒获得：10 积分（能量 5，连签 7 天）\", \"growth_result\": \"GROWTH\", \"growth_credits\": 0, \"credits_gained\": 0, \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-11-29 21:00:07] {\"result\": \"ALREADY\", \"report\": \"今日已签过（今日 +100，连续 32 天，累计 3200 积分）\", \"today_credit\": 100, \"streak_days\": 32, \"total_credits\": 3200, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"今日旅行名额已用完；补登 2026-11-22（剩 0 张卡）（能量 5，连签 8 天）\", \"growth_result\": \"GROWTH\", \"growth_credits\": 0, \"credits_gained\": 0, \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-11-30 00:05:06] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 积分（连续 33 天，累计 3300 积分）\", \"credit\": 100, \"streak_days\": 33, \"total_credits\": 3300, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"派 Buddy 去异人之下（4 小时后回）（能量 5，连签 9 天）\", \"growth_result\": \"GROWTH\", \"growth_credits\": 0, \"credits_gained\": 100, \"needs_attention\": false}\n[2026-11-30 10:02:10] {\"result\": \"ALREADY\", \"report\": \"今日已签过（今日 +100，连续 33 天，累计 3300 积分）；领旅行礼物 +9 积分；今日旅行名额已用完（能量 5，连签 9 天，本次 +共 9 积分）\", \"today_credit\": 100, \"streak_days\": 33, \"total_credits\": 3300, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"领旅行礼物 +9 积分；今日旅行名额已用完（能量 5，连签 9 天，本次 +共 9 积分）\", \"growth_result\": \"GROWTH\", \"growth_credits\": 9, \"credits_gained\": 9, \"needs_attention\": false, \"trigger\": \"poll\"}\n[2026-12-01 00:05:06] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 积分（连续 34 天，累计 3400 积分）\", \"credit\": 100, \"streak_days\": 34, \"total_credits\": 3400, \"is_streak_day\": false, \"next_streak_day\": 0, \"growth\": \"派 Buddy 去异人之下（4 小时后回）（能量 5，连签 0 天）\", \"growth_result\": \"GROWTH\", \"growth_credits\": 0, \"credits_gained\": 100, \"needs_attention\": false}"
+    },
+    {
+      "Platform": "Qoder CN",
+      "Path": "wrappers\\qoder-cn\\qoder_cn_signin.log",
+      "Size": "4.5 KB",
+      "LastWrite": "11-18 12:35",
+      "LastResult": "CLAIMED",
+      "Status": "OK",
+      "Detail": "CLAIMED：成功领取 100 Credits（act-20261116-854），领取后 30 天有效",
+      "Tail": "[2026-11-01 11:05:04] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 Credits（act-20261101-511），领取后 30 天有效\", \"needs_attention\": false, \"http\": 200, \"campaign\": \"act-20261101-511\", \"credits\": 100, \"token_expires_at\": \"2026-12-01T00:13:43Z\"}\n[2026-11-02 13:56:07] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 Credits（act-20261102-840），领取后 30 天有效\", \"needs_attention\": false, \"http\": 200, \"campaign\": \"act-20261102-840\", \"credits\": 100, \"token_expires_at\": \"2026-12-01T00:13:43Z\"}\n[2026-11-03 12:45:39] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 Credits（act-20261102-349），领取后 30 天有效\", \"needs_attention\": false, \"http\": 200, \"campaign\": \"act-20261102-349\", \"credits\": 100, \"token_expires_at\": \"2026-12-01T00:13:43Z\"}\n[2026-11-04 13:47:52] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 Credits（act-20261102-176），领取后 30 天有效\", \"needs_attention\": false, \"http\": 200, \"campaign\": \"act-20261102-176\", \"credits\": 100, \"token_expires_at\": \"2026-12-01T00:13:43Z\"}\n[2026-11-05 16:16:43] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 Credits（act-20261102-067），领取后 30 天有效\", \"needs_attention\": false, \"http\": 200, \"campaign\": \"act-20261102-067\", \"credits\": 100, \"token_expires_at\": \"2026-12-01T00:13:43Z\"}\n[2026-11-06 18:32:17] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 Credits（act-20261102-969），领取后 30 天有效\", \"needs_attention\": false, \"http\": 200, \"campaign\": \"act-20261102-969\", \"credits\": 100, \"token_expires_at\": \"2026-12-01T00:13:43Z\"}\n[2026-11-07 11:01:31] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 Credits（act-20261102-761），领取后 30 天有效\", \"needs_attention\": false, \"http\": 200, \"campaign\": \"act-20261102-761\", \"credits\": 100, \"token_expires_at\": \"2026-12-01T00:13:43Z\"}\n[2026-11-08 11:05:04] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 Credits（act-20261108-326），领取后 30 天有效\", \"needs_attention\": false, \"http\": 200, \"campaign\": \"act-20261108-326\", \"credits\": 100, \"token_expires_at\": \"2026-12-01T00:13:43Z\"}\n[2026-11-09 10:05:04] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 Credits（act-20261108-259），领取后 30 天有效\", \"needs_attention\": false, \"http\": 200, \"campaign\": \"act-20261108-259\", \"credits\": 100, \"token_expires_at\": \"2026-12-01T00:13:43Z\"}\n[2026-11-10 12:09:44] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 Credits（act-20261109-380），领取后 30 天有效\", \"needs_attention\": false, \"http\": 200, \"campaign\": \"act-20261109-380\", \"credits\": 100, \"token_expires_at\": \"2026-12-01T00:13:43Z\"}\n[2026-11-11 12:53:48] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 Credits（act-20261109-549），领取后 30 天有效\", \"needs_attention\": false, \"http\": 200, \"campaign\": \"act-20261109-549\", \"credits\": 100, \"token_expires_at\": \"2026-12-01T00:13:43Z\"}\n[2026-11-13 20:02:42] {\"result\": \"NETWORK\", \"report\": \"网络请求失败：<urlopen error [Errno 11001] getaddrinfo failed>\", \"needs_attention\": true, \"http\": 0, \"token_expires_at\": \"2026-12-01T00:13:43Z\"}\n[2026-11-13 20:08:25] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 Credits（act-20261109-618），领取后 30 天有效\", \"needs_attention\": false, \"http\": 200, \"campaign\": \"act-20261109-618\", \"credits\": 100, \"token_expires_at\": \"2026-12-01T00:13:43Z\"}\n[2026-11-14 10:05:04] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 Credits（act-20261109-678），领取后 30 天有效\", \"needs_attention\": false, \"http\": 200, \"campaign\": \"act-20261109-678\", \"credits\": 100, \"token_expires_at\": \"2026-12-01T00:13:43Z\"}\n[2026-11-15 10:05:04] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 Credits（act-20261109-952），领取后 30 天有效\", \"needs_attention\": false, \"http\": 200, \"campaign\": \"act-20261109-952\", \"credits\": 100, \"token_expires_at\": \"2026-12-01T00:13:43Z\"}\n[2026-11-16 12:58:16] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 Credits（act-20261116-448），领取后 30 天有效\", \"needs_attention\": false, \"http\": 200, \"campaign\": \"act-20261116-448\", \"credits\": 100, \"token_expires_at\": \"2026-12-01T00:13:43Z\"}\n[2026-11-17 12:09:58] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 Credits（act-20261116-239），领取后 30 天有效\", \"needs_attention\": false, \"http\": 200, \"campaign\": \"act-20261116-239\", \"credits\": 100, \"token_expires_at\": \"2026-12-01T00:13:43Z\"}\n[2026-11-18 12:35:25] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 Credits（act-20261116-854），领取后 30 天有效\", \"needs_attention\": false, \"http\": 200, \"campaign\": \"act-20261116-854\", \"credits\": 100, \"token_expires_at\": \"2026-12-01T00:13:43Z\"}"
+    },
+    {
+      "Platform": "Qoder Intl",
+      "Path": "wrappers\\qoder-intl\\qoder_intl_signin.log",
+      "Size": "4.8 KB",
+      "LastWrite": "11-18 12:35",
+      "LastResult": "CLAIMED",
+      "Status": "OK",
+      "Detail": "CLAIMED：成功领取 100 Credits（act-20261116-177），领取后 30 天有效",
+      "Tail": "[2026-11-01 11:07:03] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 Credits（act-20261101-825），领取后 30 天有效\", \"needs_attention\": false, \"http\": 200, \"campaign\": \"act-20261101-825\", \"credits\": 100, \"token_expires_at\": \"2026-11-28T08:27:43Z\"}\n[2026-11-02 13:56:07] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 Credits（act-20261102-691），领取后 30 天有效\", \"needs_attention\": false, \"http\": 200, \"campaign\": \"act-20261102-691\", \"credits\": 100, \"token_expires_at\": \"2026-11-28T08:27:43Z\"}\n[2026-11-03 12:45:39] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 Credits（act-20261102-734），领取后 30 天有效\", \"needs_attention\": false, \"http\": 200, \"campaign\": \"act-20261102-734\", \"credits\": 100, \"token_expires_at\": \"2026-11-28T08:27:43Z\"}\n[2026-11-04 13:47:53] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 Credits（act-20261102-503），领取后 30 天有效\", \"needs_attention\": false, \"http\": 200, \"campaign\": \"act-20261102-503\", \"credits\": 100, \"token_expires_at\": \"2026-11-28T08:27:43Z\"}\n[2026-11-05 16:16:44] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 Credits（act-20261102-287），领取后 30 天有效\", \"needs_attention\": false, \"http\": 200, \"campaign\": \"act-20261102-287\", \"credits\": 100, \"token_expires_at\": \"2026-11-28T08:27:43Z\"}\n[2026-11-06 18:32:17] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 Credits（act-20261102-999），领取后 30 天有效\", \"needs_attention\": false, \"http\": 200, \"campaign\": \"act-20261102-999\", \"credits\": 100, \"token_expires_at\": \"2026-11-28T08:27:43Z\"}\n[2026-11-07 11:01:31] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 Credits（act-20261102-087），领取后 30 天有效\", \"needs_attention\": false, \"http\": 200, \"campaign\": \"act-20261102-087\", \"credits\": 100, \"token_expires_at\": \"2026-11-28T08:27:43Z\"}\n[2026-11-08 10:07:03] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 Credits（act-20261102-428），领取后 30 天有效\", \"needs_attention\": false, \"http\": 200, \"campaign\": \"act-20261102-428\", \"credits\": 100, \"token_expires_at\": \"2026-11-28T08:27:43Z\"}\n[2026-11-09 10:07:04] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 Credits（act-20261109-079），领取后 30 天有效\", \"needs_attention\": false, \"http\": 200, \"campaign\": \"act-20261109-079\", \"credits\": 100, \"token_expires_at\": \"2026-11-28T08:27:43Z\"}\n[2026-11-10 12:09:44] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 Credits（act-20261109-955），领取后 30 天有效\", \"needs_attention\": false, \"http\": 200, \"campaign\": \"act-20261109-955\", \"credits\": 100, \"token_expires_at\": \"2026-11-28T08:27:43Z\"}\n[2026-11-10 22:43:29] {\"result\": \"CLAIMED\", \"report\": \"成功领取 2000 Credits（act-20261110-699），领取后 3 天有效\", \"needs_attention\": false, \"http\": 200, \"campaign\": \"act-20261110-699\", \"credits\": 2000, \"token_expires_at\": \"2026-11-28T08:27:43Z\"}\n[2026-11-11 12:53:48] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 Credits（act-20261109-060），领取后 30 天有效\", \"needs_attention\": false, \"http\": 200, \"campaign\": \"act-20261109-060\", \"credits\": 100, \"token_expires_at\": \"2026-11-28T08:27:43Z\"}\n[2026-11-13 20:02:42] {\"result\": \"NETWORK\", \"report\": \"网络请求失败：<urlopen error [Errno 11001] getaddrinfo failed>\", \"needs_attention\": true, \"http\": 0, \"token_expires_at\": \"2026-11-28T08:27:43Z\"}\n[2026-11-13 20:08:25] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 Credits（act-20261109-708），领取后 30 天有效\", \"needs_attention\": false, \"http\": 200, \"campaign\": \"act-20261109-708\", \"credits\": 100, \"token_expires_at\": \"2026-11-28T08:27:43Z\"}\n[2026-11-14 10:07:04] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 Credits（act-20261109-936），领取后 30 天有效\", \"needs_attention\": false, \"http\": 200, \"campaign\": \"act-20261109-936\", \"credits\": 100, \"token_expires_at\": \"2026-11-28T08:27:43Z\"}\n[2026-11-15 10:07:04] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 Credits（act-20261109-344），领取后 30 天有效\", \"needs_attention\": false, \"http\": 200, \"campaign\": \"act-20261109-344\", \"credits\": 100, \"token_expires_at\": \"2026-11-28T08:27:43Z\"}\n[2026-11-16 12:58:16] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 Credits（act-20261109-580），领取后 30 天有效\", \"needs_attention\": false, \"http\": 200, \"campaign\": \"act-20261109-580\", \"credits\": 100, \"token_expires_at\": \"2026-11-28T08:27:43Z\"}\n[2026-11-17 12:09:58] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 Credits（act-20261116-930），领取后 30 天有效\", \"needs_attention\": false, \"http\": 200, \"campaign\": \"act-20261116-930\", \"credits\": 100, \"token_expires_at\": \"2026-11-28T08:27:43Z\"}\n[2026-11-18 12:35:25] {\"result\": \"CLAIMED\", \"report\": \"成功领取 100 Credits（act-20261116-177），领取后 30 天有效\", \"needs_attention\": false, \"http\": 200, \"campaign\": \"act-20261116-177\", \"credits\": 100, \"token_expires_at\": \"2026-11-28T08:27:43Z\"}"
+    },
+    {
+      "Platform": "MiniMax Code",
+      "Path": "wrappers\\minimax\\minimax_code_signin.log",
+      "Size": "17.7 KB",
+      "LastWrite": "12-01 00:10",
+      "LastResult": "CLAIMED",
+      "Status": "OK",
+      "Detail": "CLAIMED：成功领取 1000 积分（连签第 4 天）",
+      "Tail": "{\"result\": \"ALREADY\", \"report\": \"今日已签过（连签第 5 天）\", \"day_no\": 5, \"points\": 400}\n\n===== 2026-11-25 08:19:33 =====\n{\"result\": \"ALREADY\", \"report\": \"今日已签过（连签第 5 天）\", \"day_no\": 5, \"points\": 400}\n\n===== 2026-11-25 10:06:27 =====\n{\"result\": \"ALREADY\", \"report\": \"今日已签过（连签第 5 天）\", \"day_no\": 5, \"points\": 400}\n\n===== 2026-11-25 10:10:01 =====\n{\"result\": \"ALREADY\", \"report\": \"今日已签过（连签第 5 天）\", \"day_no\": 5, \"points\": 400}\n\n===== 2026-11-25 14:17:19 =====\n{\"result\": \"ALREADY\", \"report\": \"今日已签过（连签第 5 天）\", \"day_no\": 5, \"points\": 400}\n\n===== 2026-11-25 16:54:57 =====\n{\"result\": \"ALREADY\", \"report\": \"今日已签过（连签第 5 天）\", \"day_no\": 5, \"points\": 400}\n\n===== 2026-11-25 17:11:52 =====\n{\"result\": \"ALREADY\", \"report\": \"今日已签过（连签第 5 天）\", \"day_no\": 5, \"points\": 400}\n\n===== 2026-11-25 18:10:01 =====\n{\"result\": \"ALREADY\", \"report\": \"今日已签过（连签第 5 天）\", \"day_no\": 5, \"points\": 400}\n\n===== 2026-11-26 00:10:02 =====\n{\"result\": \"CLAIMED\", \"report\": \"成功领取 400 积分（连签第 6 天）\", \"day_no\": 6, \"points\": 400}\n\n===== 2026-11-26 14:53:11 =====\n{\"result\": \"ALREADY\", \"report\": \"今日已签过（连签第 6 天）\", \"day_no\": 6, \"points\": 400}\n\n===== 2026-11-26 14:56:34 =====\n{\"result\": \"ALREADY\", \"report\": \"今日已签过（连签第 6 天）\", \"day_no\": 6, \"points\": 400}\n\n===== 2026-11-26 18:10:01 =====\n{\"result\": \"ALREADY\", \"report\": \"今日已签过（连签第 6 天）\", \"day_no\": 6, \"points\": 400}\n\n===== 2026-11-27 00:10:01 =====\n{\"result\": \"CLAIMED\", \"report\": \"成功领取 1000 积分（连签第 7 天）\", \"day_no\": 7, \"points\": 1000}\n\n===== 2026-11-27 08:08:46 =====\n{\"result\": \"ALREADY\", \"report\": \"今日已签过（连签第 7 天）\", \"day_no\": 7, \"points\": 1000}\n\n===== 2026-11-27 10:21:23 =====\n{\"result\": \"ALREADY\", \"report\": \"今日已签过（连签第 7 天）\", \"day_no\": 7, \"points\": 1000}\n\n===== 2026-11-27 18:10:01 =====\n{\"result\": \"ALREADY\", \"report\": \"今日已签过（连签第 7 天）\", \"day_no\": 7, \"points\": 1000}\n\n===== 2026-11-28 00:10:01 =====\n{\"result\": \"CLAIMED\", \"report\": \"成功领取 400 积分（连签第 1 天）\", \"day_no\": 1, \"points\": 400}\n\n===== 2026-11-28 12:31:38 =====\n{\"result\": \"ALREADY\", \"report\": \"今日已签过（连签第 1 天）\", \"day_no\": 1, \"points\": 400}\n\n===== 2026-11-28 12:34:06 =====\n{\"result\": \"ALREADY\", \"report\": \"今日已签过（连签第 1 天）\", \"day_no\": 1, \"points\": 400}\n\n===== 2026-11-28 13:38:03 =====\n{\"result\": \"ALREADY\", \"report\": \"今日已签过（连签第 1 天）\", \"day_no\": 1, \"points\": 400}\n\n===== 2026-11-28 18:10:01 =====\n{\"result\": \"ALREADY\", \"report\": \"今日已签过（连签第 1 天）\", \"day_no\": 1, \"points\": 400}\n\n===== 2026-11-28 23:39:17 =====\n{\"result\": \"NETWORK\", \"report\": \"网络不可达，签到跳过（<urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>）\"}\n\n===== 2026-11-29 00:10:01 =====\n{\"result\": \"CLAIMED\", \"report\": \"成功领取 400 积分（连签第 2 天）\", \"day_no\": 2, \"points\": 400}\n\n===== 2026-11-29 15:20:13 =====\n{\"result\": \"ALREADY\", \"report\": \"今日已签过（连签第 2 天）\", \"day_no\": 2, \"points\": 400}\n\n===== 2026-11-29 15:23:27 =====\n{\"result\": \"ALREADY\", \"report\": \"今日已签过（连签第 2 天）\", \"day_no\": 2, \"points\": 400}\n\n===== 2026-11-29 18:30:35 =====\n{\"result\": \"ALREADY\", \"report\": \"今日已签过（连签第 2 天）\", \"day_no\": 2, \"points\": 400}\n\n===== 2026-11-29 18:36:28 =====\n{\"result\": \"ALREADY\", \"report\": \"今日已签过（连签第 2 天）\", \"day_no\": 2, \"points\": 400}\n\n===== 2026-11-29 18:51:37 =====\n{\"result\": \"ALREADY\", \"report\": \"今日已签过（连签第 2 天）\", \"day_no\": 2, \"points\": 400}\n\n===== 2026-11-30 00:02:58 =====\n{\"result\": \"CLAIMED\", \"report\": \"成功领取 400 积分（连签第 3 天）\", \"day_no\": 3, \"points\": 400}\n\n===== 2026-11-30 00:10:01 =====\n{\"result\": \"ALREADY\", \"report\": \"今日已签过（连签第 3 天）\", \"day_no\": 3, \"points\": 400}\n\n===== 2026-11-30 09:59:12 =====\n{\"result\": \"ALREADY\", \"report\": \"今日已签过（连签第 3 天）\", \"day_no\": 3, \"points\": 400}\n\n===== 2026-11-30 10:10:01 =====\n{\"result\": \"ALREADY\", \"report\": \"今日已签过（连签第 3 天）\", \"day_no\": 3, \"points\": 400}\n\n===== 2026-11-30 18:10:01 =====\n{\"result\": \"ALREADY\", \"report\": \"今日已签过（连签第 3 天）\", \"day_no\": 3, \"points\": 400}\n\n===== 2026-12-01 00:10:01 =====\n{\"result\": \"CLAIMED\", \"report\": \"成功领取 1000 积分（连签第 4 天）\", \"day_no\": 4, \"points\": 1000}"
+    },
+    {
+      "Platform": "Trae CN",
+      "Path": "wrappers\\trae\\trae_signin.log",
+      "Size": "201.6 KB",
+      "LastWrite": "12-01 00:23",
+      "LastResult": "exit=0; refresh=no",
+      "Status": "OK",
+      "Detail": "exit=0; refresh=no",
+      "Tail": "║ 🕒 启动时间: 2026-11-30 00:23:01                   ║\n║ 👥 账号数量: 1                                     ║\n╚════════════════════════════════════════════════════╝\n☑️  [用户REDACTED] 今日已签到，跳过\n✅ 全部账号今日均已完成，无需请求接口\n\n╔════════════════════════════════════════════════════╗\n║ 🏁 Trae SOLO 签到完成                              ║\n║ ✅ 成功 0  ☑️ 已签 1  ⏳ 待重试 0  ❌ 失败 0          ║\n║ 🕒 结束时间: 2026-11-30 00:23:01                   ║\n╚════════════════════════════════════════════════════╝\n☑️ [已签到] 用户REDACTED：今日已完成（2026-11-30 00:02:59），跳过请求\nconfig_token_sync=no\ntrae exit=0 refresh_token_changed=no log=C:\\stack-root\n\n===== 2026-11-30 09:59:12 scheduled =====\n🔁 [缓存] 已用上次续期的 token 覆盖 1 个账号\n\n╔════════════════════════════════════════════════════╗\n║ 🤖 Trae SOLO 每日签到脚本（多账号）                ║\n║ 🕒 启动时间: 2026-11-30 09:59:13                   ║\n║ 👥 账号数量: 1                                     ║\n╚════════════════════════════════════════════════════╝\n☑️  [用户REDACTED] 今日已签到，跳过\n✅ 全部账号今日均已完成，无需请求接口\n\n╔════════════════════════════════════════════════════╗\n║ 🏁 Trae SOLO 签到完成                              ║\n║ ✅ 成功 0  ☑️ 已签 1  ⏳ 待重试 0  ❌ 失败 0          ║\n║ 🕒 结束时间: 2026-11-30 09:59:13                   ║\n╚════════════════════════════════════════════════════╝\n☑️ [已签到] 用户REDACTED：今日已完成（2026-11-30 00:02:59），跳过请求\nconfig_token_sync=no\ntrae exit=0 refresh_token_changed=no log=C:\\stack-root\n\n===== 2026-11-30 12:23:01 scheduled =====\n🔁 [缓存] 已用上次续期的 token 覆盖 1 个账号\n\n╔════════════════════════════════════════════════════╗\n║ 🤖 Trae SOLO 每日签到脚本（多账号）                ║\n║ 🕒 启动时间: 2026-11-30 12:23:01                   ║\n║ 👥 账号数量: 1                                     ║\n╚════════════════════════════════════════════════════╝\n☑️  [用户REDACTED] 今日已签到，跳过\n✅ 全部账号今日均已完成，无需请求接口\n\n╔════════════════════════════════════════════════════╗\n║ 🏁 Trae SOLO 签到完成                              ║\n║ ✅ 成功 0  ☑️ 已签 1  ⏳ 待重试 0  ❌ 失败 0          ║\n║ 🕒 结束时间: 2026-11-30 12:23:01                   ║\n╚════════════════════════════════════════════════════╝\n☑️ [已签到] 用户REDACTED：今日已完成（2026-11-30 00:02:59），跳过请求\nconfig_token_sync=no\ntrae exit=0 refresh_token_changed=no log=C:\\stack-root\n\n===== 2026-11-30 18:23:01 scheduled =====\n🔁 [缓存] 已用上次续期的 token 覆盖 1 个账号\n\n╔════════════════════════════════════════════════════╗\n║ 🤖 Trae SOLO 每日签到脚本（多账号）                ║\n║ 🕒 启动时间: 2026-11-30 18:23:01                   ║\n║ 👥 账号数量: 1                                     ║\n╚════════════════════════════════════════════════════╝\n☑️  [用户REDACTED] 今日已签到，跳过\n✅ 全部账号今日均已完成，无需请求接口\n\n╔════════════════════════════════════════════════════╗\n║ 🏁 Trae SOLO 签到完成                              ║\n║ ✅ 成功 0  ☑️ 已签 1  ⏳ 待重试 0  ❌ 失败 0          ║\n║ 🕒 结束时间: 2026-11-30 18:23:01                   ║\n╚════════════════════════════════════════════════════╝\n☑️ [已签到] 用户REDACTED：今日已完成（2026-11-30 00:02:59），跳过请求\nconfig_token_sync=no\ntrae exit=0 refresh_token_changed=no log=C:\\stack-root\n\n===== 2026-12-01 00:23:01 scheduled =====\n🔁 [缓存] 已用上次续期的 token 覆盖 1 个账号\n\n╔════════════════════════════════════════════════════╗\n║ 🤖 Trae SOLO 每日签到脚本（多账号）                ║\n║ 🕒 启动时间: 2026-12-01 00:23:01                   ║\n║ 👥 账号数量: 1                                     ║\n╚════════════════════════════════════════════════════╝\n🎲 [错峰] 随机等待 6 秒再请求…\n📱 [设备号] 用户REDACTED: REDACTED\n\n┌────────────────────────────────────────────────────┐\n│ 📡 用户REDACTED 签到状态查询                    │\n└────────────────────────────────────────────────────┘\n📊 [状态] 今日已签: False   积分: 100   开放: True\n🎉 [结果] 签到成功（已回查确认）\n\n╔════════════════════════════════════════════════════╗\n║ 🏁 Trae SOLO 签到完成                              ║\n║ ✅ 成功 1  ☑️ 已签 0  ⏳ 待重试 0  ❌ 失败 0          ║\n║ 🕒 结束时间: 2026-12-01 00:23:08                   ║\n╚════════════════════════════════════════════════════╝\n✅ [签到成功] 用户REDACTED：签到成功，当前余额 4,762.24\nconfig_token_sync=no\ntrae exit=0 refresh_token_changed=no log=C:\\stack-root"
+    }
+  ],
+  "generated_at": "2026-12-01T01:13:52.0306782+08:00",
+  "lifecycle": [
+    {
+      "Item": "本地备份",
+      "Status": "OK",
+      "Detail": "迁移前备份存在"
+    },
+    {
+      "Item": "备份密码",
+      "Status": "OK",
+      "Detail": "密码文件存在"
+    },
+    {
+      "Item": "人工复核",
+      "Status": "OK",
+      "Detail": "距离上次复核 30 天"
+    }
+  ],
+  "overall": "WARN",
+  "fail_count": 0,
+  "tasks": [
+    {
+      "Task": "WorkBuddyAutoSignin",
+      "Platform": "WorkBuddy",
+      "State": "Ready",
+      "LastRun": "12-01 00:05",
+      "Result": "0",
+      "NextRun": "12-02 00:05",
+      "Missed": "0",
+      "Status": "OK"
+    },
+    {
+      "Task": "WorkBuddyGrowthPoll",
+      "Platform": "WorkBuddy",
+      "State": "Ready",
+      "LastRun": "12-01 01:00",
+      "Result": "0",
+      "NextRun": "12-01 05:00",
+      "Missed": "0",
+      "Status": "OK"
+    },
+    {
+      "Task": "QoderDailyCredits",
+      "Platform": "Qoder CN",
+      "State": "Ready",
+      "LastRun": "11-30 23:05",
+      "Result": "0",
+      "NextRun": "12-01 10:05",
+      "Missed": "0",
+      "Status": "OK"
+    },
+    {
+      "Task": "QoderIntlDailyCredits",
+      "Platform": "Qoder Intl",
+      "State": "Ready",
+      "LastRun": "11-30 23:07",
+      "Result": "0",
+      "NextRun": "12-01 10:07",
+      "Missed": "0",
+      "Status": "OK"
+    },
+    {
+      "Task": "MiniMaxCodeSignin",
+      "Platform": "MiniMax Code",
+      "State": "Ready",
+      "LastRun": "12-01 00:10",
+      "Result": "0",
+      "NextRun": "12-01 10:10",
+      "Missed": "0",
+      "Status": "OK"
+    },
+    {
+      "Task": "TraeAutoSignin",
+      "Platform": "Trae CN",
+      "State": "Ready",
+      "LastRun": "12-01 00:23",
+      "Result": "0",
+      "NextRun": "12-01 12:23",
+      "Missed": "0",
+      "Status": "OK"
+    }
+  ]
+}

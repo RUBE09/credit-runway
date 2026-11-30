@@ -1,0 +1,143 @@
+{
+  "note": "签到栈的单一配置来源：平台、计划任务、触发时间、日志、阈值。README/MANIFEST 的任务表由 tools/sync-config.py 生成；脚本运行时直接读取本文件。",
+  "version": 1,
+  "paths": {
+    "reports": "monitoring/reports",
+    "credit_rates": "monitoring/credit_rates.json",
+    "last_review": "monitoring/LAST-REVIEW.txt"
+  },
+  "thresholds": {
+    "token_days": {
+      "Qoder CN": { "urgent": 7, "warn": 14 },
+      "Qoder Intl": { "urgent": 7, "warn": 14 },
+      "Trae CN": { "urgent": 3, "warn": 7 }
+    },
+    "expiry_windows_days": [3, 7, 15, 30],
+    "runway_axis_days": 35
+  },
+  "platforms": [
+    {
+      "id": "WorkBuddy",
+      "name": "WorkBuddy",
+      "online": "WorkBuddy",
+      "token": "WorkBuddy",
+      "log": "WorkBuddy",
+      "accent": "#22c55e",
+      "primary_task": "WorkBuddyAutoSignin",
+      "log_path": "apps/workbuddy-auto-signin/signin.log",
+      "log_type": "json",
+      "log_required": true,
+      "wrapper_dir": ""
+    },
+    {
+      "id": "QoderCN",
+      "name": "Qoder CN",
+      "online": "Qoder CN",
+      "token": "Qoder CN",
+      "log": "Qoder CN",
+      "accent": "#a78bfa",
+      "primary_task": "QoderDailyCredits",
+      "log_path": "wrappers/qoder-cn/qoder_cn_signin.log",
+      "log_type": "json",
+      "log_required": false,
+      "wrapper_dir": "wrappers/qoder-cn"
+    },
+    {
+      "id": "QoderIntl",
+      "name": "Qoder Intl",
+      "doc_label": "Qoder 国际版",
+      "online": "Qoder Intl",
+      "token": "Qoder Intl",
+      "log": "Qoder Intl",
+      "accent": "#60a5fa",
+      "primary_task": "QoderIntlDailyCredits",
+      "log_path": "wrappers/qoder-intl/qoder_intl_signin.log",
+      "log_type": "json",
+      "log_required": false,
+      "wrapper_dir": "wrappers/qoder-intl"
+    },
+    {
+      "id": "MiniMax",
+      "name": "MiniMax Code",
+      "online": "MiniMax Code",
+      "token": "MiniMax Code",
+      "log": "MiniMax Code",
+      "accent": "#fb923c",
+      "primary_task": "MiniMaxCodeSignin",
+      "log_path": "wrappers/minimax/minimax_code_signin.log",
+      "log_type": "json",
+      "log_required": false,
+      "wrapper_dir": "wrappers/minimax"
+    },
+    {
+      "id": "Trae",
+      "name": "Trae CN",
+      "online": "Trae CN",
+      "token": "Trae CN",
+      "log": "Trae CN",
+      "accent": "#f43f5e",
+      "primary_task": "TraeAutoSignin",
+      "log_path": "wrappers/trae/trae_signin.log",
+      "log_type": "trae",
+      "log_required": false,
+      "wrapper_dir": "wrappers/trae"
+    }
+  ],
+  "tasks": [
+    {
+      "name": "WorkBuddyAutoSignin",
+      "platform": "WorkBuddy",
+      "script": "apps/workbuddy-auto-signin/signin.py",
+      "args": "silent",
+      "times": ["00:05"],
+      "logon_delay_minutes": 0,
+      "note": "签到 + 成长中心"
+    },
+    {
+      "name": "WorkBuddyGrowthPoll",
+      "platform": "WorkBuddy",
+      "doc_label": "WorkBuddy 成长中心",
+      "script": "apps/workbuddy-auto-signin/signin.py",
+      "args": "silent-poll",
+      "times": ["01:00", "05:00", "09:00", "13:00", "17:00", "21:00"],
+      "logon_delay_minutes": 0,
+      "note": "补签 + 轮询成长中心"
+    },
+    {
+      "name": "QoderDailyCredits",
+      "platform": "QoderCN",
+      "script": "wrappers/qoder-cn/qoder_cn_signin.py",
+      "args": "silent",
+      "times": ["10:05", "11:05", "15:05", "19:05", "23:05"],
+      "logon_delay_minutes": 2,
+      "note": "登录后 2 分钟补跑"
+    },
+    {
+      "name": "QoderIntlDailyCredits",
+      "platform": "QoderIntl",
+      "script": "wrappers/qoder-intl/qoder_intl_signin.py",
+      "args": "silent",
+      "times": ["10:07", "11:07", "15:07", "19:07", "23:07"],
+      "logon_delay_minutes": 2,
+      "note": "登录后 2 分钟补跑"
+    },
+    {
+      "name": "MiniMaxCodeSignin",
+      "platform": "MiniMax",
+      "script": "wrappers/minimax/minimax_code_signin.py",
+      "args": "",
+      "times": ["00:10", "10:10", "18:10"],
+      "logon_delay_minutes": 2,
+      "note": "登录后 2 分钟补跑"
+    },
+    {
+      "name": "TraeAutoSignin",
+      "platform": "Trae",
+      "script": "wrappers/trae/run_checkin.py",
+      "args": "",
+      "times": ["00:23", "12:23", "18:23"],
+      "logon_delay_minutes": 2,
+      "note": "登录后 2 分钟补跑"
+    }
+  ]
+}

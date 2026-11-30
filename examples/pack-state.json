@@ -1,0 +1,720 @@
+{
+ "version": 1,
+ "platforms": {
+  "WorkBuddy": {
+   "cumulative_used": 2521.96,
+   "cumulative_granted": 609.0,
+   "packs": {
+    "pack-0002": {
+     "used": 8.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:03",
+     "active": false
+    },
+    "pack-0003": {
+     "used": 100.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:06",
+     "active": false
+    },
+    "pack-0004": {
+     "used": 10.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:06",
+     "active": false
+    },
+    "pack-0005": {
+     "used": 100.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:08",
+     "active": false
+    },
+    "pack-0006": {
+     "used": 6.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:08",
+     "active": false
+    },
+    "pack-0007": {
+     "used": 100.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:09",
+     "active": false
+    },
+    "pack-0008": {
+     "used": 7.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:09",
+     "active": false
+    },
+    "pack-0009": {
+     "used": 100.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:12",
+     "active": false
+    },
+    "pack-0010": {
+     "used": 8.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:12",
+     "active": false
+    },
+    "pack-0011": {
+     "used": 100.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:16",
+     "active": false
+    },
+    "pack-0012": {
+     "used": 7.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:16",
+     "active": false
+    },
+    "pack-0013": {
+     "used": 100.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:18",
+     "active": false
+    },
+    "pack-0014": {
+     "used": 6.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:18",
+     "active": false
+    },
+    "pack-0015": {
+     "used": 100.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:19",
+     "active": false
+    },
+    "pack-0016": {
+     "used": 5.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:19",
+     "active": false
+    },
+    "pack-0017": {
+     "used": 100.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:21",
+     "active": false
+    },
+    "pack-0018": {
+     "used": 7.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:21",
+     "active": false
+    },
+    "pack-0019": {
+     "used": 100.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:23",
+     "active": false
+    },
+    "pack-0020": {
+     "used": 10.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:23",
+     "active": false
+    },
+    "pack-0021": {
+     "used": 100.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:31",
+     "active": false
+    },
+    "pack-0022": {
+     "used": 5.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:31",
+     "active": false
+    },
+    "pack-0023": {
+     "used": 100.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:33",
+     "active": false
+    },
+    "pack-0024": {
+     "used": 7.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:33",
+     "active": false
+    },
+    "pack-0025": {
+     "used": 100.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:34",
+     "active": false
+    },
+    "pack-0026": {
+     "used": 100.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:41",
+     "active": false
+    },
+    "pack-0027": {
+     "used": 10.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:41",
+     "active": false
+    },
+    "pack-0029": {
+     "used": 100.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:42",
+     "active": false
+    },
+    "pack-0030": {
+     "used": 10.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:42",
+     "active": false
+    },
+    "pack-0031": {
+     "used": 100.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:43",
+     "active": false
+    },
+    "pack-0032": {
+     "used": 10.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:43",
+     "active": false
+    },
+    "pack-0033": {
+     "used": 100.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:47",
+     "active": false
+    },
+    "pack-0034": {
+     "used": 7.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:47",
+     "active": false
+    },
+    "pack-0035": {
+     "used": 100.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:49",
+     "active": false
+    },
+    "pack-0036": {
+     "used": 6.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:49",
+     "active": false
+    },
+    "pack-0037": {
+     "used": 100.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:50",
+     "active": false
+    },
+    "pack-0038": {
+     "used": 8.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:50",
+     "active": false
+    },
+    "pack-0039": {
+     "used": 100.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:51",
+     "active": false
+    },
+    "pack-0040": {
+     "used": 9.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:52",
+     "active": false
+    },
+    "pack-0041": {
+     "used": 100.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:54",
+     "active": false
+    },
+    "pack-0042": {
+     "used": 5.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:54",
+     "active": false
+    },
+    "pack-0043": {
+     "used": 100.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:55",
+     "active": false
+    },
+    "pack-0044": {
+     "used": 9.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:55",
+     "active": false
+    },
+    "pack-0045": {
+     "used": 100.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:57",
+     "active": false
+    },
+    "pack-0046": {
+     "used": 7.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:57",
+     "active": false
+    },
+    "pack-0047": {
+     "used": 100.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:59",
+     "active": false
+    },
+    "pack-0048": {
+     "used": 7.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:59",
+     "active": false
+    },
+    "pack-0049": {
+     "used": 100.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 02:00",
+     "active": false
+    },
+    "pack-0050": {
+     "used": 10.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 02:00",
+     "active": false
+    },
+    "pack-0051": {
+     "used": 55.95999992,
+     "remaining": 44.04000008,
+     "expire_at": "2026-12-26 00:05",
+     "active": true
+    },
+    "pack-0052": {
+     "used": 0.0,
+     "remaining": 6.0,
+     "expire_at": "2026-12-26 14:56",
+     "active": true
+    },
+    "pack-0053": {
+     "used": 0.0,
+     "remaining": 100.0,
+     "expire_at": "2026-12-27 00:05",
+     "active": true
+    },
+    "pack-0054": {
+     "used": 0.0,
+     "remaining": 7.0,
+     "expire_at": "2026-12-27 08:13",
+     "active": true
+    },
+    "pack-0055": {
+     "used": 0.0,
+     "remaining": 100.0,
+     "expire_at": "2026-12-28 00:05",
+     "active": true
+    },
+    "pack-0056": {
+     "used": 0.0,
+     "remaining": 8.0,
+     "expire_at": "2026-12-28 12:34",
+     "active": true
+    },
+    "pack-0057": {
+     "used": 0.0,
+     "remaining": 100.0,
+     "expire_at": "2026-12-29 00:05",
+     "active": true
+    },
+    "pack-0058": {
+     "used": 0.0,
+     "remaining": 6.0,
+     "expire_at": "2026-12-29 15:30",
+     "active": true
+    },
+    "pack-0059": {
+     "used": 0.0,
+     "remaining": 10.0,
+     "expire_at": "2026-12-29 17:00",
+     "active": true
+    },
+    "pack-0060": {
+     "used": 0.0,
+     "remaining": 100.0,
+     "expire_at": "2026-12-31 00:05",
+     "active": true
+    },
+    "pack-0061": {
+     "used": 0.0,
+     "remaining": 9.0,
+     "expire_at": "2026-12-31 10:02",
+     "active": true
+    },
+    "pack-0062": {
+     "used": 0.0,
+     "remaining": 100.0,
+     "expire_at": "2027-01-01 00:05",
+     "active": true
+    },
+    "pack-0028": {
+     "used": 0.0,
+     "remaining": 10.0,
+     "expire_at": "2027-11-14 01:05",
+     "active": true
+    },
+    "pack-0001": {
+     "used": 0.0,
+     "remaining": 500.0,
+     "expire_at": "2026-12-31 23:59",
+     "active": true
+    }
+   }
+  },
+  "MiniMax Code": {
+   "cumulative_used": 1000.0,
+   "cumulative_granted": 1000.0,
+   "packs": {
+    "1796055002789|1798646400000|1000.00": {
+     "used": 0.0,
+     "remaining": 1000.0,
+     "expire_at": "2026-12-31 00:00",
+     "active": true
+    },
+    "1795968179381|1798560000000|400.00": {
+     "used": 0.0,
+     "remaining": 400.0,
+     "expire_at": "2026-12-30 00:00",
+     "active": true
+    },
+    "1795882202680|1798473600000|400.00": {
+     "used": 0.0,
+     "remaining": 400.0,
+     "expire_at": "2026-12-29 00:00",
+     "active": true
+    },
+    "1795795802167|1798387200000|400.00": {
+     "used": 0.0,
+     "remaining": 400.0,
+     "expire_at": "2026-12-28 00:00",
+     "active": true
+    },
+    "1795709402416|1798300800000|1000.00": {
+     "used": 0.0,
+     "remaining": 1000.0,
+     "expire_at": "2026-12-27 00:00",
+     "active": true
+    },
+    "1795623002918|1798214400000|400.00": {
+     "used": 0.0,
+     "remaining": 400.0,
+     "expire_at": "2026-12-26 00:00",
+     "active": true
+    },
+    "1795536603090|1798128000000|400.00": {
+     "used": 0.0,
+     "remaining": 400.0,
+     "expire_at": "2026-12-25 00:00",
+     "active": true
+    },
+    "1795500319944|1798041600000|1000.00": {
+     "used": 0.0,
+     "remaining": 1000.0,
+     "expire_at": "2026-12-24 00:00",
+     "active": true
+    },
+    "1795363802802|1797955200000|400.00": {
+     "used": 0.0,
+     "remaining": 400.0,
+     "expire_at": "2026-12-23 00:00",
+     "active": true
+    },
+    "1795277402342|1797868800000|400.00": {
+     "used": 0.0,
+     "remaining": 400.0,
+     "expire_at": "2026-12-22 00:00",
+     "active": true
+    },
+    "1795273790283|1797782400000|400.00": {
+     "used": 0.0,
+     "remaining": 400.0,
+     "expire_at": "2026-12-21 00:00",
+     "active": true
+    },
+    "1795107253546|1797696000000|1000.00": {
+     "used": 0.0,
+     "remaining": 1000.0,
+     "expire_at": "2026-12-20 00:00",
+     "active": true
+    },
+    "1795063516684|1797609600000|400.00": {
+     "used": 0.0,
+     "remaining": 400.0,
+     "expire_at": "2026-12-19 00:00",
+     "active": true
+    },
+    "1794976522655|1797523200000|400.00": {
+     "used": 0.0,
+     "remaining": 400.0,
+     "expire_at": "2026-12-18 00:00",
+     "active": true
+    },
+    "1794888597214|1797436800000|1000.00": {
+     "used": 0.0,
+     "remaining": 1000.0,
+     "expire_at": "2026-12-17 00:00",
+     "active": true
+    },
+    "1794805094713|1797350400000|400.00": {
+     "used": 0.0,
+     "remaining": 400.0,
+     "expire_at": "2026-12-16 00:00",
+     "active": true
+    },
+    "1794672602364|1797264000000|400.00": {
+     "used": 0.0,
+     "remaining": 400.0,
+     "expire_at": "2026-12-15 00:00",
+     "active": true
+    },
+    "1794586202653|1797177600000|400.00": {
+     "used": 0.0,
+     "remaining": 400.0,
+     "expire_at": "2026-12-14 00:00",
+     "active": true
+    },
+    "1794413402052|1797004800000|400.00": {
+     "used": 0.0,
+     "remaining": 400.0,
+     "expire_at": "2026-12-12 00:00",
+     "active": true
+    },
+    "1794327001958|1796918400000|400.00": {
+     "used": 0.0,
+     "remaining": 400.0,
+     "expire_at": "2026-12-11 00:00",
+     "active": true
+    }
+   }
+  },
+  "Trae CN": {
+   "cumulative_used": 2179.094,
+   "cumulative_granted": 600.0,
+   "packs": {
+    "福利积分|1796134555|500.0": {
+     "used": 79.094,
+     "remaining": 420.906,
+     "expire_at": "2026-12-01 22:15",
+     "active": true
+    },
+    "签到奖励|1796147580|100.0": {
+     "used": 0.0,
+     "remaining": 100.0,
+     "expire_at": "2026-12-02 01:53",
+     "active": true
+    },
+    "签到奖励|1796228587|100.0": {
+     "used": 0.0,
+     "remaining": 100.0,
+     "expire_at": "2026-12-03 00:23",
+     "active": true
+    },
+    "签到奖励|1796359545|100.0": {
+     "used": 0.0,
+     "remaining": 100.0,
+     "expire_at": "2026-12-04 12:45",
+     "active": true
+    },
+    "福利积分|1796362875|500.0": {
+     "used": 0.0,
+     "remaining": 500.0,
+     "expire_at": "2026-12-04 13:41",
+     "active": true
+    },
+    "签到奖励|1796401396|100.0": {
+     "used": 0.0,
+     "remaining": 100.0,
+     "expire_at": "2026-12-05 00:23",
+     "active": true
+    },
+    "签到奖励|1796487795|100.0": {
+     "used": 0.0,
+     "remaining": 100.0,
+     "expire_at": "2026-12-06 00:23",
+     "active": true
+    },
+    "签到奖励|1796574188|100.0": {
+     "used": 0.0,
+     "remaining": 100.0,
+     "expire_at": "2026-12-07 00:23",
+     "active": true
+    },
+    "签到奖励|1796660593|100.0": {
+     "used": 0.0,
+     "remaining": 100.0,
+     "expire_at": "2026-12-08 00:23",
+     "active": true
+    },
+    "福利积分|1796703038|200.0": {
+     "used": 0.0,
+     "remaining": 200.0,
+     "expire_at": "2026-12-08 12:10",
+     "active": true
+    },
+    "签到奖励|1796746986|100.0": {
+     "used": 0.0,
+     "remaining": 100.0,
+     "expire_at": "2026-12-09 00:23",
+     "active": true
+    },
+    "签到奖励|1796833394|100.0": {
+     "used": 0.0,
+     "remaining": 100.0,
+     "expire_at": "2026-12-10 00:23",
+     "active": true
+    },
+    "签到奖励|1796919796|100.0": {
+     "used": 0.0,
+     "remaining": 100.0,
+     "expire_at": "2026-12-11 00:23",
+     "active": true
+    },
+    "签到奖励|1797006192|100.0": {
+     "used": 0.0,
+     "remaining": 100.0,
+     "expire_at": "2026-12-12 00:23",
+     "active": true
+    },
+    "签到奖励|1797092588|100.0": {
+     "used": 0.0,
+     "remaining": 100.0,
+     "expire_at": "2026-12-13 00:23",
+     "active": true
+    },
+    "签到奖励|1797265385|100.0": {
+     "used": 0.0,
+     "remaining": 100.0,
+     "expire_at": "2026-12-15 00:23",
+     "active": true
+    },
+    "签到奖励|1797351792|100.0": {
+     "used": 0.0,
+     "remaining": 100.0,
+     "expire_at": "2026-12-16 00:23",
+     "active": true
+    },
+    "签到奖励|1797483504|100.0": {
+     "used": 0.0,
+     "remaining": 100.0,
+     "expire_at": "2026-12-17 12:58",
+     "active": true
+    },
+    "签到奖励|1797566998|100.0": {
+     "used": 0.0,
+     "remaining": 100.0,
+     "expire_at": "2026-12-18 12:09",
+     "active": true
+    },
+    "签到奖励|1797654939|100.0": {
+     "used": 0.0,
+     "remaining": 100.0,
+     "expire_at": "2026-12-19 12:35",
+     "active": true
+    },
+    "签到奖励|1797741921|100.0": {
+     "used": 0.0,
+     "remaining": 100.0,
+     "expire_at": "2026-12-20 12:45",
+     "active": true
+    },
+    "签到奖励|1797818858|100.0": {
+     "used": 0.0,
+     "remaining": 100.0,
+     "expire_at": "2026-12-21 10:07",
+     "active": true
+    },
+    "签到奖励|1797952192|100.0": {
+     "used": 0.0,
+     "remaining": 100.0,
+     "expire_at": "2026-12-22 23:09",
+     "active": true
+    },
+    "签到奖励|1798007842|100.0": {
+     "used": 0.0,
+     "remaining": 100.0,
+     "expire_at": "2026-12-23 14:37",
+     "active": true
+    },
+    "签到奖励|1798087307|100.0": {
+     "used": 0.0,
+     "remaining": 100.0,
+     "expire_at": "2026-12-24 12:41",
+     "active": true
+    },
+    "签到奖励|1798178721|100.0": {
+     "used": 0.0,
+     "remaining": 100.0,
+     "expire_at": "2026-12-25 14:05",
+     "active": true
+    },
+    "签到奖励|1798215786|100.0": {
+     "used": 0.0,
+     "remaining": 100.0,
+     "expire_at": "2026-12-26 00:23",
+     "active": true
+    },
+    "签到奖励|1798302200|100.0": {
+     "used": 0.0,
+     "remaining": 100.0,
+     "expire_at": "2026-12-27 00:23",
+     "active": true
+    },
+    "签到奖励|1798388598|100.0": {
+     "used": 0.0,
+     "remaining": 100.0,
+     "expire_at": "2026-12-28 00:23",
+     "active": true
+    },
+    "签到奖励|1798518702|100.0": {
+     "used": 0.0,
+     "remaining": 100.0,
+     "expire_at": "2026-12-29 12:31",
+     "active": true
+    },
+    "签到奖励|1798615422|100.0": {
+     "used": 0.0,
+     "remaining": 100.0,
+     "expire_at": "2026-12-30 15:23",
+     "active": true
+    },
+    "签到奖励|1798646579|100.0": {
+     "used": 0.0,
+     "remaining": 100.0,
+     "expire_at": "2026-12-31 00:02",
+     "active": true
+    },
+    "积分包|1798732799|500.0": {
+     "used": 0.0,
+     "remaining": 500.0,
+     "expire_at": "2026-12-31 23:59",
+     "active": true
+    },
+    "签到奖励|1798734189|100.0": {
+     "used": 0.0,
+     "remaining": 100.0,
+     "expire_at": "2027-01-01 00:23",
+     "active": true
+    }
+   }
+  }
+ },
+ "updated_at": "2026-12-01T01:13:51+08:00"
+}

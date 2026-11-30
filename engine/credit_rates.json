@@ -1,0 +1,107 @@
+{
+  "meta": {
+    "updated": "2026-11-30",
+    "value_band_pct": 5,
+    "usd_cny": 6.66,
+    "fx_note": "2026-11-30 现汇 1 USD≈6.654 CNY（央行 11-27 中间价 6.7075），取 6.66；仅用于 Qoder 国际版折算",
+    "token_anchor": {
+      "model": "DeepSeek-V4.1-Flash-1017",
+      "display": "DS4.1 Flash 1017",
+      "peak_input_cny_per_m": 2.0,
+      "peak_output_cny_per_m": 8.0,
+      "input_share": 0.8,
+      "note": "按峰时 API 价、80% 输入 / 20% 输出混合折算；非高峰价格减半，token 数约翻倍。WorkBuddy 内直接调用该模型为 0.11x 倍率。",
+      "sources": [
+        {"label": "DeepSeek 官方价格：deepseek-flash（V4.1-Flash-1017）高峰输入 ¥2/M、输出 ¥8/M，空闲减半（2026-11-30 核对）", "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing"},
+        {"label": "WorkBuddy 接入 DS4.1 Flash 1017：0.11x 倍率、非高峰 0.055x", "url": "https://developer.cloud.tencent.com/article/2766852"},
+        {"label": "DS4.1 Flash 1017 峰时价格参考（非高峰 5 折）", "url": "https://help.apiyi.com/deepseek-v4-1-flash-1017-update-pricing.html"}
+      ]
+    },
+    "standard_tasks": {
+      "light": {"tokens": 10000},
+      "medium": {"tokens": 32000},
+      "heavy": {"tokens": 100000}
+    },
+    "disclaimer": "存量价值按当前套餐内单价折算，并用 ±5% 表示价格/汇率波动；加购价只放在口径里，不进入主区间。Token 列是按 DS4.1 Flash 1017 峰时 API 价折算的跨平台等价量，不是平台内实际可用量。本区块只做认知量化，不含到期、使用顺序、个人校准或治理分析。"
+  },
+  "platforms": {
+    "WorkBuddy": {
+      "unit_low_cny": 0.0175,
+      "unit_high_cny": 0.05,
+      "unit_note": "套餐标准版连续包月 ¥70/4000（2000 基础 + 2000 赠送）≈¥0.0175；加量包 ¥50/1000≈¥0.05（官方套餐页未列加量包价，取自 2026-10 客户端配置分析）",
+      "tasks": {
+        "light": {"credits": 6.5},
+        "medium": {"credits": 20.8},
+        "heavy": {"credits": 65.0}
+      },
+      "task_basis": "Balanced 档 0.65 积分/千 token；按 10k/32k/100k token 折算",
+      "sources": [
+        {"label": "WorkBuddy 套餐管理：标准版连续包月 70 元/月、4000 积分（2000 基础 + 2000 赠送），高级版 140 元/9000 积分（2026-11-30 核对）", "url": "https://www.workbuddy.cn/docs/workbuddy/Plan"},
+        {"label": "WorkBuddy 三档积分消耗：Fast 0.21 / Balanced 0.65 / Extreme 1.20 积分每千 token；加量包 1000 积分 50 元（2026-10-19）", "url": "https://developer.cloud.tencent.com/article/2764047"},
+        {"label": "WorkBuddy 接入 DS4.1 Flash 1017：0.11x 倍率", "url": "https://developer.cloud.tencent.com/article/2766852"}
+      ]
+    },
+    "Qoder CN": {
+      "unit_low_cny": 0.0295,
+      "unit_high_cny": 0.04,
+      "unit_note": "套餐 Pro ¥59/2000≈¥0.0295；个人资源包 ¥40/1000≈¥0.04（资源包自购买日起 1 个月有效）",
+      "tasks": {
+        "light": {"credits": 3},
+        "medium": {"credits": 12},
+        "heavy": {"credits": 50}
+      },
+      "task_basis": "官方中位数：Ask 50K≈3、Editor Agent 200K≈12、Agent Mode≈50 Credits",
+      "sources": [
+        {"label": "Qoder CN 计费说明：Pro ¥59/月 2000 Credits，个人资源包 ¥40/1000（2026-11-30 核对）", "url": "https://help.aliyun.com/zh/lingma/billing-description"},
+        {"label": "Qoder Credits 消耗中位数：Ask ~3、Editor Agent 200K ~12、Agent Mode ~50", "url": "https://docs.qoder.com/Credits"}
+      ]
+    },
+    "Qoder Intl": {
+      "unit_low_cny": 0.0666,
+      "unit_high_cny": 0.0888,
+      "unit_note": "套餐 Pro $20/2000≈$0.01≈¥0.0666；Credit Pack $20/1500≈¥0.0888（仅参考，按 1 USD≈6.66 CNY，2026-11-30）",
+      "tasks": {
+        "light": {"credits": 3},
+        "medium": {"credits": 12},
+        "heavy": {"credits": 50}
+      },
+      "task_basis": "官方中位数：Ask 50K≈3、Editor Agent 200K≈12、Agent Mode≈50 Credits",
+      "sources": [
+        {"label": "Qoder Pricing：Pro $20/月 2000 Credits，Credit Pack $20/1500（2026-11-30 核对）", "url": "https://docs.qoder.com/account/pricing"},
+        {"label": "Qoder Credits 消耗中位数：Ask ~3、Editor Agent 200K ~12、Agent Mode ~50", "url": "https://docs.qoder.com/Credits"}
+      ]
+    },
+    "MiniMax Code": {
+      "unit_low_cny": 0.007,
+      "unit_high_cny": 0.007,
+      "unit_note": "签到积分 400/天、第 4/7 天 1000，到账起 30 天有效；单价 ¥7/1000 来自第三方资料（官方页未列积分包价格）",
+      "tasks": {
+        "light": {"credits": 12.6},
+        "medium": {"credits": 40.3},
+        "heavy": {"credits": 126.0}
+      },
+      "task_basis": "按 DeepSeek-V4-Pro 1,111 输入 / 370 输出 tokens 每积分，80/20 输入输出比，10k/32k/100k token 折算",
+      "sources": [
+        {"label": "MiniMax Code 每日签到：400 积分/天，第 4/7 天 1000，签到积分 30 天有效（2026-11-30 核对）", "url": "https://code.minimax.cn/docs/code/account/usage"},
+        {"label": "MiniMax M Plan FAQ：购买的积分包自购买日起 1 年有效", "url": "https://platform.minimax.cn/docs/m-plan/faq"},
+        {"label": "MiniMax 积分/Token 公开换算（第三方）", "url": "https://jia.je/kb/software/coding_plan.html"}
+      ]
+    },
+    "Trae CN": {
+      "unit_low_cny": 0.02475,
+      "unit_high_cny": 0.05,
+      "unit_note": "套餐 Pro ¥99/4000≈¥0.02475（连续包月 ¥89≈¥0.02225）；增购 ¥50/1000（31 天）≈¥0.05",
+      "tasks": {
+        "light": {"credits": 5},
+        "medium": {"credits": 25},
+        "heavy": {"credits": 100}
+      },
+      "task_basis": "公开实测：短对话/小改≈5、深度长对话≈25、长任务/复杂项目≈100 积分；官方仅说明按 token 扣减",
+      "sources": [
+        {"label": "Trae 套餐与计费：Pro ¥99/月 4000 积分（连续包月 ¥89），增购 ¥50/1000，31 天有效（2026-11-30 核对）", "url": "https://docs.trae.cn/ide_plans-and-billing"},
+        {"label": "Trae 个人方案与定价", "url": "https://www.trae.cn/pricing"},
+        {"label": "Trae 按 Token 计费实测：$10 套餐约 70–100 次深度长对话"}
+      ]
+    }
+  }
+}

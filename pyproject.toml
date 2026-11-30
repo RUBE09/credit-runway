@@ -1,0 +1,6 @@
+[project]
+name = "credit-runway"
+version = "0.1.0"
+description = "积分跑道与到期治理的只读 HTML 报告引擎（仅标准库，零第三方依赖）"
+requires-python = ">=3.11"
+dependencies = []
