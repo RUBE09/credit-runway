@@ -793,8 +793,6 @@ def card_html(platform, health):
     # 含已过期/已用完的包；不展示平台自报的 used 口径。
     history_total = (health.get("_history_total") or {}).get(platform["name"]) or {}
     cumulative = "—" if history_total.get("total") is None else fmt_num(history_total["total"])
-    cum_start = history_total.get("start")
-    cum_note = ("自 %s 起 · 历史差分估算" % cum_start) if cum_start else "无历史快照"
     token_days = token.get("Days")
     token_detail = token.get("Detail") or ""
     if token_days not in (None, "-", ""):
@@ -827,8 +825,7 @@ def card_html(platform, health):
     <div><span>有效包总额</span><b>{total}</b></div>
   </div>
   <div class="line" style="margin-top:12px"><span>额度到期</span><b>{expire}</b></div>
-  <div class="line" title="{cum_note}"><span>累计已用（估算）</span><b>{cumulative}</b></div>
-  <div class="subtle" style="text-align:right;margin-top:-6px">{cum_note}</div>
+  <div class="line"><span>累计已用</span><b>{cumulative}</b></div>
   <div class="divider"></div>
   <div class="line"><span>登录凭证</span><b>{token_detail}</b></div>
   <div class="line"><span>最近日志</span><b>{log_result}</b></div>
@@ -849,7 +846,6 @@ def card_html(platform, health):
         total=esc(total),
         scope_note=esc(scope_note),
         cumulative=esc(cumulative),
-        cum_note=esc(cum_note),
         expire=esc(expiry_label(online) if online_ok else "—"),
         token_detail=esc(token_detail),
         log_result=esc(truncate(log_result_text(log_result), 42)),

@@ -78,14 +78,16 @@ class CardMetricTests(unittest.TestCase):
     def test_cumulative_uses_history_total_not_platform(self):
         totals = {"WorkBuddy": {"total": 4695.6, "start": "2026-11-05"}}
         card = _card(_row(used_cum=999.0), totals)
-        self.assertIn("累计已用（估算）</span><b>4,695.6", card)
-        self.assertIn("自 2026-11-05 起", card)
+        self.assertIn("累计已用</span><b>4,695.6", card)
         self.assertNotIn("999", card, "pack_state 的 used_cum 不应再出现在卡片上")
+        for banned in ("（估算）", "历史差分估算", "自 2026-11-05 起", "无历史快照"):
+            self.assertNotIn(banned, card, "卡片不应显示口径注释：%s" % banned)
 
     def test_cumulative_missing_history_shows_dash(self):
         card = _card(_row())
-        self.assertIn("累计已用（估算）</span><b>—", card)
-        self.assertIn("无历史快照", card)
+        self.assertIn("累计已用</span><b>—", card)
+        self.assertNotIn("无历史快照", card)
+        self.assertNotIn("（估算）", card)
 
 
 class TotalConsumptionTests(unittest.TestCase):

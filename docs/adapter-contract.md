@@ -44,7 +44,7 @@ $.platforms[].delta: consumption granted refill waste assumed_consumed cold_star
 - `used_unexpired` / `total_unexpired` 为“未过期队列”的已用与总额（含已用完但未过期的包，已过期包整体出队）；无包级 id 的平台（如 Qoder 聚合口径）显式给 `null`，报告显示“—”，**不要用平台聚合值冒充**。
 - `used` / `total` 保留平台侧原值，仅作兼容字段；报告优先用 `used_unexpired` / `total_unexpired`，只有字段缺失的旧快照才回退到它们。
 - `used_cum` / `granted_cum` / `delta` 为包级追踪的累计口径，可选；报告的趋势区间差分使用它们。
-- 报告的“累计已用（估算）”由引擎用 `usage-history` 全量差分计算，**不展示任何平台自报累计值**；`used` 只是其中一种输入。
+- 报告的“累计已用”由引擎用 `usage-history` 全量差分计算，**不展示任何平台自报累计值**（页面也不显示口径注释）；`used` 只是其中一种输入。
 
 健康快照的字段契约（采集器同样要满足）：
 
