@@ -68,23 +68,6 @@ def nearest_expiry_note(nearest):
     return "还有 %d 天过期 %s 积分" % (nearest["days"], amount)
 
 
-def window_sum(packs, days):
-    total = 0.0
-    for pack in packs or []:
-        if not pack.get("count_for_expiry", True):
-            continue
-        value = pack.get("days_left")
-        if value is None:
-            continue
-        try:
-            value = float(value)
-            if 0 <= value <= days:
-                total += float(pack.get("remaining") or 0)
-        except (TypeError, ValueError):
-            continue
-    return round(total, 2)
-
-
 def nearest_expiry(packs):
     """Return the earliest expiry day and the total remaining expiring that day."""
     groups = {}
@@ -134,22 +117,6 @@ def nearest_cycle(packs, days=7):
     return best
 
 
-def fmt_hours(value):
-    if value is None:
-        return ""
-    try:
-        value = float(value)
-    except (TypeError, ValueError):
-        return ""
-    if value <= 0:
-        return "0 分钟"
-    if value < 1:
-        return "%d 分钟" % max(1, round(value * 60))
-    if value < 48:
-        return "%.1f 小时" % value
-    return "%.1f 天" % (value / 24)
-
-
 def fmt_days(value):
     if value is None:
         return "—"
@@ -162,18 +129,6 @@ def fmt_days(value):
     if value >= 10:
         return "%.0f 天" % value
     return "%.1f 天" % value
-
-
-def nice_max(value):
-    value = float(value or 0)
-    if value <= 0:
-        return 1.0
-    exponent = math.floor(math.log10(value))
-    base = 10 ** exponent
-    for step in (1, 2, 5, 10):
-        if value <= step * base:
-            return float(step * base)
-    return float(10 * base)
 
 
 def nice_axis(low, high, ticks=5):
@@ -757,9 +712,12 @@ def card_html(platform, health):
         total = fmt_num(online.get("total")) if online_ok else "—"
         scope_note = "旧快照：当前有效包口径" if online_ok else ""
     pct = ""
+    meter_total = online.get("total_unexpired")
+    if meter_total is None:
+        meter_total = online.get("total")
     try:
-        if online_ok and online.get("total"):
-            ratio = max(0.0, min(100.0, float(online["remaining"]) / float(online["total"]) * 100))
+        if online_ok and meter_total:
+            ratio = max(0.0, min(100.0, float(online["remaining"]) / float(meter_total) * 100))
             pct = '<div class="meter"><span style="width:%.1f%%;background:%s"></span></div>' % (
                 ratio, platform["accent"])
     except (TypeError, ValueError, ZeroDivisionError):
@@ -1346,15 +1304,17 @@ def main():
     try:
         history = usage_history.load(args.history or None)
         generated_at = (online or {}).get("generated_at")
+        series = usage_history.series_of(history)
         health["_usage_stats"] = usage_history.summarize(
-            health["_online"], history, generated_at=generated_at)
+            health["_online"], history, generated_at=generated_at, series=series)
         health["_usage_daily"] = usage_history.daily_series(
-            health["_online"], history, generated_at=generated_at)
+            health["_online"], history, generated_at=generated_at, series=series)
         health["_window_stats"] = usage_history.window_stats(
-            health["_online"], history, generated_at=generated_at, days=3)
+            health["_online"], history, generated_at=generated_at, days=3, series=series)
         health["_period_stats"] = usage_history.period_compare(
-            health["_online"], history, generated_at=generated_at, windows=(7, 30))
-        health["_history_total"] = usage_history.total_consumption(history)
+            health["_online"], history, generated_at=generated_at, windows=(7, 30),
+            series=series)
+        health["_history_total"] = usage_history.total_consumption(history, series=series)
     except Exception:
         health["_usage_stats"] = {}
         health["_usage_daily"] = {}

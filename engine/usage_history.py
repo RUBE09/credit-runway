@@ -215,7 +215,40 @@ def _series(history):
     return series
 
 
-def total_consumption(history=None):
+def _dedupe(points):
+    """Same-timestamp duplicates collapse to the last point; input must be sorted."""
+    out = []
+    for point in points:
+        if out and out[-1][0] == point[0]:
+            out[-1] = point
+        else:
+            out.append(point)
+    return out
+
+
+def series_of(history=None):
+    """Build the per-platform sorted, de-duplicated series once per render.
+
+    The statistics helpers below accept a prebuilt ``series`` so a single
+    request does not rebuild it five times.
+    """
+    base = _series(history if history is not None else load())
+    return {name: _dedupe(points) for name, points in base.items()}
+
+
+def _with_current(base, current, moment):
+    """Copy the shared series and append the current online point when newer."""
+    series = {name: list(points) for name, points in base.items()}
+    if moment:
+        for name, row in current.items():
+            points = series.setdefault(name, [])
+            if points and points[-1][0] >= moment:
+                continue
+            points.append(_point(moment, row))
+    return series
+
+
+def total_consumption(history=None, series=None):
     """全量历史差分累计（估算），供报告"累计已用"使用，不采用平台自报值。
 
     逐区间使用与 summarize 相同的 `_interval_detail` 口径：
@@ -225,21 +258,15 @@ def total_consumption(history=None):
     返回 {平台: {"total", "intervals", "estimated_intervals", "start"}}，
     start 为该平台最早一条快照的日期（YYYY-MM-DD）。
     """
-    series = _series(history)
+    series = series if series is not None else series_of(history)
     out = {}
     for name, points in series.items():
-        deduped = []
-        for point in points:
-            if deduped and deduped[-1][0] == point[0]:
-                deduped[-1] = point
-            else:
-                deduped.append(point)
-        if not deduped:
+        if not points:
             continue
         total = 0.0
         intervals = 0
         estimated = 0
-        for p0, p1 in zip(deduped, deduped[1:]):
+        for p0, p1 in zip(points, points[1:]):
             consumption, _, trusted, estimated_interval, _ = _interval_detail(p0, p1)
             if not trusted:
                 continue
@@ -250,39 +277,25 @@ def total_consumption(history=None):
             "total": round(total, 2),
             "intervals": intervals,
             "estimated_intervals": estimated,
-            "start": deduped[0][0].strftime("%Y-%m-%d"),
+            "start": points[0][0].strftime("%Y-%m-%d"),
         }
     return out
 
 
-def summarize(platforms, history=None, generated_at=None, now=None):
+def summarize(platforms, history=None, generated_at=None, now=None, series=None):
     """Return per-platform cumulative and interval consumption stats."""
     now = now or datetime.now(TZ_CN)
     current = {row.get("platform"): row for row in platforms or []
                if row.get("status") == "ok"}
-    series = _series(history if history is not None else load())
+    base = series if series is not None else series_of(history if history is not None else load())
 
     # A render-only run may not have gone through append_snapshot yet.
-    moment = _ts(generated_at)
-    if moment:
-        for name, row in current.items():
-            points = series.setdefault(name, [])
-            if points and points[-1][0] >= moment:
-                continue
-            points.append(_point(moment, row))
+    series = _with_current(base, current, _ts(generated_at))
 
     cutoff = now - timedelta(days=7)
     cutoff_30 = now - timedelta(days=30)
     stats = {}
     for name, points in series.items():
-        points.sort(key=lambda point: point[0])
-        deduped = []
-        for point in points:
-            if deduped and deduped[-1][0] == point[0]:
-                deduped[-1] = point
-            else:
-                deduped.append(point)
-        points = deduped
         if not points:
             continue
         last_ts, last_used, last_remaining = points[-1][:3]
@@ -383,19 +396,13 @@ def summarize(platforms, history=None, generated_at=None, now=None):
     return stats
 
 
-def window_stats(platforms, history=None, generated_at=None, now=None, days=3):
+def window_stats(platforms, history=None, generated_at=None, now=None, days=3, series=None):
     """Per-platform earned/used/net totals for the last N calendar days."""
     now = now or datetime.now(TZ_CN)
     current = {row.get("platform"): row for row in platforms or []
                if row.get("status") == "ok"}
-    series = _series(history if history is not None else load())
-    moment = _ts(generated_at)
-    if moment:
-        for name, row in current.items():
-            points = series.setdefault(name, [])
-            if points and points[-1][0] >= moment:
-                continue
-            points.append(_point(moment, row))
+    base = series if series is not None else series_of(history if history is not None else load())
+    series = _with_current(base, current, _ts(generated_at))
 
     end_day = now.date()
     start_day = end_day - timedelta(days=max(1, days) - 1)
@@ -403,17 +410,10 @@ def window_stats(platforms, history=None, generated_at=None, now=None, days=3):
                 for i in range(max(1, days))]
     result = {}
     for name, points in series.items():
-        points.sort(key=lambda point: point[0])
-        deduped = []
-        for point in points:
-            if deduped and deduped[-1][0] == point[0]:
-                deduped[-1] = point
-            else:
-                deduped.append(point)
         buckets = {key: {"earned": 0.0, "used": 0.0, "measured": False}
                    for key in day_keys}
         estimated = 0
-        for p0, p1 in zip(deduped, deduped[1:]):
+        for p0, p1 in zip(points, points[1:]):
             day = p1[0].date()
             if day < start_day or day > end_day:
                 continue
@@ -454,24 +454,20 @@ def window_stats(platforms, history=None, generated_at=None, now=None, days=3):
             "measured_days": measured_days,
             "days": day_rows,
             "estimated": estimated,
-            "balance_delta": _balance_delta(deduped, datetime.combine(start_day, datetime.min.time(), tzinfo=TZ_CN)),
+            "balance_delta": _balance_delta(points, datetime.combine(start_day, datetime.min.time(), tzinfo=TZ_CN)),
         }
     return result
 
 
-def daily_series(platforms, history=None, generated_at=None, now=None, days=30):
+def daily_series(platforms, history=None, generated_at=None, now=None, days=30, series=None):
     """Return per-day consumption and balance series for the trend charts."""
     now = now or datetime.now(TZ_CN)
     current = {row.get("platform"): row for row in platforms or []
                if row.get("status") == "ok"}
     history = history if history is not None else load()
-    series = _series(history)
+    base = series if series is not None else series_of(history)
     moment = _ts(generated_at)
-    if moment:
-        for name, row in current.items():
-            points = series.setdefault(name, [])
-            if not points or points[-1][0] < moment:
-                points.append(_point(moment, row))
+    series = _with_current(base, current, moment)
 
     end_day = now.date()
     start_day = end_day - timedelta(days=max(1, days) - 1)
@@ -502,17 +498,10 @@ def daily_series(platforms, history=None, generated_at=None, now=None, days=30):
             start_by_platform[name] = min(starts)
 
     for name, points in series.items():
-        points.sort(key=lambda point: point[0])
-        deduped = []
-        for point in points:
-            if deduped and deduped[-1][0] == point[0]:
-                deduped[-1] = point
-            else:
-                deduped.append(point)
-        if not deduped:
+        if not points:
             continue
         values = [0.0] * days
-        for p0, p1 in zip(deduped, deduped[1:]):
+        for p0, p1 in zip(points, points[1:]):
             day = p1[0].date()
             if day < start_day or day > end_day:
                 continue
@@ -525,7 +514,7 @@ def daily_series(platforms, history=None, generated_at=None, now=None, days=30):
             measured_totals[index] += consumption
             measured[index] = True
 
-        first_ts, first_used, _ = deduped[0][:3]
+        first_ts, first_used, _ = points[0][:3]
         start_dt = start_by_platform.get(name)
         if start_dt and first_used > 0:
             first_day = first_ts.date()
@@ -624,23 +613,17 @@ def daily_series(platforms, history=None, generated_at=None, now=None, days=30):
 
 
 def period_compare(platforms=None, history=None, generated_at=None, now=None,
-                   windows=(7, 30)):
+                   windows=(7, 30), series=None):
     """本期 vs 上期消耗（同长度窗口，跨平台原始积分相加）。
 
     沿用 daily_series 的差分口径：只有可信区间计入，估算段不计入对比。
     """
     now = now or datetime.now(TZ_CN)
     history = history if history is not None else load()
-    series = _series(history)
-    moment = _ts(generated_at)
-    if moment:
-        for row in platforms or []:
-            if row.get("status") != "ok":
-                continue
-            name = row.get("platform")
-            points = series.setdefault(name, [])
-            if not points or points[-1][0] < moment:
-                points.append(_point(moment, row))
+    current = {row.get("platform"): row for row in platforms or []
+               if row.get("status") == "ok"}
+    base = series if series is not None else series_of(history)
+    series = _with_current(base, current, _ts(generated_at))
 
     results = {}
     for window in windows:
@@ -649,14 +632,7 @@ def period_compare(platforms=None, history=None, generated_at=None, now=None,
         current = previous = 0.0
         seen_current = seen_previous = False
         for points in series.values():
-            points.sort(key=lambda point: point[0])
-            deduped = []
-            for point in points:
-                if deduped and deduped[-1][0] == point[0]:
-                    deduped[-1] = point
-                else:
-                    deduped.append(point)
-            for p0, p1 in zip(deduped, deduped[1:]):
+            for p0, p1 in zip(points, points[1:]):
                 consumption, _, trusted = _interval(p0, p1)
                 if not trusted:
                     continue

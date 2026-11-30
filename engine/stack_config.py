@@ -106,17 +106,6 @@ def platform_names(path=None):
     return [item["name"] for item in platforms(path)]
 
 
-def platform_by_name(name, path=None):
-    for item in platforms(path):
-        if item["name"] == name:
-            return item
-    raise KeyError("stack.json 里没有平台：%s" % name)
-
-
-def tasks_for_platform(platform_id, path=None):
-    return [item for item in tasks(path) if item.get("platform") == platform_id]
-
-
 def token_days(platform_name, path=None):
     """凭证告警阈值：urgent 为"即将过期"，warn 为"不足 N 天"。"""
     data = load(path).get("thresholds", {}).get("token_days", {})
