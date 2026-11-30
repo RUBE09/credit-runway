@@ -652,7 +652,7 @@ def trend_section(health):
         % (platform["accent"], esc(platform["name"]))
         for platform in PLATFORMS)
     legend += ('<span><i class="legend-dot" style="background:var(--muted);opacity:.45">'
-               '</i>估算回填</span>')
+               '</i>估算回填（半透明）</span>')
     return (cards + charts + '<div class="chart-legend">%s</div>' % legend
             + today_usage_block(health) + recent_usage_block(health))
 
@@ -1433,6 +1433,136 @@ if(window.matchMedia){
   if(schemeQuery.addEventListener){schemeQuery.addEventListener('change',onScheme);}
   else if(schemeQuery.addListener){schemeQuery.addListener(onScheme);}
 }
+(function(){
+  var tip=document.createElement('div');
+  tip.className='chart-tip';
+  tip.setAttribute('role','tooltip');
+  document.body.appendChild(tip);
+  var active=null, cursor=null;
+
+  function prepare(svg){
+    if(svg.__prepared){return svg.__cols;}
+    var map={}, nodes=svg.querySelectorAll('rect, circle'), i, node, key, t, text;
+    for(i=0;i<nodes.length;i++){
+      node=nodes[i];
+      t=node.querySelector('title');
+      if(!t){continue;}
+      text=t.textContent;
+      node.removeChild(t);
+      node.setAttribute('data-tip',text);
+      node.setAttribute('role','img');
+      node.setAttribute('aria-label',text);
+      node.setAttribute('class',(node.getAttribute('class')||'')+' tip-target');
+      key=node.tagName==='rect'?('x'+node.getAttribute('x')):('p'+i);
+      if(!map[key]){map[key]=[];}
+      map[key].push(node);
+    }
+    for(key in map){
+      var group=map[key];
+      group[0].setAttribute('tabindex','0');
+      for(var j=1;j<group.length;j++){group[j].setAttribute('tabindex','-1');}
+    }
+    svg.__prepared=true;
+    svg.__cols=map;
+    return map;
+  }
+
+  function groupOf(node){
+    var svg=node.ownerSVGElement;
+    if(!svg){return [node];}
+    var map=prepare(svg);
+    if(node.tagName==='rect'){
+      var g=map['x'+node.getAttribute('x')];
+      if(g){return g;}
+    }
+    return [node];
+  }
+
+  function place(x,y){
+    tip.style.left='0px';
+    tip.style.top='0px';
+    var w=tip.offsetWidth, h=tip.offsetHeight, pad=10;
+    var left=Math.max(pad,Math.min(window.innerWidth-w-pad,x+14));
+    var top=y-h-14;
+    if(top<pad){top=y+18;}
+    tip.style.left=left+'px';
+    tip.style.top=top+'px';
+  }
+
+  function show(node,ev){
+    hide();
+    var group=groupOf(node);
+    for(var i=0;i<group.length;i++){group[i].classList.add('is-hot');}
+    var svg=node.ownerSVGElement;
+    if(svg){svg.classList.add('has-hot');}
+    if(node.tagName==='circle'&&svg){
+      var vb=svg.viewBox&&svg.viewBox.baseVal;
+      if(vb){
+        if(!cursor||cursor.ownerSVGElement!==svg){
+          cursor=svg.querySelector('.tip-cursor');
+          if(!cursor){
+            cursor=document.createElementNS('http://www.w3.org/2000/svg','line');
+            cursor.setAttribute('class','tip-cursor');
+            svg.appendChild(cursor);
+          }
+        }
+        var cx=node.getAttribute('cx');
+        cursor.setAttribute('x1',cx);
+        cursor.setAttribute('x2',cx);
+        cursor.setAttribute('y1',vb.y);
+        cursor.setAttribute('y2',vb.y+vb.height);
+        cursor.style.display='';
+      }
+    }
+    tip.textContent=node.getAttribute('data-tip')||'';
+    tip.classList.add('is-on');
+    if(ev&&ev.clientX){place(ev.clientX,ev.clientY);}
+    else{
+      var r=node.getBoundingClientRect();
+      place(r.left+r.width/2,r.top+r.height/2);
+    }
+    active=node;
+  }
+
+  function hide(){
+    if(active){
+      var group=groupOf(active);
+      for(var i=0;i<group.length;i++){group[i].classList.remove('is-hot');}
+      var svg=active.ownerSVGElement;
+      if(svg){svg.classList.remove('has-hot');}
+      if(cursor){cursor.style.display='none';}
+    }
+    active=null;
+    tip.classList.remove('is-on');
+  }
+
+  var svgs=document.querySelectorAll('svg');
+  for(var s=0;s<svgs.length;s++){
+    if(svgs[s].querySelector('title')){prepare(svgs[s]);}
+  }
+
+  document.addEventListener('mouseover',function(e){
+    var t=e.target.closest?e.target.closest('.tip-target'):null;
+    if(t){show(t,e);}
+  },true);
+  document.addEventListener('mouseout',function(e){
+    var t=e.target.closest?e.target.closest('.tip-target'):null;
+    if(t){hide();}
+  },true);
+  document.addEventListener('focusin',function(e){
+    var t=e.target.closest?e.target.closest('.tip-target'):null;
+    if(t){show(t,null);}
+  });
+  document.addEventListener('focusout',function(e){
+    var t=e.target.closest?e.target.closest('.tip-target'):null;
+    if(t){hide();}
+  });
+  document.addEventListener('pointerdown',function(e){
+    var t=e.target.closest?e.target.closest('.tip-target'):null;
+    if(t){show(t,e);}
+  });
+  window.addEventListener('scroll',hide,{passive:true});
+})();
 </script>"""
     def _column_varies(key):
         """True when the column carries information for at least one row."""
@@ -1563,6 +1693,18 @@ html{scroll-behavior:smooth}body{background:var(--page-bg);-webkit-font-smoothin
 .theme-switch button{appearance:none;border:0;background:none;color:var(--muted);font:inherit;font-size:var(--fs-sm2);font-weight:650;line-height:1.5;padding:3px 9px;border-radius:var(--r-pill);cursor:pointer}
 .theme-switch button:hover{color:var(--text)}
 .theme-switch button[aria-pressed="true"]{background:rgba(148,163,184,.16);color:var(--text)}
+/* ---- 图表交互：共享 tooltip + 同列高亮 + 折线十字线 ---- */
+.chart-tip{position:fixed;z-index:80;pointer-events:none;max-width:300px;padding:6px 9px;border-radius:8px;background:var(--tip-bg);color:var(--tip-text);border:1px solid var(--tip-line);font-size:12px;line-height:1.5;box-shadow:0 8px 24px rgba(0,0,0,.28);opacity:0;transition:opacity 90ms ease}
+.chart-tip.is-on{opacity:1}
+.tip-target{cursor:pointer}
+.tip-target:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.chart-card svg.has-hot rect.tip-target:not(.is-hot){opacity:.3}
+.chart-card svg rect.tip-target.is-hot{opacity:1}
+.tip-cursor{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3;opacity:.55;pointer-events:none}
+"""
+    css += """
+:root{--tip-bg:rgba(15,23,42,.96);--tip-text:#e5e7eb;--tip-line:rgba(148,163,184,.24)}
+:root[data-theme="light"]{--tip-bg:#ffffff;--tip-text:#111827;--tip-line:rgba(15,23,42,.14)}
 """
 
     html_doc = """<!doctype html>
