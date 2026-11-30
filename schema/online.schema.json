@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://credit-runway.invalid/schema/online.schema.json",
+  "title": "online snapshot",
+  "description": "在线额度快照。字段以 examples/online.json 实测为准；status 的取值为引擎明确分支处理的值（ok / unavailable）。",
+  "type": "object",
+  "required": ["generated_at", "online", "platforms"],
+  "properties": {
+    "generated_at": {"type": "string"},
+    "online": {"type": "boolean"},
+    "platforms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["platform", "status", "remaining", "used", "total", "expiring",
+                     "expire_at", "source", "detail", "packs"],
+        "properties": {
+          "platform": {"type": "string"},
+          "status": {"type": "string", "enum": ["ok", "unavailable"]},
+          "remaining": {"type": "number"},
+          "used": {"type": "number"},
+          "total": {"type": "number"},
+          "expiring": {"type": "number"},
+          "expire_at": {"type": ["string", "null"]},
+          "source": {"type": "string"},
+          "detail": {"type": "string"},
+          "packs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["label", "kind", "remaining", "used", "total",
+                           "start_at", "expire_at", "days_left", "count_for_expiry"],
+              "properties": {
+                "label": {"type": "string"},
+                "kind": {"type": "string"},
+                "remaining": {"type": "number"},
+                "used": {"type": "number"},
+                "total": {"type": "number"},
+                "start_at": {"type": ["string", "null"]},
+                "expire_at": {"type": ["string", "null"]},
+                "days_left": {"type": ["number", "null"]},
+                "count_for_expiry": {"type": "boolean"}
+              }
+            }
+          },
+          "used_cum": {"type": "number"},
+          "granted_cum": {"type": "number"},
+          "delta": {
+            "type": "object",
+            "required": ["consumption", "granted", "refill", "waste",
+                         "assumed_consumed", "cold_start"],
+            "properties": {
+              "consumption": {"type": "number"},
+              "granted": {"type": "number"},
+              "refill": {"type": "number"},
+              "waste": {"type": "number"},
+              "assumed_consumed": {"type": "integer"},
+              "cold_start": {"type": "boolean"}
+            }
+          }
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "generated_at": "2026-12-01T01:13:51+08:00",
+      "online": true,
+      "platforms": [
+        {
+          "platform": "WorkBuddy",
+          "status": "ok",
+          "remaining": 1100.04,
+          "used": 55.96,
+          "total": 1156.0,
+          "expiring": 0.0,
+          "expire_at": "2026-12-26 00:05",
+          "source": "get-user-resource",
+          "detail": "资源包聚合",
+          "packs": [
+            {
+              "label": "包 #1",
+              "kind": "一次性包",
+              "remaining": 44.04,
+              "used": 55.96,
+              "total": 100.0,
+              "start_at": "2026-11-26 00:05",
+              "expire_at": "2026-12-26 00:05",
+              "days_left": 25.0,
+              "count_for_expiry": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1063 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>签到栈 · 健康与额度</title>
+<style>
+:root{--bg:#080b14;--panel:rgba(17,24,39,.78);--panel2:rgba(15,23,42,.9);--line:rgba(148,163,184,.16);--text:#e5e7eb;--muted:#94a3b8;--green:#34d399;--yellow:#fbbf24;--red:#fb7185;--blue:#60a5fa;--violet:#a78bfa}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1100px 600px at 8% -10%,rgba(124,58,237,.22),transparent 55%),radial-gradient(900px 500px at 100% 0,rgba(34,211,238,.12),transparent 48%),var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;min-height:100vh}
+a{color:inherit}
+.wrap{max-width:1400px;margin:0 auto;padding:34px 28px 54px}
+.hero{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;margin-bottom:28px}
+.brand{display:flex;gap:15px;align-items:center;min-width:0}
+.brand>div:last-child{flex:1 1 0;min-width:0}
+.sub{max-width:100%;line-height:1.5}
+.logo{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#7c3aed,#06b6d4);display:grid;place-items:center;font-size:24px;font-weight:800;box-shadow:0 0 40px rgba(124,58,237,.35)}
+h1{font-size:30px;letter-spacing:-.6px;margin:0 0 5px;background:linear-gradient(90deg,#fff,#c4b5fd 55%,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:13px}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;font-weight:700;font-size:13px;border:1px solid var(--line);background:rgba(15,23,42,.7)}
+.pill .dot{width:8px;height:8px;border-radius:50%}
+.pill.ok{color:var(--green);border-color:rgba(52,211,153,.3);background:rgba(52,211,153,.08)}.pill.ok .dot{background:var(--green);box-shadow:0 0 12px var(--green)}
+.pill.warn{color:var(--yellow);border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.08)}.pill.warn .dot{background:var(--yellow);box-shadow:0 0 12px var(--yellow)}
+.pill.bad{color:var(--red);border-color:rgba(251,113,133,.3);background:rgba(251,113,133,.08)}.pill.bad .dot{background:var(--red);box-shadow:0 0 12px var(--red)}
+.pill.info{color:var(--blue);border-color:rgba(96,165,250,.3);background:rgba(96,165,250,.08)}.pill.info .dot{background:var(--blue)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:24px}
+.stat{background:linear-gradient(180deg,rgba(30,41,59,.72),rgba(15,23,42,.7));border:1px solid var(--line);border-radius:18px;padding:17px 18px}
+.stat .k{color:var(--muted);font-size:12px;margin-bottom:7px}.stat .v{font-weight:800;letter-spacing:-.4px}.stat .v small{color:var(--muted);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{--accent:#60a5fa;background:linear-gradient(180deg,rgba(30,41,59,.72),rgba(15,23,42,.86));border:1px solid var(--line);border-radius:20px;padding:19px 19px 16px;position:relative;overflow:hidden;transition:transform .2s,border-color .2s}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--accent);opacity:.85}
+.card:hover{transform:translateY(-2px);border-color:rgba(148,163,184,.3)}
+.card-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.platform{font-size:18px;font-weight:800;letter-spacing:-.2px}
+.subtle{color:var(--muted);font-size:12px;margin-top:4px}
+.badge{display:inline-flex;align-items:center;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:700;white-space:nowrap;border:1px solid transparent}
+.badge.ok{color:var(--green);background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.25)}
+.badge.warn{color:var(--yellow);background:rgba(251,191,36,.1);border-color:rgba(251,191,36,.25)}
+.badge.bad{color:var(--red);background:rgba(251,113,133,.1);border-color:rgba(251,113,133,.25)}
+.badge.info{color:var(--blue);background:rgba(96,165,250,.1);border-color:rgba(96,165,250,.22)}
+.credit-row{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:19px}
+.credit{font-weight:850;letter-spacing:-1px;line-height:1}
+.expiry-slot{min-height:42px;margin-top:8px}
+.card-expiry-note{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;margin:0;width:100%;color:var(--yellow);background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.2);border-radius:8px;padding:5px 8px;font-size:10.5px;line-height:1.35}
+.card-expiry-note span{white-space:nowrap}
+.card-expiry-note.is-empty{color:var(--muted);background:rgba(148,163,184,.05);border-color:rgba(148,163,184,.12)}
+.windows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.window{background:linear-gradient(180deg,rgba(30,41,59,.72),rgba(15,23,42,.82));border:1px solid var(--line);border-radius:18px;padding:17px 18px;position:relative;overflow:hidden}
+.window:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--blue)}
+.window.win7:before{background:var(--red)}.window.win15:before{background:var(--yellow)}.window.win30:before{background:var(--green)}
+.window span{color:var(--muted);font-size:12px;display:block;margin-bottom:8px}.window b{font-size:26px;font-weight:850;letter-spacing:-.5px}.window small{font-size:10px;color:var(--muted);margin-left:5px}
+.expiry-group{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:15px 16px 12px;margin-bottom:12px}
+.expiry-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.pack-table{min-width:760px}.pack-table td{padding:9px 12px}.pack-table th{padding:9px 12px}
+.pack-table tr.pack-hot td{background:rgba(251,191,36,.045)}
+.expiry-note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:9px}
+.log-table td:last-child{max-width:460px}
+.log-detail{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.55}
+.runway-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:10px}
+.runway-table{width:100%;min-width:820px;table-layout:fixed;font-size:11.5px}
+.runway-table th{text-align:left}
+.runway-table th.num{text-align:right}
+.runway-table th,.runway-table td{padding:9px 6px}
+.runway-table th:nth-child(1){width:14%}
+.runway-table th:nth-child(2){width:30%}
+.runway-table th:nth-child(3){width:8%}
+.runway-table th:nth-child(4){width:9%}
+.runway-table th:nth-child(5){width:8%}
+.runway-table th:nth-child(6){width:8%}
+.runway-table th:nth-child(7){width:8%}
+.runway-table th:nth-child(8){width:8%}
+.runway-table th:nth-child(9){width:7%}
+.runway-table td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.runway-table th:nth-child(9){text-align:right}
+.runway-table th.e3,.runway-table td.e3{color:#f43f5e;font-weight:800}
+.runway-table th.e7,.runway-table td.e7{color:#fb923c;font-weight:700}
+.runway-table th.e15,.runway-table td.e15{color:#fbbf24;font-weight:700}
+.runway-table th.e30,.runway-table td.e30{color:#60a5fa;font-weight:700}
+.runway-table th.e3,.runway-table th.e7,.runway-table th.e15,.runway-table th.e30{opacity:.82}
+.runway-table td.e3.is-zero,.runway-table td.e7.is-zero,.runway-table td.e15.is-zero,.runway-table td.e30.is-zero{color:var(--muted);font-weight:600}
+.runway-table td.runway-hint{text-align:right;white-space:nowrap;min-width:0}
+.runway-hint.ok{color:var(--green);font-weight:700}
+.runway-hint.warn{color:var(--yellow);font-weight:700}
+.runway-hint.muted{color:var(--muted)}
+.runway-table .total-row td{border-top:1px solid rgba(148,163,184,.22);background:rgba(124,58,237,.05);font-weight:700}
+.runway-table tr.muted td{color:var(--muted)}
+.runway-table .mini-runway{min-width:0}
+.runway-table .mini-runway-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px;line-height:1.2}
+.runway-table .mini-runway-days{font-size:13px;font-weight:700;color:var(--yellow);white-space:nowrap;font-variant-numeric:tabular-nums}
+.runway-table .tone-red .mini-runway-days{color:var(--red)}
+.runway-table .tone-yellow .mini-runway-days{color:var(--yellow)}
+.runway-table .tone-blue .mini-runway-days{color:var(--blue)}
+.runway-table .mini-runway-sub{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.runway-table .mini-track{position:relative;height:9px;border-radius:999px;overflow:hidden;background:linear-gradient(90deg,rgba(251,113,133,.10) 0 20%,rgba(251,191,36,.10) 20% 42.86%,rgba(96,165,250,.10) 42.86% 100%);box-shadow:inset 0 0 0 1px var(--line)}
+.runway-table .mini-fill{position:absolute;inset:0 auto 0 0;border-radius:999px;background:var(--yellow)}
+.runway-table .tone-red .mini-fill{background:var(--red)}
+.runway-table .tone-yellow .mini-fill{background:var(--yellow)}
+.runway-table .tone-blue .mini-fill{background:var(--blue)}
+.runway-table .mini-expiry{position:absolute;top:0;bottom:0;width:0;border-left:1px dashed var(--blue)}
+.runway-table .mini-tick{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.runway-table .mini-empty{color:var(--muted)}
+.runway-table-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:8px}
+.expiry-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:12px}
+.expiry-cards>*{min-width:0}
+.exp-card{position:relative;background:linear-gradient(180deg,rgba(30,41,59,.66),rgba(12,18,32,.88));border:1px solid var(--line);border-radius:16px;padding:13px 15px 9px;overflow:hidden}
+.exp-card:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,var(--accent),transparent 72%)}
+.exp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.exp-title{display:flex;align-items:center;gap:7px;font-size:12.5px;min-width:0}
+.exp-title b{font-weight:750}
+.exp-title small{color:var(--muted);font-size:10.5px;font-weight:500;white-space:nowrap}
+.exp-dot{width:7px;height:7px;border-radius:999px;background:var(--accent);box-shadow:0 0 9px var(--accent);flex:none}
+.exp-total{text-align:right;line-height:1.15;flex:none}
+.exp-total b{display:block;font-size:19px;font-weight:850;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.exp-total small{color:var(--muted);font-size:10px}
+.exp-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.exp-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(148,163,184,.14);border-left:2px solid var(--tone);border-radius:8px;padding:3px 9px;font-size:10.5px;color:var(--muted);background:rgba(2,6,23,.36);white-space:nowrap;font-variant-numeric:tabular-nums}
+.exp-chip b{color:#e2e8f0;font-weight:700}
+.exp-chip i{font-style:normal;color:var(--tone);font-weight:750}
+.exp-chip em{font-style:normal;color:var(--muted);font-size:10px;opacity:.9}
+.exp-chip.is-more{border-left-color:rgba(148,163,184,.35)}
+.exp-chip.is-more i{color:#cbd5e1}
+.exp-chart{margin-top:4px;min-width:0}
+.exp-chart svg{width:100%;max-width:100%;height:auto;display:block}
+.exp-foot{display:flex;flex-wrap:wrap;gap:10px;color:var(--muted);font-size:10px;margin-top:6px}
+@media(max-width:900px){.runway-summary{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.runway-summary{grid-template-columns:1fr}}
+.trend-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
+.trend-grid .span-2{grid-column:1 / -1}
+.pbal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:8px}
+.pbal{background:rgba(2,6,23,.3);border:1px solid rgba(148,163,184,.12);border-radius:12px;padding:9px 11px}
+.pbal-head{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);white-space:nowrap}
+.pbal-head b{margin-left:auto;color:#e2e8f0;font-size:12.5px;font-weight:750;font-variant-numeric:tabular-nums}
+.pbal-dot{width:6px;height:6px;border-radius:99px;background:var(--accent);flex:none;box-shadow:0 0 7px var(--accent)}
+.pbal svg{display:block;width:100%;height:auto;margin-top:4px}
+.pbal-foot{font-size:10px;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums}
+.chart-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 16px;overflow:hidden;display:flex;flex-direction:column;height:100%}
+.chart-card svg{display:block;width:100%;height:auto;margin-top:4px}
+.chart-title{font-size:13px;font-weight:700;color:var(--text)}
+.chart-sub{font-size:10.5px;color:var(--muted);margin-top:2px}
+.chart-empty{font-size:11px;color:var(--muted);padding:20px 0}
+.chart-legend{display:flex;gap:10px;flex-wrap:wrap;font-size:10px;color:var(--muted);margin-top:4px}
+.chart-legend span{display:inline-flex;align-items:center;gap:5px}
+.today-usage{margin-top:14px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(30,41,59,.62),rgba(15,23,42,.86));padding:14px 16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}
+.today-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.today-heading{min-width:0}
+.today-title{font-size:13px;font-weight:700;color:var(--text);letter-spacing:.2px}
+.today-sub{font-size:10.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+.today-kpis{display:flex;gap:8px;flex-wrap:wrap}
+.today-kpi{min-width:92px;padding:7px 11px 8px;border:1px solid rgba(148,163,184,.14);border-radius:12px;background:rgba(2,6,23,.28);text-align:right}
+.today-kpi span{display:block;font-size:10px;color:var(--muted);margin-bottom:3px}
+.today-kpi b{display:block;font-size:16px;font-weight:800;letter-spacing:-.2px;font-variant-numeric:tabular-nums;line-height:1.15}
+.today-kpi-net{min-width:108px;border-color:rgba(148,163,184,.22)}
+.today-kpi-net.is-pos{background:linear-gradient(180deg,rgba(74,222,128,.12),rgba(2,6,23,.3));border-color:rgba(74,222,128,.32)}
+.today-kpi-net.is-neg{background:linear-gradient(180deg,rgba(248,113,113,.12),rgba(2,6,23,.3));border-color:rgba(248,113,113,.32)}
+.today-table{margin-top:12px;border-top:1px solid rgba(148,163,184,.14);overflow-x:auto}
+.today-row{display:flex;align-items:center;gap:12px;padding:8px 4px;border-bottom:1px solid rgba(148,163,184,.07);font-size:11.5px;color:var(--muted);min-width:560px}
+.today-row:hover{background:rgba(148,163,184,.04)}
+.today-row-head{padding-top:7px;padding-bottom:6px;font-size:10px;border-bottom:1px solid var(--line)}
+.today-row-head:hover{background:none}
+.today-row-head .today-name{font-weight:500;font-size:10px;color:var(--muted)}
+.today-row-head .today-bar{background:none}
+.today-name{display:flex;align-items:center;gap:8px;flex:0 0 150px;min-width:0;color:var(--text);font-size:12px;font-weight:600}
+.today-name span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.today-usage+.today-usage{margin-top:12px}
+.today-name-stacked{flex-direction:column;align-items:flex-start;gap:1px}
+.today-name-main{display:flex;align-items:center;gap:8px;min-width:0}
+.today-name-stacked small{font-size:9px;color:var(--muted);font-weight:500;white-space:nowrap}
+.today-bar{position:relative;display:block;flex:1 1 auto;min-width:70px;height:6px;margin:0 4px;border-radius:99px;background:rgba(148,163,184,.08)}
+.today-bar-zero{position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:rgba(148,163,184,.28)}
+.today-bar-fill{position:absolute;top:0;bottom:0;border-radius:99px}
+.today-bar-fill.is-pos{background:linear-gradient(90deg,rgba(74,222,128,.3),#4ade80);box-shadow:0 0 8px rgba(74,222,128,.25)}
+.today-bar-fill.is-neg{background:linear-gradient(270deg,rgba(248,113,113,.3),#f87171);box-shadow:0 0 8px rgba(248,113,113,.25)}
+.today-metrics{display:grid;grid-template-columns:repeat(3,96px);gap:6px;align-items:center;flex:0 0 auto}
+.today-metrics>span{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.today-row-head .today-metrics>span{color:var(--muted);font-size:10px}
+.today-row-head .today-metrics>span:last-child{padding-right:6px}
+.today-row-total{margin-top:4px;padding:9px 4px;border-bottom:0;border-radius:10px;background:linear-gradient(90deg,rgba(124,58,237,.09),rgba(2,6,23,.2));color:var(--text);font-weight:700}
+.today-row-total:hover{background:linear-gradient(90deg,rgba(124,58,237,.12),rgba(2,6,23,.24))}
+.today-row-total .today-name{font-weight:700}
+.today-row-total .today-bar{background:none}
+.today-pill{display:inline-block;min-width:64px;padding:2px 6px 2px 8px;border-radius:999px;font-weight:700;font-size:11px;line-height:1.5;text-align:right}
+.today-pill.today-pos{background:rgba(74,222,128,.12);color:#4ade80}
+.today-pill.today-neg{background:rgba(248,113,113,.12);color:#f87171}
+.today-pill.today-empty{background:rgba(148,163,184,.1);color:var(--muted);font-weight:500}
+.today-pos{color:#4ade80}
+.today-neg{color:#f87171}
+.today-empty{color:var(--muted)}
+.today-foot{margin-top:8px;font-size:10px;color:var(--muted);text-align:right}
+.today-dot{display:inline-block;width:7px;height:7px;border-radius:50%;flex:none}
+@media(max-width:720px){.today-bar{display:none}.today-row{min-width:0}.today-name{flex:0 0 112px}.today-metrics{grid-template-columns:repeat(3,minmax(58px,1fr));flex:1 1 auto;min-width:0}.today-kpis{width:100%}.today-kpi{flex:1 1 0;min-width:0}.today-foot{text-align:left}}
+.legend-dot{display:inline-block;width:8px;height:8px;border-radius:2px}
+@media(max-width:900px){.trend-grid{grid-template-columns:1fr}}
+.quant-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:10px}
+.quant-head{display:grid;grid-template-columns:minmax(220px,.9fr) minmax(320px,1.7fr);gap:24px;align-items:center;background:linear-gradient(180deg,rgba(30,41,59,.72),rgba(15,23,42,.82));border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:12px}
+.quant-total .k{color:var(--muted);font-size:11px;margin-bottom:7px}
+.quant-total .v{font-size:28px;font-weight:850;letter-spacing:-.6px;line-height:1.15}
+.quant-total .s{color:var(--muted);font-size:10.5px;margin-top:6px;line-height:1.5}
+.quant-mix{min-width:0}
+.quant-mix-top{display:flex;justify-content:space-between;gap:12px;font-size:10.5px;color:var(--muted);margin-bottom:8px}
+.quant-bar{display:flex;height:10px;border-radius:999px;overflow:hidden;background:rgba(148,163,184,.12);box-shadow:inset 0 0 0 1px var(--line)}
+.quant-seg{height:100%;min-width:2px}
+.quant-seg+.quant-seg{box-shadow:inset 1px 0 0 rgba(8,11,20,.7)}
+.quant-empty{display:flex;align-items:center;padding:0 10px;font-size:10.5px;color:var(--muted)}
+.quant-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.quant-legend{display:flex;flex-wrap:wrap;gap:5px 14px;margin-top:9px;font-size:10.5px;color:var(--muted)}
+.quant-legend-item{display:inline-flex;align-items:center;white-space:nowrap}
+.quant-legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+.qstat{background:linear-gradient(180deg,rgba(30,41,59,.72),rgba(15,23,42,.82));border:1px solid var(--line);border-radius:16px;padding:14px 15px}
+.qstat .k{color:var(--muted);font-size:11px;margin-bottom:7px}
+.qstat .v{font-weight:800;letter-spacing:-.4px;line-height:1.2}
+.qstat .v small{font-size:11px;color:var(--muted);font-weight:500;letter-spacing:0}
+.qstat .s{color:var(--muted);font-size:10.5px;margin-top:6px;line-height:1.5}
+.quant-table{width:100%;min-width:760px;table-layout:fixed}
+.quant-table th{padding:10px 12px}
+.quant-table th:not(:first-child){text-align:right}
+.quant-table th:nth-child(1){width:22%}
+.quant-table th:nth-child(2){width:20%}
+.quant-table th:nth-child(3){width:22%}
+.quant-table th:nth-child(4){width:36%}
+.quant-table td{padding:9px 12px}
+.quant-table td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.quant-table .total-row td{border-top:1px solid rgba(148,163,184,.22);background:rgba(124,58,237,.05);font-weight:700}
+.quant-table tr.muted td{color:var(--muted)}
+.quant-note{font-size:11px;color:var(--muted);line-height:1.65;margin-top:9px}
+.quant-note.is-stale{color:var(--yellow);border:1px solid rgba(251,191,36,.25);background:rgba(251,191,36,.06);border-radius:8px;padding:6px 9px}
+.quant-src{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:rgba(2,6,23,.24);overflow:hidden}
+.quant-src summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:9px 12px;font-size:11px;color:var(--muted);user-select:none}
+.quant-src summary::-webkit-details-marker{display:none}
+.quant-src summary:before{content:"+";font-family:monospace;color:var(--blue);font-weight:700}
+.quant-src[open] summary:before{content:"−"}
+.quant-src[open] summary{color:var(--text);border-bottom:1px solid var(--line)}
+.quant-src-body{padding:12px 14px;color:var(--muted);font-size:11px;line-height:1.7}
+.quant-src-body p{margin:0 0 8px}.quant-src-body p:last-child{margin-bottom:0}
+.quant-src-body ul{margin:0 0 8px;padding-left:18px}.quant-src-body li{margin:5px 0}
+.quant-src-body a{color:var(--blue);text-decoration:none}.quant-src-body a:hover{text-decoration:underline}
+.quant-src-body code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10.5px;color:#cbd5e1}
+@media(max-width:900px){.quant-summary{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.quant-head{grid-template-columns:1fr;gap:14px}}
+@media(max-width:520px){.quant-summary{grid-template-columns:1fr}}
+.meter{height:7px;border-radius:99px;background:rgba(148,163,184,.14);overflow:hidden;margin:14px 0 2px}.meter span{display:block;height:100%;border-radius:99px;box-shadow:0 0 18px color-mix(in srgb,var(--accent),transparent 40%)}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}.facts div{background:rgba(2,6,23,.28);border:1px solid rgba(148,163,184,.1);border-radius:12px;padding:9px 10px}.facts span{display:block;color:var(--muted);font-size:10px;margin-bottom:4px}.facts b{font-size:12px;font-weight:650;word-break:break-word}
+.divider{height:1px;background:var(--line);margin:14px 0 10px}
+.line{display:flex;justify-content:space-between;gap:12px;font-size:11.5px;margin:7px 0;color:var(--muted)}.line b{color:#cbd5e1;font-weight:600;text-align:right;max-width:66%;word-break:break-word}
+.note{font-size:11px;color:var(--muted);background:rgba(148,163,184,.06);border:1px dashed rgba(148,163,184,.18);padding:7px 9px;border-radius:9px;margin-top:10px}
+.dot-inline{font-size:10px;font-weight:700;margin-left:5px}.dot-inline.ok{color:var(--green)}.dot-inline.muted{color:var(--muted)}
+.section{margin-top:28px}.section h2{font-size:16px;margin:0 0 12px;letter-spacing:.2px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.table-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--line);background:rgba(2,6,23,.28)}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:760px}th{text-align:left;color:var(--muted);font-size:11px;font-weight:700;padding:11px 12px;background:rgba(15,23,42,.85);border-bottom:1px solid var(--line);white-space:nowrap}td{padding:11px 12px;border-bottom:1px solid rgba(148,163,184,.08);vertical-align:top}tr:last-child td{border-bottom:0}tbody tr:hover{background:rgba(124,58,237,.06)}td.muted{color:var(--muted)}
+.life{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.mini{background:rgba(2,6,23,.28);border:1px solid var(--line);border-radius:14px;padding:12px 13px;display:flex;flex-direction:column;gap:7px}.mini span{font-size:12px;color:var(--text);font-weight:700}.mini small{font-size:11px;color:var(--muted);line-height:1.5}
+.issues{list-style:none;padding:0;margin:0;display:flex;flex-direction:row;flex-wrap:wrap;gap:8px}.issues li{font-size:12px;color:var(--muted);line-height:1.6}.issues b{color:#e2e8f0}.issues .badge{margin-right:4px}
+.footer{margin-top:30px;padding-top:17px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-size:11px;flex-wrap:wrap}
+.diag{margin-top:22px;border:1px solid var(--line);border-radius:14px;background:rgba(2,6,23,.32);overflow:hidden}
+.diag summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:9px 13px;font-size:11px;color:var(--muted);user-select:none}
+.diag summary::-webkit-details-marker{display:none}
+.diag summary:before{content:"+";font-family:monospace;color:var(--blue);font-weight:700}
+.diag[open] summary:before{content:"−"}
+.diag[open] summary{color:var(--text);border-bottom:1px solid var(--line)}
+.diag-body{padding:12px 14px 14px}
+.notes-body h3{font-size:11.5px;color:var(--text);margin:0 0 5px}
+.notes-body p{font-size:11px;color:var(--muted);line-height:1.7;margin:0 0 12px}
+.notes-body p:last-child{margin-bottom:0}
+.diag-bar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:9px;font-size:10.5px;color:var(--muted);flex-wrap:wrap}
+.diag-copy{background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.25);color:var(--blue);border-radius:8px;padding:5px 9px;font-size:11px;cursor:pointer;font-family:inherit}
+.diag-copy:hover{background:rgba(96,165,250,.18)}
+#diag-text{margin:0;padding:13px;background:#040711;border:1px solid var(--line);border-radius:10px;color:#b6c2d3;font-family:ui-monospace,SFMono-Regular,Consolas,"Cascadia Mono","Microsoft YaHei",monospace;font-size:10.5px;line-height:1.65;white-space:pre-wrap;word-break:break-word;max-height:520px;overflow:auto}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.hero{flex-direction:column}.wrap{padding:24px 16px 40px}.grid{grid-template-columns:1fr}}
+@media(max-width:520px){.credit{font-size:28px}}
+
+/* ---- v2 visual refresh ----
+   字号层级：L1 .credit 34px（平台余额） > L2 .qstat/.window 26px（板块汇总）
+   > L3 .stat 20px（顶部统计） > L4 .today-kpi 16px（行内指标） */
+
+html{scroll-behavior:smooth}
+body{background:radial-gradient(1100px 600px at 8% -10%,rgba(124,58,237,.20),transparent 55%),radial-gradient(900px 500px at 100% 0,rgba(34,211,238,.10),transparent 48%),radial-gradient(900px 600px at 50% 110%,rgba(59,130,246,.07),transparent 60%),var(--bg);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1400px;padding:30px 26px 56px}
+.hero{margin-bottom:20px}
+.hero{align-items:center}
+.hero-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.hero-time{text-align:right}
+.hero-note{max-width:380px;text-align:right;line-height:1.55;font-size:11.5px;line-height:1.6}
+.logo{width:48px;height:48px;border-radius:14px;font-size:22px}
+h1{font-size:28px;margin-bottom:4px}
+.stats{display:flex;gap:0;margin-bottom:18px;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(30,41,59,.55),rgba(15,23,42,.6))}
+.stat{flex:1 1 0;min-width:0;padding:12px 16px;border:0;border-radius:0;background:none}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat .k{font-size:11px;margin-bottom:4px}
+.stat .v{font-size:20px;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:11px}
+.section-nav{position:sticky;top:0;z-index:30;display:flex;gap:4px;margin:0 -2px 20px;padding:8px 2px;overflow-x:auto;background:rgba(8,11,20,.82);border-top:1px solid rgba(148,163,184,.07);border-bottom:1px solid rgba(148,163,184,.1);backdrop-filter:blur(14px);scrollbar-width:none}
+.section-nav::-webkit-scrollbar{display:none}
+.section-nav a{flex:none;padding:6px 12px;border-radius:999px;color:var(--muted);font-size:11.5px;font-weight:650;text-decoration:none;transition:background .18s,color .18s}
+.section-nav a:hover{color:var(--text);background:rgba(148,163,184,.1)}
+.section-nav a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.section{margin-top:30px;scroll-margin-top:64px}
+.grid{scroll-margin-top:64px;gap:13px}
+.section h2{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:800;letter-spacing:.1px;margin:0 0 13px}
+.section h2:before{content:"";width:3px;height:15px;border-radius:2px;background:linear-gradient(180deg,var(--violet),var(--blue));box-shadow:0 0 10px rgba(167,139,250,.35)}
+.section-fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none}
+.section-fold>summary::-webkit-details-marker{display:none}
+.section-fold>summary h2{margin:0}
+.section-fold .fold-toggle{font-size:11px;font-weight:650;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.section-fold .fold-toggle:before{content:"展开"}
+.section-fold[open] .fold-toggle:before{content:"收起"}
+.section-fold>summary:hover h2,.section-fold>summary:hover .fold-toggle{color:#fff}
+.section-fold>.fold-body{margin-top:13px}
+.card{padding:18px 18px 15px;border-radius:18px;background:linear-gradient(180deg,rgba(30,41,59,.66),rgba(12,18,32,.9));box-shadow:0 10px 28px rgba(0,0,0,.16)}
+.card:hover{transform:translateY(-3px);border-color:rgba(148,163,184,.32);box-shadow:0 16px 38px rgba(0,0,0,.28)}
+.platform{font-size:17px}
+.credit{font-size:34px;font-weight:800;letter-spacing:-1.2px}
+.credit-row{margin-top:16px}
+.facts{margin-top:13px;gap:7px}
+.facts div{padding:8px 9px;border-radius:10px;background:rgba(2,6,23,.34)}
+.facts span{font-size:9.5px;margin-bottom:3px}
+.facts b{font-size:12.5px}
+.line{font-size:11.5px;margin:6px 0}
+.badge{padding:3px 9px;font-size:10.5px;letter-spacing:.02em}
+.panel{padding:15px 16px;border-radius:16px;background:linear-gradient(180deg,rgba(17,24,39,.72),rgba(12,18,32,.82))}
+.qstat{padding:13px 14px;border-radius:14px}
+.qstat .v{font-size:26px}
+.runway-summary{gap:10px}
+table{font-size:12.5px}
+th{padding:10px 12px;font-size:10.5px;letter-spacing:.03em}
+td{padding:10px 12px}
+table td{white-space:nowrap}
+table td:last-child{white-space:normal}
+tbody tr:nth-child(even){background:rgba(148,163,184,.02)}
+tbody tr:hover{background:rgba(124,58,237,.08)}
+.table-wrap{border-radius:14px}
+.life{gap:12px}
+.mini{padding:13px 14px;border-radius:12px;background:rgba(2,6,23,.32)}
+.mini .badge{align-self:flex-start}
+.issues{gap:8px}
+.issues li{flex:0 1 auto;padding:8px 11px;border:1px solid rgba(148,163,184,.08);border-radius:10px;background:rgba(2,6,23,.24)}
+.issues .badge{margin-right:6px}
+.footer{flex-direction:column;gap:6px;font-size:12px;line-height:1.7}
+.diag summary{padding:10px 13px;font-size:11px}
+footer, .footer{color:#8b9bb0}
+::selection{background:rgba(124,58,237,.35)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:900px){
+  .wrap{padding:22px 16px 40px}
+  .hero{align-items:stretch}
+  .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat+.stat{border-left:0}
+  .stat:nth-child(even){border-left:1px solid var(--line)}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .hero-side{flex-direction:row;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:10px}
+  .hero-time{text-align:left}
+  .hero-note{text-align:left;max-width:100%}
+  .section-nav{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
+}
+@media(max-width:520px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat{padding:10px 12px}
+  .stat .v{font-size:18px}
+  .section h2{font-size:16px}
+}
+@media(max-width:560px){.card-expiry-note{justify-content:flex-start;gap:2px 8px}.card-expiry-note span{white-space:normal}}
+@media(max-width:760px){.expiry-cards{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="brand">
+      <div class="logo">S</div>
+      <div>
+        <h1>签到栈 · 健康与额度</h1>
+        <div class="sub">WorkBuddy · Qoder CN · Qoder Intl · MiniMax Code · Trae CN</div>
+      </div>
+    </div>
+    <div class="hero-side">
+      <div class="pill warn"><span class="dot"></span>有提醒</div>
+      <div class="sub hero-time">ONLINE · 2026-12-01 01:13:52</div>
+      <div class="sub hero-note">在线查询 5/5 成功；不领取，仅 MiniMax 登录凭证过期时在本地续期；本页为生成时快照，刷新请重新运行“签到健康检查”</div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="k">计划任务</div><div class="v">6 <small>个</small></div></div>
+    <div class="stat"><div class="k">Ready</div><div class="v">6 <small>/ 6</small></div></div>
+    <div class="stat"><div class="k">在线额度</div><div class="v">5 <small>/ 5</small></div></div>
+    <div class="stat"><div class="k">健康提醒</div><div class="v">2 <small>WARN · 0 FAIL</small></div></div>
+  </div>
+
+  <nav class="section-nav" aria-label="页面导航">
+    <a href="#platforms">平台</a>
+    <a href="#runway">跑道</a>
+    <a href="#trend">趋势</a>
+    <a href="#expiry">到期</a>
+    <a href="#credit">量化</a>
+    <a href="#tasks">任务</a>
+    <a href="#logs">日志</a>
+    <a href="#issues">关注</a>
+  </nav>
+
+  <div class="grid" id="platforms">
+<article class="card status-ok" style="--accent:#22c55e">
+  <div class="card-top">
+    <div>
+      <div class="platform">WorkBuddy</div>
+      <div class="subtle">Ready · 12-02 00:05</div>
+    </div>
+    <span class="badge ok">正常</span>
+  </div>
+  <div class="credit-row">
+    <div>
+      <div class="credit">1,100.04</div>
+      <div class="subtle">剩余额度 <span class="dot-inline ok">在线</span></div>
+    </div>
+  </div>
+  <div class="expiry-slot"><div class="card-expiry-note"><span>还有 25 天过期 50.04 积分</span></div></div>
+  <div class="meter"><span style="width:95.2%;background:#22c55e"></span></div>
+  <div class="facts">
+    <div><span>包内已用</span><b>55.96</b></div>
+    <div><span>有效包总额</span><b>1,156</b></div>
+  </div>
+  <div class="line" style="margin-top:12px"><span>额度到期</span><b>12-26 00:05</b></div>
+  <div class="line"><span>累计消耗（追踪以来）</span><b>2,521.96</b></div>
+  <div class="divider"></div>
+  <div class="line"><span>登录凭证</span><b>本地凭据可读</b></div>
+  <div class="line"><span>最近日志</span><b>已领取</b></div>
+  <div class="line"><span>日志时间</span><b>12-01 00:05</b></div>
+  
+</article>
+
+<article class="card status-warn" style="--accent:#a78bfa">
+  <div class="card-top">
+    <div>
+      <div class="platform">Qoder CN</div>
+      <div class="subtle">Ready · 12-01 10:05</div>
+    </div>
+    <span class="badge warn">注意</span>
+  </div>
+  <div class="credit-row">
+    <div>
+      <div class="credit">1,692</div>
+      <div class="subtle">剩余额度 <span class="dot-inline ok">在线</span></div>
+    </div>
+  </div>
+  <div class="expiry-slot"><div class="card-expiry-note"><span>还有 2 天过期 92 积分</span></div></div>
+  <div class="meter"><span style="width:94.0%;background:#a78bfa"></span></div>
+  <div class="facts">
+    <div><span>包内已用</span><b>108</b></div>
+    <div><span>有效包总额</span><b>1,800</b></div>
+  </div>
+  <div class="line" style="margin-top:12px"><span>额度到期</span><b>12-02 13:56</b></div>
+  <div class="line"><span>累计消耗（追踪以来）</span><b>—</b></div>
+  <div class="divider"></div>
+  <div class="line"><span>登录凭证</span><b>剩余 0.3 天</b></div>
+  <div class="line"><span>最近日志</span><b>已领取</b></div>
+  <div class="line"><span>日志时间</span><b>11-18 12:35</b></div>
+  
+</article>
+
+<article class="card status-ok" style="--accent:#60a5fa">
+  <div class="card-top">
+    <div>
+      <div class="platform">Qoder Intl</div>
+      <div class="subtle">Ready · 12-01 10:07</div>
+    </div>
+    <span class="badge ok">正常</span>
+  </div>
+  <div class="credit-row">
+    <div>
+      <div class="credit">1,680</div>
+      <div class="subtle">剩余额度 <span class="dot-inline ok">在线</span></div>
+    </div>
+  </div>
+  <div class="expiry-slot"><div class="card-expiry-note"><span>还有 1 天过期 80 积分</span></div></div>
+  <div class="meter"><span style="width:98.8%;background:#60a5fa"></span></div>
+  <div class="facts">
+    <div><span>包内已用</span><b>20</b></div>
+    <div><span>有效包总额</span><b>1,700</b></div>
+  </div>
+  <div class="line" style="margin-top:12px"><span>额度到期</span><b>12-01 11:07</b></div>
+  <div class="line"><span>累计消耗（追踪以来）</span><b>—</b></div>
+  <div class="divider"></div>
+  <div class="line"><span>登录凭证</span><b>剩余 27.6 天</b></div>
+  <div class="line"><span>最近日志</span><b>已领取</b></div>
+  <div class="line"><span>日志时间</span><b>11-18 12:35</b></div>
+  
+</article>
+
+<article class="card status-ok" style="--accent:#fb923c">
+  <div class="card-top">
+    <div>
+      <div class="platform">MiniMax Code</div>
+      <div class="subtle">Ready · 12-01 10:10</div>
+    </div>
+    <span class="badge ok">正常</span>
+  </div>
+  <div class="credit-row">
+    <div>
+      <div class="credit">11,000</div>
+      <div class="subtle">剩余额度 <span class="dot-inline ok">在线</span></div>
+    </div>
+  </div>
+  <div class="expiry-slot"><div class="card-expiry-note"><span>还有 10 天过期 400 积分</span></div></div>
+  <div class="meter"><span style="width:100.0%;background:#fb923c"></span></div>
+  <div class="facts">
+    <div><span>包内已用</span><b>0</b></div>
+    <div><span>有效包总额</span><b>11,000</b></div>
+  </div>
+  <div class="line" style="margin-top:12px"><span>额度到期</span><b>12-11 00:00</b></div>
+  <div class="line"><span>累计消耗（追踪以来）</span><b>1,000</b></div>
+  <div class="divider"></div>
+  <div class="line"><span>登录凭证</span><b>本地登录态已认证</b></div>
+  <div class="line"><span>最近日志</span><b>已领取</b></div>
+  <div class="line"><span>日志时间</span><b>12-01 00:10</b></div>
+  
+</article>
+
+<article class="card status-warn" style="--accent:#f43f5e">
+  <div class="card-top">
+    <div>
+      <div class="platform">Trae CN</div>
+      <div class="subtle">Ready · 12-01 12:23</div>
+    </div>
+    <span class="badge warn">注意</span>
+  </div>
+  <div class="credit-row">
+    <div>
+      <div class="credit">4,620.91</div>
+      <div class="subtle">剩余额度 <span class="dot-inline ok">在线</span></div>
+    </div>
+  </div>
+  <div class="expiry-slot"><div class="card-expiry-note"><span>还有 1 天过期 420.91 积分</span></div></div>
+  <div class="meter"><span style="width:68.0%;background:#f43f5e"></span></div>
+  <div class="facts">
+    <div><span>包内已用</span><b>2,179.09</b></div>
+    <div><span>有效包总额</span><b>6,800</b></div>
+  </div>
+  <div class="line" style="margin-top:12px"><span>额度到期</span><b>12-01 22:15</b></div>
+  <div class="line"><span>累计消耗（追踪以来）</span><b>2,179.09</b></div>
+  <div class="divider"></div>
+  <div class="line"><span>登录凭证</span><b>剩余 6.7 天</b></div>
+  <div class="line"><span>最近日志</span><b>今日已签 · 无轮换</b></div>
+  <div class="line"><span>日志时间</span><b>12-01 00:23</b></div>
+  
+</article>
+</div>
+
+  <div class="section" id="runway"><h2>跑道与到期治理</h2>
+<div class="runway-summary">
+  <div class="qstat">
+    <div class="k">总余额</div>
+    <div class="v">20,092.95</div>
+    <div class="s">五个平台合计；单位不同，仅作数量级参考</div>
+  </div>
+  <div class="qstat">
+    <div class="k">最短跑道</div>
+    <div class="v">WorkBuddy · 1.1 天</div>
+    <div class="s">受消耗速度约束</div>
+  </div>
+  <div class="qstat">
+    <div class="k">7 天内到期</div>
+    <div class="v">2,892.91</div>
+    <div class="s">不考虑消耗的到期量（含周期额度）</div>
+  </div>
+  <div class="qstat">
+    <div class="k">30 天内到期</div>
+    <div class="v">18,873.95</div>
+    <div class="s">占总余额 94%；不考虑消耗（含周期额度）</div>
+  </div>
+</div>
+<div class="table-wrap"><table class="runway-table"><thead><tr><th>平台</th><th>跑道</th><th class="num">日均</th><th class="num">余额</th><th class="num e3">3天到期</th><th class="num e7">7天到期</th><th class="num e15">15天到期</th><th class="num e30">30天到期</th><th>提示</th></tr></thead><tbody><tr><td><b>WorkBuddy</b></td><td><div class="mini-runway tone-red" title="消耗 1.1 天 · 到期 348 天 · 有效 1.1 天"><div class="mini-runway-top"><span class="mini-runway-days">1.1 天</span><span class="mini-runway-sub" title="到期 348 天">到期 348 天</span></div><div class="mini-track" role="img" aria-label="跑道：有效 1.1 天，消耗跑道 1.1 天，到期上限 348 天"><span class="mini-fill" style="width:3.14%"></span><span class="mini-expiry" style="left:100.00%"></span><span class="mini-tick" style="left:8.57%"></span><span class="mini-tick" style="left:20.00%"></span><span class="mini-tick" style="left:42.86%"></span><span class="mini-tick" style="left:85.71%"></span></div></div></td><td class="num">1,014.36</td><td class="num">1,100.04</td><td class="num e3 is-zero">0</td><td class="num e7 is-zero">0</td><td class="num e15 is-zero">0</td><td class="num e30">481.04</td><td class="runway-hint warn" title="有效跑道不足 7 天">不足</td></tr><tr><td><b>Qoder CN</b></td><td><div class="mini-runway tone-blue" title="消耗 108 天 · 到期 30 天 · 有效 30 天"><div class="mini-runway-top"><span class="mini-runway-days">30 天</span><span class="mini-runway-sub" title="到期 30 天">到期 30 天</span></div><div class="mini-track" role="img" aria-label="跑道：有效 30 天，消耗跑道 108 天，到期上限 30 天"><span class="mini-fill" style="width:85.71%"></span><span class="mini-expiry" style="left:85.71%"></span><span class="mini-tick" style="left:8.57%"></span><span class="mini-tick" style="left:20.00%"></span><span class="mini-tick" style="left:42.86%"></span><span class="mini-tick" style="left:85.71%"></span></div></div></td><td class="num">15.69</td><td class="num">1,692</td><td class="num e3">192</td><td class="num e7">592</td><td class="num e15">1,292</td><td class="num e30">1,692</td><td class="runway-hint warn" title="7 天内到期占比较高">到期</td></tr><tr><td><b>Qoder Intl</b></td><td><div class="mini-runway tone-blue" title="消耗 63 天 · 到期 18 天 · 有效 18 天"><div class="mini-runway-top"><span class="mini-runway-days">18 天</span><span class="mini-runway-sub" title="到期 18 天">到期 18 天</span></div><div class="mini-track" role="img" aria-label="跑道：有效 18 天，消耗跑道 63 天，到期上限 18 天"><span class="mini-fill" style="width:50.00%"></span><span class="mini-expiry" style="left:50.00%"></span><span class="mini-tick" style="left:8.57%"></span><span class="mini-tick" style="left:20.00%"></span><span class="mini-tick" style="left:42.86%"></span><span class="mini-tick" style="left:85.71%"></span></div></div></td><td class="num">26.75</td><td class="num">1,680</td><td class="num e3">280</td><td class="num e7">680</td><td class="num e15">1,380</td><td class="num e30">1,680</td><td class="runway-hint warn" title="7 天内到期占比较高">到期</td></tr><tr><td><b>MiniMax Code</b></td><td><div class="mini-runway tone-blue" title="消耗 24 天 · 到期 30 天 · 有效 24 天"><div class="mini-runway-top"><span class="mini-runway-days">24 天</span><span class="mini-runway-sub" title="到期 30 天">到期 30 天</span></div><div class="mini-track" role="img" aria-label="跑道：有效 24 天，消耗跑道 24 天，到期上限 30 天"><span class="mini-fill" style="width:70.00%"></span><span class="mini-expiry" style="left:85.43%"></span><span class="mini-tick" style="left:8.57%"></span><span class="mini-tick" style="left:20.00%"></span><span class="mini-tick" style="left:42.86%"></span><span class="mini-tick" style="left:85.71%"></span></div></div></td><td class="num">449.44</td><td class="num">11,000</td><td class="num e3 is-zero">0</td><td class="num e7 is-zero">0</td><td class="num e15">2,000</td><td class="num e30">11,000</td><td class="runway-hint ok" title="">正常</td></tr><tr><td><b>Trae CN</b></td><td><div class="mini-runway tone-blue" title="消耗 24 天 · 到期 31 天 · 有效 24 天"><div class="mini-runway-top"><span class="mini-runway-days">24 天</span><span class="mini-runway-sub" title="到期 31 天">到期 31 天</span></div><div class="mini-track" role="img" aria-label="跑道：有效 24 天，消耗跑道 24 天，到期上限 31 天"><span class="mini-fill" style="width:69.14%"></span><span class="mini-expiry" style="left:88.57%"></span><span class="mini-tick" style="left:8.57%"></span><span class="mini-tick" style="left:20.00%"></span><span class="mini-tick" style="left:42.86%"></span><span class="mini-tick" style="left:85.71%"></span></div></div></td><td class="num">191.07</td><td class="num">4,620.91</td><td class="num e3">620.91</td><td class="num e7">1,620.91</td><td class="num e15">2,520.91</td><td class="num e30">4,020.91</td><td class="runway-hint warn" title="7 天内到期占比较高">到期</td></tr><tr class="total-row"><td><b>合计</b></td><td class="mini-empty">—</td><td class="num">—</td><td class="num">20,092.95</td><td class="num e3">1,092.91</td><td class="num e7">2,892.91</td><td class="num e15">7,192.91</td><td class="num e30">18,873.95</td><td class="runway-hint muted">—</td></tr></tbody></table></div><div class="runway-table-note">跑道条按 35 天轴，超过 35 天显示满格；悬停看消耗/到期。到期列按 3/7/15/30 天累计，含当前周期额度（周期额度按本周期一笔一次性包计，计入消耗跑道但不作到期上限）。Qoder 加购配额按 30 天上限估算，不是官方逐包到期日。</div></div>
+
+  <div class="section" id="trend"><h2>积分趋势</h2>
+<div class="quant-summary">
+  <div class="qstat">
+    <div class="k">近 7 天消耗（实测）</div>
+    <div class="v">7,912.43</div>
+    <div class="s">跨平台原始积分 · 上期 695.83（+1056%）</div>
+  </div>
+  <div class="qstat">
+    <div class="k">近 30 天消耗（实测）</div>
+    <div class="v">13,102.05</div>
+    <div class="s">按快照结束日归属 · 上期无实测样本</div>
+  </div>
+  <div class="qstat">
+    <div class="k">30 天覆盖</div>
+    <div class="v">24 / 30 天</div>
+    <div class="s">实测差分 · 估算回填 3 天</div>
+  </div>
+</div>
+<div class="trend-grid"><div class="chart-card"><div class="chart-title">每日消耗</div><div class="chart-sub">按平台堆叠；浅色为估算回填</div><svg viewBox="0 0 760 280" role="img" aria-label="每日消耗按平台堆叠"><line x1="48" y1="242.0" x2="748" y2="242.0" stroke="rgba(148,163,184,.14)" stroke-width="1"/><text x="40" y="245.0" fill="#94a3b8" font-size="10.5" text-anchor="end">0</text><line x1="48" y1="166.7" x2="748" y2="166.7" stroke="rgba(148,163,184,.14)" stroke-width="1"/><text x="40" y="169.7" fill="#94a3b8" font-size="10.5" text-anchor="end">2.0K</text><line x1="48" y1="91.3" x2="748" y2="91.3" stroke="rgba(148,163,184,.14)" stroke-width="1"/><text x="40" y="94.3" fill="#94a3b8" font-size="10.5" text-anchor="end">4.0K</text><line x1="48" y1="16.0" x2="748" y2="16.0" stroke="rgba(148,163,184,.14)" stroke-width="1"/><text x="40" y="19.0" fill="#94a3b8" font-size="10.5" text-anchor="end">6.0K</text><rect x="52.4" y="241.6" width="14.5" height="0.4" rx="1.5" fill="#a78bfa" opacity=".28"><title>2026-11-02 · Qoder CN：11.67（估算回填）</title></rect><rect x="52.4" y="239.3" width="14.5" height="2.3" rx="1.5" fill="#60a5fa" opacity=".28"><title>2026-11-02 · Qoder Intl：61.25（估算回填）</title></rect><rect x="52.4" y="239.1" width="14.5" height="0.1" rx="1.5" fill="#f43f5e" opacity=".28"><title>2026-11-02 · Trae CN：2.94（估算回填）</title></rect><text x="59.7" y="268" fill="#94a3b8" font-size="10.5" text-anchor="middle">11-02</text><rect x="75.8" y="241.6" width="14.5" height="0.4" rx="1.5" fill="#a78bfa" opacity=".28"><title>2026-11-03 · Qoder CN：11.67（估算回填）</title></rect><rect x="75.8" y="239.3" width="14.5" height="2.3" rx="1.5" fill="#60a5fa" opacity=".28"><title>2026-11-03 · Qoder Intl：61.25（估算回填）</title></rect><rect x="75.8" y="239.1" width="14.5" height="0.1" rx="1.5" fill="#f43f5e" opacity=".28"><title>2026-11-03 · Trae CN：2.94（估算回填）</title></rect><rect x="99.1" y="241.6" width="14.5" height="0.4" rx="1.5" fill="#a78bfa" opacity=".28"><title>2026-11-04 · Qoder CN：11.67（估算回填）</title></rect><rect x="99.1" y="239.3" width="14.5" height="2.3" rx="1.5" fill="#60a5fa" opacity=".28"><title>2026-11-04 · Qoder Intl：61.25（估算回填）</title></rect><rect x="99.1" y="239.1" width="14.5" height="0.1" rx="1.5" fill="#f43f5e" opacity=".28"><title>2026-11-04 · Trae CN：2.94（估算回填）</title></rect><rect x="122.4" y="230.8" width="14.5" height="11.2" rx="1.5" fill="#a78bfa" opacity=".9"><title>2026-11-05 · Qoder CN：298（实测）</title></rect><rect x="122.4" y="229.6" width="14.5" height="1.2" rx="1.5" fill="#60a5fa" opacity=".9"><title>2026-11-05 · Qoder Intl：31（实测）</title></rect><rect x="145.8" y="239.4" width="14.5" height="2.6" rx="1.5" fill="#a78bfa" opacity=".9"><title>2026-11-06 · Qoder CN：70（实测）</title></rect><rect x="145.8" y="239.2" width="14.5" height="0.1" rx="1.5" fill="#f43f5e" opacity=".9"><title>2026-11-06 · Trae CN：3.29（实测）</title></rect><rect x="169.1" y="240.8" width="14.5" height="1.2" rx="1.5" fill="#22c55e" opacity=".9"><title>2026-11-07 · WorkBuddy：32.67（实测）</title></rect><rect x="169.1" y="240.6" width="14.5" height="0.2" rx="1.5" fill="#a78bfa" opacity=".9"><title>2026-11-07 · Qoder CN：5（实测）</title></rect><rect x="169.1" y="239.4" width="14.5" height="1.2" rx="1.5" fill="#60a5fa" opacity=".9"><title>2026-11-07 · Qoder Intl：31（实测）</title></rect><rect x="169.1" y="216.8" width="14.5" height="22.7" rx="1.5" fill="#fb923c" opacity=".9"><title>2026-11-07 · MiniMax Code：601.47（实测）</title></rect><rect x="169.1" y="210.8" width="14.5" height="5.9" rx="1.5" fill="#f43f5e" opacity=".9"><title>2026-11-07 · Trae CN：157.39（实测）</title></rect><text x="176.3" y="268" fill="#94a3b8" font-size="10.5" text-anchor="middle">11-07</text><rect x="192.4" y="240.8" width="14.5" height="1.2" rx="1.5" fill="#60a5fa" opacity=".9"><title>2026-11-08 · Qoder Intl：31（实测）</title></rect><rect x="192.4" y="240.2" width="14.5" height="0.6" rx="1.5" fill="#f43f5e" opacity=".9"><title>2026-11-08 · Trae CN：16.29（实测）</title></rect><rect x="215.8" y="241.0" width="14.5" height="1.0" rx="1.5" fill="#60a5fa" opacity=".9"><title>2026-11-09 · Qoder Intl：26（实测）</title></rect><rect x="215.8" y="231.2" width="14.5" height="9.8" rx="1.5" fill="#f43f5e" opacity=".9"><title>2026-11-09 · Trae CN：261.17（实测）</title></rect><rect x="239.1" y="209.5" width="14.5" height="32.5" rx="1.5" fill="#f43f5e" opacity=".9"><title>2026-11-10 · Trae CN：862.87（实测）</title></rect><rect x="262.4" y="240.9" width="14.5" height="1.1" rx="1.5" fill="#22c55e" opacity=".9"><title>2026-11-11 · WorkBuddy：30.44（实测）</title></rect><rect x="262.4" y="176.3" width="14.5" height="64.6" rx="1.5" fill="#fb923c" opacity=".9"><title>2026-11-11 · MiniMax Code：1,714.75（实测）</title></rect><rect x="285.8" y="241.9" width="14.5" height="0.1" rx="1.5" fill="#22c55e" opacity=".9"><title>2026-11-12 · WorkBuddy：1.75（实测）</title></rect><rect x="285.8" y="238.0" width="14.5" height="3.9" rx="1.5" fill="#f43f5e" opacity=".9"><title>2026-11-12 · Trae CN：104.42（实测）</title></rect><text x="293.0" y="268" fill="#94a3b8" font-size="10.5" text-anchor="middle">11-12</text><rect x="332.4" y="242.0" width="14.5" height="0.0" rx="1.5" fill="#60a5fa" opacity=".9"><title>2026-11-14 · Qoder Intl：1（实测）</title></rect><rect x="355.8" y="240.9" width="14.5" height="1.1" rx="1.5" fill="#22c55e" opacity=".9"><title>2026-11-15 · WorkBuddy：29.73（实测）</title></rect><rect x="355.8" y="240.0" width="14.5" height="0.9" rx="1.5" fill="#60a5fa" opacity=".9"><title>2026-11-15 · Qoder Intl：24（实测）</title></rect><rect x="379.1" y="241.4" width="14.5" height="0.6" rx="1.5" fill="#22c55e" opacity=".9"><title>2026-11-16 · WorkBuddy：17.25（实测）</title></rect><rect x="379.1" y="241.0" width="14.5" height="0.3" rx="1.5" fill="#60a5fa" opacity=".9"><title>2026-11-16 · Qoder Intl：9（实测）</title></rect><rect x="402.4" y="238.7" width="14.5" height="3.3" rx="1.5" fill="#22c55e" opacity=".9"><title>2026-11-17 · WorkBuddy：88.6（实测）</title></rect><rect x="402.4" y="238.1" width="14.5" height="0.6" rx="1.5" fill="#60a5fa" opacity=".9"><title>2026-11-17 · Qoder Intl：15（实测）</title></rect><rect x="402.4" y="230.1" width="14.5" height="8.0" rx="1.5" fill="#fb923c" opacity=".9"><title>2026-11-17 · MiniMax Code：212.83（实测）</title></rect><text x="409.7" y="268" fill="#94a3b8" font-size="10.5" text-anchor="middle">11-17</text><rect x="449.1" y="241.9" width="14.5" height="0.1" rx="1.5" fill="#22c55e" opacity=".9"><title>2026-11-19 · WorkBuddy：2.32（实测）</title></rect><rect x="449.1" y="241.9" width="14.5" height="0.0" rx="1.5" fill="#60a5fa" opacity=".9"><title>2026-11-19 · Qoder Intl：1（实测）</title></rect><rect x="472.4" y="241.8" width="14.5" height="0.2" rx="1.5" fill="#22c55e" opacity=".9"><title>2026-11-20 · WorkBuddy：5.43（实测）</title></rect><rect x="472.4" y="241.8" width="14.5" height="0.0" rx="1.5" fill="#60a5fa" opacity=".9"><title>2026-11-20 · Qoder Intl：1（实测）</title></rect><rect x="472.4" y="230.1" width="14.5" height="11.7" rx="1.5" fill="#fb923c" opacity=".9"><title>2026-11-20 · MiniMax Code：309.3（实测）</title></rect><rect x="495.8" y="241.7" width="14.5" height="0.3" rx="1.5" fill="#22c55e" opacity=".9"><title>2026-11-21 · WorkBuddy：8.29（实测）</title></rect><rect x="495.8" y="241.7" width="14.5" height="0.0" rx="1.5" fill="#60a5fa" opacity=".9"><title>2026-11-21 · Qoder Intl：1（实测）</title></rect><rect x="495.8" y="240.5" width="14.5" height="1.2" rx="1.5" fill="#f43f5e" opacity=".9"><title>2026-11-21 · Trae CN：30.57（实测）</title></rect><text x="526.3" y="268" fill="#94a3b8" font-size="10.5" text-anchor="middle">11-22</text><rect x="542.4" y="241.9" width="14.5" height="0.1" rx="1.5" fill="#22c55e" opacity=".9"><title>2026-11-23 · WorkBuddy：3.49（实测）</title></rect><rect x="542.4" y="241.2" width="14.5" height="0.6" rx="1.5" fill="#60a5fa" opacity=".9"><title>2026-11-23 · Qoder Intl：17（实测）</title></rect><rect x="565.8" y="240.7" width="14.5" height="1.3" rx="1.5" fill="#22c55e" opacity=".9"><title>2026-11-24 · WorkBuddy：35.07（实测）</title></rect><rect x="565.8" y="239.2" width="14.5" height="1.4" rx="1.5" fill="#60a5fa" opacity=".9"><title>2026-11-24 · Qoder Intl：38（实测）</title></rect><rect x="565.8" y="236.9" width="14.5" height="2.3" rx="1.5" fill="#f43f5e" opacity=".9"><title>2026-11-24 · Trae CN：61.23（实测）</title></rect><rect x="589.1" y="239.3" width="14.5" height="2.7" rx="1.5" fill="#22c55e" opacity=".9"><title>2026-11-25 · WorkBuddy：70.95（实测）</title></rect><rect x="589.1" y="238.8" width="14.5" height="0.6" rx="1.5" fill="#60a5fa" opacity=".9"><title>2026-11-25 · Qoder Intl：15（实测）</title></rect><rect x="589.1" y="237.3" width="14.5" height="1.4" rx="1.5" fill="#f43f5e" opacity=".9"><title>2026-11-25 · Trae CN：38.44（实测）</title></rect><rect x="612.4" y="214.3" width="14.5" height="27.7" rx="1.5" fill="#22c55e" opacity=".9"><title>2026-11-26 · WorkBuddy：735.01（实测）</title></rect><rect x="612.4" y="185.7" width="14.5" height="28.6" rx="1.5" fill="#fb923c" opacity=".9"><title>2026-11-26 · MiniMax Code：759.71（实测）</title></rect><rect x="612.4" y="182.4" width="14.5" height="3.3" rx="1.5" fill="#f43f5e" opacity=".9"><title>2026-11-26 · Trae CN：88.53（实测）</title></rect><text x="643.0" y="268" fill="#94a3b8" font-size="10.5" text-anchor="middle">11-27</text><rect x="659.1" y="239.2" width="14.5" height="2.8" rx="1.5" fill="#22c55e" opacity=".9"><title>2026-11-28 · WorkBuddy：75.66（实测）</title></rect><rect x="659.1" y="237.0" width="14.5" height="2.1" rx="1.5" fill="#60a5fa" opacity=".9"><title>2026-11-28 · Qoder Intl：57（实测）</title></rect><rect x="682.4" y="241.3" width="14.5" height="0.7" rx="1.5" fill="#22c55e" opacity=".9"><title>2026-11-29 · WorkBuddy：18.97（实测）</title></rect><rect x="682.4" y="240.7" width="14.5" height="0.6" rx="1.5" fill="#60a5fa" opacity=".9"><title>2026-11-29 · Qoder Intl：15（实测）</title></rect><rect x="705.8" y="93.3" width="14.5" height="148.7" rx="1.5" fill="#22c55e" opacity=".9"><title>2026-11-30 · WorkBuddy：3,946.96（实测）</title></rect><rect x="705.8" y="92.2" width="14.5" height="1.2" rx="1.5" fill="#60a5fa" opacity=".9"><title>2026-11-30 · Qoder Intl：31（实测）</title></rect><rect x="705.8" y="63.3" width="14.5" height="28.9" rx="1.5" fill="#f43f5e" opacity=".9"><title>2026-11-30 · Trae CN：766.07（实测）</title></rect><rect x="729.1" y="241.2" width="14.5" height="0.8" rx="1.5" fill="#60a5fa" opacity=".9"><title>2026-12-01 · Qoder Intl：20（实测）</title></rect><rect x="729.1" y="203.6" width="14.5" height="37.7" rx="1.5" fill="#fb923c" opacity=".9"><title>2026-12-01 · MiniMax Code：1,000（实测）</title></rect><rect x="729.1" y="193.3" width="14.5" height="10.3" rx="1.5" fill="#f43f5e" opacity=".9"><title>2026-12-01 · Trae CN：274.13（实测）</title></rect><text x="736.3" y="268" fill="#94a3b8" font-size="10.5" text-anchor="middle">12-01</text></svg></div><div class="chart-card"><div class="chart-title">总余额走势</div><div class="chart-sub">采样日的跨平台余额合计</div><svg viewBox="0 0 760 280" role="img" aria-label="总余额走势"><line x1="48" y1="242.0" x2="748" y2="242.0" stroke="rgba(148,163,184,.14)" stroke-width="1"/><text x="40" y="245.0" fill="#94a3b8" font-size="10.5" text-anchor="end">5.0K</text><line x1="48" y1="185.5" x2="748" y2="185.5" stroke="rgba(148,163,184,.14)" stroke-width="1"/><text x="40" y="188.5" fill="#94a3b8" font-size="10.5" text-anchor="end">10.0K</text><line x1="48" y1="129.0" x2="748" y2="129.0" stroke="rgba(148,163,184,.14)" stroke-width="1"/><text x="40" y="132.0" fill="#94a3b8" font-size="10.5" text-anchor="end">15.0K</text><line x1="48" y1="72.5" x2="748" y2="72.5" stroke="rgba(148,163,184,.14)" stroke-width="1"/><text x="40" y="75.5" fill="#94a3b8" font-size="10.5" text-anchor="end">20.0K</text><line x1="48" y1="16.0" x2="748" y2="16.0" stroke="rgba(148,163,184,.14)" stroke-width="1"/><text x="40" y="19.0" fill="#94a3b8" font-size="10.5" text-anchor="end">25.0K</text><polyline points="120.4,175.3 144.6,160.2 168.7,158.2 192.8,149.6 217.0,138.1 241.1,131.9 265.2,142.5 289.4,136.9 337.7,126.6 361.8,115.8 385.9,107.1 410.1,94.6 458.3,78.8 482.5,68.6 506.6,62.2 530.8,55.3 554.9,48.7 579.0,57.1 603.2,31.1 627.3,42.8 675.6,31.5 699.7,29.5 723.9,81.7 748.0,71.4" fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="120.4" cy="175.3" r="3.2" fill="#60a5fa" stroke="#0f172a" stroke-width="1.5"><title>2026-11-05：10,906.56</title></circle><circle cx="144.6" cy="160.2" r="3.2" fill="#60a5fa" stroke="#0f172a" stroke-width="1.5"><title>2026-11-06：12,240.27</title></circle><circle cx="168.7" cy="158.2" r="3.2" fill="#60a5fa" stroke="#0f172a" stroke-width="1.5"><title>2026-11-07：12,418.74</title></circle><circle cx="192.8" cy="149.6" r="3.2" fill="#60a5fa" stroke="#0f172a" stroke-width="1.5"><title>2026-11-08：13,176.45</title></circle><circle cx="217.0" cy="138.1" r="3.2" fill="#60a5fa" stroke="#0f172a" stroke-width="1.5"><title>2026-11-09：14,196.28</title></circle><circle cx="241.1" cy="131.9" r="3.2" fill="#60a5fa" stroke="#0f172a" stroke-width="1.5"><title>2026-11-10：14,743.41</title></circle><circle cx="265.2" cy="142.5" r="3.2" fill="#60a5fa" stroke="#0f172a" stroke-width="1.5"><title>2026-11-11：13,803.22</title></circle><circle cx="289.4" cy="136.9" r="3.2" fill="#60a5fa" stroke="#0f172a" stroke-width="1.5"><title>2026-11-12：14,297.05</title></circle><circle cx="337.7" cy="126.6" r="3.2" fill="#60a5fa" stroke="#0f172a" stroke-width="1.5"><title>2026-11-14：15,212.05</title></circle><circle cx="361.8" cy="115.8" r="3.2" fill="#60a5fa" stroke="#0f172a" stroke-width="1.5"><title>2026-11-15：16,168.32</title></circle><circle cx="385.9" cy="107.1" r="3.2" fill="#60a5fa" stroke="#0f172a" stroke-width="1.5"><title>2026-11-16：16,942.07</title></circle><circle cx="410.1" cy="94.6" r="3.2" fill="#60a5fa" stroke="#0f172a" stroke-width="1.5"><title>2026-11-17：18,042.64</title></circle><circle cx="458.3" cy="78.8" r="3.2" fill="#60a5fa" stroke="#0f172a" stroke-width="1.5"><title>2026-11-19：19,445.32</title></circle><circle cx="482.5" cy="68.6" r="3.2" fill="#60a5fa" stroke="#0f172a" stroke-width="1.5"><title>2026-11-20：20,346.59</title></circle><circle cx="506.6" cy="62.2" r="3.2" fill="#60a5fa" stroke="#0f172a" stroke-width="1.5"><title>2026-11-21：20,911.73</title></circle><circle cx="530.8" cy="55.3" r="3.2" fill="#60a5fa" stroke="#0f172a" stroke-width="1.5"><title>2026-11-22：21,520.73</title></circle><circle cx="554.9" cy="48.7" r="3.2" fill="#60a5fa" stroke="#0f172a" stroke-width="1.5"><title>2026-11-23：22,107.24</title></circle><circle cx="579.0" cy="57.1" r="3.2" fill="#60a5fa" stroke="#0f172a" stroke-width="1.5"><title>2026-11-24：21,361.94</title></circle><circle cx="603.2" cy="31.1" r="3.2" fill="#60a5fa" stroke="#0f172a" stroke-width="1.5"><title>2026-11-25：23,665.55</title></circle><circle cx="627.3" cy="42.8" r="3.2" fill="#60a5fa" stroke="#0f172a" stroke-width="1.5"><title>2026-11-26：22,627.25</title></circle><circle cx="675.6" cy="31.5" r="3.2" fill="#60a5fa" stroke="#0f172a" stroke-width="1.5"><title>2026-11-28：23,624.8</title></circle><circle cx="699.7" cy="29.5" r="3.2" fill="#60a5fa" stroke="#0f172a" stroke-width="1.5"><title>2026-11-29：23,806.83</title></circle><circle cx="723.9" cy="81.7" r="3.2" fill="#60a5fa" stroke="#0f172a" stroke-width="1.5"><title>2026-11-30：19,187.08</title></circle><circle cx="748.0" cy="71.4" r="3.2" fill="#60a5fa" stroke="#0f172a" stroke-width="1.5"><title>2026-12-01：20,092.95</title></circle><text x="48.0" y="268" fill="#94a3b8" font-size="10.5" text-anchor="middle">11-02</text><text x="168.7" y="268" fill="#94a3b8" font-size="10.5" text-anchor="middle">11-07</text><text x="289.4" y="268" fill="#94a3b8" font-size="10.5" text-anchor="middle">11-12</text><text x="410.1" y="268" fill="#94a3b8" font-size="10.5" text-anchor="middle">11-17</text><text x="530.8" y="268" fill="#94a3b8" font-size="10.5" text-anchor="middle">11-22</text><text x="651.4" y="268" fill="#94a3b8" font-size="10.5" text-anchor="middle">11-27</text><text x="748.0" y="268" fill="#94a3b8" font-size="10.5" text-anchor="middle">12-01</text></svg></div><div class="chart-card span-2"><div class="chart-title">分平台余额</div><div class="chart-sub">30 天采样，按平台各自量程；缺失日期沿用上一次采样</div><div class="pbal-grid"><div class="pbal" style="--accent:#22c55e"><div class="pbal-head"><span class="pbal-dot"></span><span class="pbal-name">WorkBuddy</span><b>1,100.04</b></div><svg viewBox="0 0 220 46" role="img" aria-label="WorkBuddy 余额走势"><polyline points="22.8,25.2 30.3,24.3 37.9,23.7 45.5,22.9 53.1,17.9 60.7,17.0 68.3,16.3 75.9,15.5 83.4,15.5 91.0,13.7 98.6,13.0 106.2,12.3 113.8,12.1 121.4,12.1 129.0,10.4 136.6,9.5 144.1,8.7 151.7,7.8 159.3,6.9 166.9,6.3 174.5,6.0 182.1,11.2 189.7,11.2 197.2,10.4 204.8,9.6 212.4,42.0 220.0,37.0" fill="none" stroke="#22c55e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="220.0" cy="37.0" r="2.2" fill="#22c55e"/></svg><div class="pbal-foot">30 天 <span style="color:#fb7185">-1,430.81（-57%）</span></div></div><div class="pbal" style="--accent:#a78bfa"><div class="pbal-head"><span class="pbal-dot"></span><span class="pbal-name">Qoder CN</span><b>1,692</b></div><svg viewBox="0 0 220 46" role="img" aria-label="Qoder CN 余额走势"><polyline points="22.8,42.0 30.3,41.0 37.9,38.0 45.5,34.8 53.1,31.6 60.7,28.4 68.3,25.2 75.9,25.2 83.4,25.2 91.0,22.0 98.6,15.6 106.2,12.4 113.8,9.2 121.4,9.2 129.0,6.0 136.6,6.0 144.1,6.0 151.7,6.0 159.3,6.0 166.9,6.0 174.5,6.0 182.1,6.0 189.7,6.0 197.2,6.0 204.8,6.0 212.4,6.0 220.0,6.0" fill="none" stroke="#a78bfa" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="220.0" cy="6.0" r="2.2" fill="#a78bfa"/></svg><div class="pbal-foot">30 天 <span style="color:#34d399">+1,125（+198%）</span></div></div><div class="pbal" style="--accent:#60a5fa"><div class="pbal-head"><span class="pbal-dot"></span><span class="pbal-name">Qoder Intl</span><b>1,680</b></div><svg viewBox="0 0 220 46" role="img" aria-label="Qoder Intl 余额走势"><polyline points="22.8,42.0 30.3,38.6 37.9,36.2 45.5,33.8 53.1,31.3 60.7,27.9 68.3,24.5 75.9,24.5 83.4,24.5 91.0,21.4 98.6,15.4 106.2,12.3 113.8,9.4 121.4,9.4 129.0,6.0 136.6,6.0 144.1,6.1 151.7,6.1 159.3,6.7 166.9,8.0 174.5,8.5 182.1,8.5 189.7,8.5 197.2,10.4 204.8,10.9 212.4,12.0 220.0,12.7" fill="none" stroke="#60a5fa" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="220.0" cy="12.7" r="2.2" fill="#60a5fa"/></svg><div class="pbal-foot">30 天 <span style="color:#34d399">+856（+104%）</span></div></div><div class="pbal" style="--accent:#fb923c"><div class="pbal-head"><span class="pbal-dot"></span><span class="pbal-name">MiniMax Code</span><b>11,000</b></div><svg viewBox="0 0 220 46" role="img" aria-label="MiniMax Code 余额走势"><polyline points="22.8,42.0 30.3,37.6 37.9,38.5 45.5,36.7 53.1,34.9 60.7,30.5 68.3,36.3 75.9,34.5 83.4,34.5 91.0,32.7 98.6,31.0 106.2,29.2 113.8,25.7 121.4,25.7 129.0,22.1 136.6,19.1 144.1,17.3 151.7,15.5 159.3,13.7 166.9,9.3 174.5,7.5 182.1,9.4 189.7,9.4 197.2,6.0 204.8,6.0 212.4,6.0 220.0,6.0" fill="none" stroke="#fb923c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="220.0" cy="6.0" r="2.2" fill="#fb923c"/></svg><div class="pbal-foot">30 天 <span style="color:#34d399">+8,100.6（+279%）</span></div></div><div class="pbal" style="--accent:#f43f5e"><div class="pbal-head"><span class="pbal-dot"></span><span class="pbal-name">Trae CN</span><b>4,620.91</b></div><svg viewBox="0 0 220 46" role="img" aria-label="Trae CN 余额走势"><polyline points="22.8,27.3 30.3,25.0 37.9,21.5 45.5,19.5 53.1,23.4 60.7,42.0 68.3,39.6 75.9,39.7 83.4,39.7 91.0,37.2 98.6,34.8 106.2,32.4 113.8,29.9 121.4,29.9 129.0,25.0 136.6,22.6 144.1,20.9 151.7,18.5 159.3,16.0 166.9,15.1 174.5,13.6 182.1,13.3 189.7,13.3 197.2,8.4 204.8,6.0 212.4,22.2 220.0,14.3" fill="none" stroke="#f43f5e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="220.0" cy="14.3" r="2.2" fill="#f43f5e"/></svg><div class="pbal-foot">30 天 <span style="color:#34d399">+535.6（+13%）</span></div></div></div></div></div><div class="chart-legend"><span><i class="legend-dot" style="background:#22c55e"></i>WorkBuddy</span><span><i class="legend-dot" style="background:#a78bfa"></i>Qoder CN</span><span><i class="legend-dot" style="background:#60a5fa"></i>Qoder Intl</span><span><i class="legend-dot" style="background:#fb923c"></i>MiniMax Code</span><span><i class="legend-dot" style="background:#f43f5e"></i>Trae CN</span><span><i class="legend-dot" style="background:#94a3b8;opacity:.45"></i>估算回填</span></div><div class="today-usage"><div class="today-head"><div class="today-heading"><div class="today-title">今日积分变化</div><div class="today-sub">获取 / 使用 / 净变化 · 00:00 后快照差分，跨零点样本含前一日尾段</div></div></div><div class="today-table"><div class="today-row today-row-head"><span class="today-name">平台</span><span class="today-bar"></span><span class="today-metrics"><span>获取</span><span>使用</span><span>净变化</span></span></div><div class="today-row"><span class="today-name"><i class="today-dot" style="background:#22c55e;box-shadow:0 0 0 3px #22c55e22"></i><span>WorkBuddy</span></span><span class="today-bar"><i class="today-bar-zero"></i><i class="today-bar-fill is-pos" style="left:50%;width:50.00%"></i></span><span class="today-metrics"><span class="today-pos">+600</span><span>0</span><span class="today-pill today-pos">+600</span></span></div><div class="today-row"><span class="today-name"><i class="today-dot" style="background:#a78bfa;box-shadow:0 0 0 3px #a78bfa22"></i><span>Qoder CN</span></span><span class="today-bar"><i class="today-bar-zero"></i></span><span class="today-metrics"><span class="today-pos">0</span><span>0</span><span class="today-pill today-empty">0</span></span></div><div class="today-row"><span class="today-name"><i class="today-dot" style="background:#60a5fa;box-shadow:0 0 0 3px #60a5fa22"></i><span>Qoder Intl</span></span><span class="today-bar"><i class="today-bar-zero"></i><i class="today-bar-fill is-neg" style="right:50%;width:1.67%"></i></span><span class="today-metrics"><span class="today-pos">0</span><span>20</span><span class="today-pill today-neg">-20</span></span></div><div class="today-row"><span class="today-name"><i class="today-dot" style="background:#fb923c;box-shadow:0 0 0 3px #fb923c22"></i><span>MiniMax Code</span></span><span class="today-bar"><i class="today-bar-zero"></i></span><span class="today-metrics"><span class="today-pos">+1,000</span><span>1,000</span><span class="today-pill today-empty">0</span></span></div><div class="today-row"><span class="today-name"><i class="today-dot" style="background:#f43f5e;box-shadow:0 0 0 3px #f43f5e22"></i><span>Trae CN</span></span><span class="today-bar"><i class="today-bar-zero"></i><i class="today-bar-fill is-pos" style="left:50%;width:27.16%"></i></span><span class="today-metrics"><span class="today-pos">+600</span><span>274.13</span><span class="today-pill today-pos">+325.87</span></span></div><div class="today-row today-row-total"><span class="today-name">合计</span><span class="today-bar"></span><span class="today-metrics"><span class="today-pos">+2,200</span><span>1,294.13</span><span class="today-pill today-pos">+905.87</span></span></div></div><div class="today-foot">原始积分 · 五平台单位不同，合计只作数量级参考，01:13 采样</div></div><div class="today-usage"><div class="today-head"><div class="today-heading"><div class="today-title">近三日积分变化</div><div class="today-sub">获取 / 使用 / 净变化 · 按快照结束日归属，含今日</div></div></div><div class="today-table"><div class="today-row today-row-head"><span class="today-name">平台</span><span class="today-bar"></span><span class="today-metrics"><span>获取</span><span>使用</span><span>净变化</span></span></div><div class="today-row"><span class="today-name today-name-stacked"><span class="today-name-main"><i class="today-dot" style="background:#22c55e;box-shadow:0 0 0 3px #22c55e22"></i><span>WorkBuddy</span></span><small>3/3 天</small></span><span class="today-bar"><i class="today-bar-zero"></i><i class="today-bar-fill is-neg" style="right:50%;width:50.00%"></i></span><span class="today-metrics"><span class="today-pos">+725</span><span>3,965.93</span><span class="today-pill today-neg" title="余额实际变化 -3,225.65，与净变化相差 15.28">-3,240.93</span></span></div><div class="today-row"><span class="today-name today-name-stacked"><span class="today-name-main"><i class="today-dot" style="background:#a78bfa;box-shadow:0 0 0 3px #a78bfa22"></i><span>Qoder CN</span></span><small>3/3 天</small></span><span class="today-bar"><i class="today-bar-zero"></i></span><span class="today-metrics"><span class="today-pos">0</span><span>0</span><span class="today-pill today-empty">0</span></span></div><div class="today-row"><span class="today-name today-name-stacked"><span class="today-name-main"><i class="today-dot" style="background:#60a5fa;box-shadow:0 0 0 3px #60a5fa22"></i><span>Qoder Intl</span></span><small>3/3 天</small></span><span class="today-bar"><i class="today-bar-zero"></i><i class="today-bar-fill is-neg" style="right:50%;width:1.02%"></i></span><span class="today-metrics"><span class="today-pos">0</span><span>66</span><span class="today-pill today-neg">-66</span></span></div><div class="today-row"><span class="today-name today-name-stacked"><span class="today-name-main"><i class="today-dot" style="background:#fb923c;box-shadow:0 0 0 3px #fb923c22"></i><span>MiniMax Code</span></span><small>3/3 天</small></span><span class="today-bar"><i class="today-bar-zero"></i></span><span class="today-metrics"><span class="today-pos">+1,000</span><span>1,000</span><span class="today-pill today-empty">0</span></span></div><div class="today-row"><span class="today-name today-name-stacked"><span class="today-name-main"><i class="today-dot" style="background:#f43f5e;box-shadow:0 0 0 3px #f43f5e22"></i><span>Trae CN</span></span><small>3/3 天</small></span><span class="today-bar"><i class="today-bar-zero"></i><i class="today-bar-fill is-neg" style="right:50%;width:3.71%"></i></span><span class="today-metrics"><span class="today-pos">+800</span><span>1,040.2</span><span class="today-pill today-neg">-240.2</span></span></div><div class="today-row today-row-total"><span class="today-name">合计</span><span class="today-bar"></span><span class="today-metrics"><span class="today-pos">+2,525</span><span>6,072.13</span><span class="today-pill today-neg">-3,547.13</span></span></div></div><div class="today-foot">原始积分 · 近三日合计，每行标注有效天数；合计只作数量级参考；余额实际变化 -3,531.85，与净变化相差 15.28（7 段按余额差估算；旧口径未测区间、积分过期或同期发放会计入差额），01:13 采样</div></div></div>
+
+  <details class="section section-fold" id="expiry" open>
+    <summary><h2>到期明细</h2><span class="fold-toggle" aria-hidden="true"></span></summary>
+    <div class="fold-body"><div class="expiry-cards">
+<article class="exp-card" style="--accent:#22c55e">
+  <div class="exp-head">
+    <div class="exp-title"><span class="exp-dot"></span><b>WorkBuddy</b><small>6 个到期日</small></div>
+    <div class="exp-total"><b>590.04</b><small>35 天内到期</small></div>
+  </div>
+  <div class="exp-chips"><span class="exp-chip" style="--tone:#60a5fa" title="2026-12-26 到期 50.04 积分（一次性包）"><b>12-26</b><i>50.04</i><em>25 天</em></span><span class="exp-chip" style="--tone:#60a5fa" title="2026-12-27 到期 107 积分（一次性包）"><b>12-27</b><i>107</i><em>26 天</em></span><span class="exp-chip" style="--tone:#60a5fa" title="2026-12-28 到期 108 积分（一次性包）"><b>12-28</b><i>108</i><em>27 天</em></span><span class="exp-chip is-more" title="其余 3 个到期日合计 325 积分"><b>另 3 天</b><i>325</i></span></div>
+  <div class="exp-chart"><svg viewBox="0 0 344 92" role="img" aria-label="WorkBuddy 到期分布"><line x1="0" y1="72" x2="344" y2="72" stroke="rgba(148,163,184,.22)"/><line x1="29.5" y1="6" x2="29.5" y2="72" stroke="rgba(148,163,184,.16)" stroke-dasharray="2 3"/><line x1="68.8" y1="6" x2="68.8" y2="72" stroke="rgba(148,163,184,.16)" stroke-dasharray="2 3"/><line x1="147.4" y1="6" x2="147.4" y2="72" stroke="rgba(148,163,184,.16)" stroke-dasharray="2 3"/><line x1="294.9" y1="6" x2="294.9" y2="72" stroke="rgba(148,163,184,.16)" stroke-dasharray="2 3"/><rect x="248.2" y="43.5" width="4.9" height="28.5" rx="2" fill="#60a5fa" opacity=".95"><title>WorkBuddy · 12-26：50.04 积分</title></rect><rect x="258.0" y="11.1" width="4.9" height="60.9" rx="2" fill="#60a5fa" opacity=".95"><title>WorkBuddy · 12-27：107 积分</title></rect><rect x="267.8" y="10.6" width="4.9" height="61.4" rx="2" fill="#60a5fa" opacity=".95"><title>WorkBuddy · 12-28：108 积分</title></rect><rect x="277.7" y="6.0" width="4.9" height="66.0" rx="2" fill="#60a5fa" opacity=".95"><title>WorkBuddy · 12-29：116 积分</title></rect><rect x="297.3" y="10.0" width="4.9" height="62.0" rx="2" fill="#60a5fa" opacity=".95"><title>WorkBuddy · 12-31：109 积分</title></rect><rect x="307.1" y="15.1" width="4.9" height="56.9" rx="2" fill="#64748b" opacity=".95"><title>WorkBuddy · 01-01：100 积分</title></rect><text x="0" y="87" fill="#94a3b8" font-size="9.5">今天</text><text x="68.8" y="87" fill="#94a3b8" font-size="9.5" text-anchor="middle">7 天</text><text x="147.4" y="87" fill="#94a3b8" font-size="9.5" text-anchor="middle">15 天</text><text x="294.9" y="87" fill="#94a3b8" font-size="9.5" text-anchor="middle">30 天</text><text x="344" y="87" fill="#94a3b8" font-size="9.5" text-anchor="end">35 天</text></svg></div>
+  <div class="exp-foot"><span>更晚 10（1 个到期日）</span></div>
+</article>
+<article class="exp-card" style="--accent:#a78bfa">
+  <div class="exp-head">
+    <div class="exp-title"><span class="exp-dot"></span><b>Qoder CN</b><small>16 个到期日</small></div>
+    <div class="exp-total"><b>1,592</b><small>35 天内到期</small></div>
+  </div>
+  <div class="exp-chips"><span class="exp-chip" style="--tone:#f43f5e" title="2026-12-02 到期 92 积分（签到加购）"><b>12-02</b><i>92</i><em>明天</em></span><span class="exp-chip" style="--tone:#f43f5e" title="2026-12-03 到期 100 积分（签到加购）"><b>12-03</b><i>100</i><em>2 天</em></span><span class="exp-chip" style="--tone:#fb923c" title="2026-12-04 到期 100 积分（签到加购）"><b>12-04</b><i>100</i><em>3 天</em></span><span class="exp-chip is-more" title="其余 13 个到期日合计 1,300 积分"><b>另 13 天</b><i>1,300</i></span></div>
+  <div class="exp-chart"><svg viewBox="0 0 344 92" role="img" aria-label="Qoder CN 到期分布"><line x1="0" y1="72" x2="344" y2="72" stroke="rgba(148,163,184,.22)"/><line x1="29.5" y1="6" x2="29.5" y2="72" stroke="rgba(148,163,184,.16)" stroke-dasharray="2 3"/><line x1="68.8" y1="6" x2="68.8" y2="72" stroke="rgba(148,163,184,.16)" stroke-dasharray="2 3"/><line x1="147.4" y1="6" x2="147.4" y2="72" stroke="rgba(148,163,184,.16)" stroke-dasharray="2 3"/><line x1="294.9" y1="6" x2="294.9" y2="72" stroke="rgba(148,163,184,.16)" stroke-dasharray="2 3"/><rect x="12.3" y="11.3" width="4.9" height="60.7" rx="2" fill="#f43f5e" opacity=".95"><title>Qoder CN · 12-02：92 积分</title></rect><rect x="22.1" y="6.0" width="4.9" height="66.0" rx="2" fill="#f43f5e" opacity=".95"><title>Qoder CN · 12-03：100 积分</title></rect><rect x="31.9" y="6.0" width="4.9" height="66.0" rx="2" fill="#fb923c" opacity=".95"><title>Qoder CN · 12-04：100 积分</title></rect><rect x="41.8" y="6.0" width="4.9" height="66.0" rx="2" fill="#fb923c" opacity=".95"><title>Qoder CN · 12-05：100 积分</title></rect><rect x="51.6" y="6.0" width="4.9" height="66.0" rx="2" fill="#fb923c" opacity=".95"><title>Qoder CN · 12-06：100 积分</title></rect><rect x="61.4" y="6.0" width="4.9" height="66.0" rx="2" fill="#fb923c" opacity=".95"><title>Qoder CN · 12-07：100 积分</title></rect><rect x="71.3" y="6.0" width="4.9" height="66.0" rx="2" fill="#fbbf24" opacity=".95"><title>Qoder CN · 12-08：100 积分</title></rect><rect x="81.1" y="6.0" width="4.9" height="66.0" rx="2" fill="#fbbf24" opacity=".95"><title>Qoder CN · 12-09：100 积分</title></rect><rect x="90.9" y="6.0" width="4.9" height="66.0" rx="2" fill="#fbbf24" opacity=".95"><title>Qoder CN · 12-10：100 积分</title></rect><rect x="100.7" y="6.0" width="4.9" height="66.0" rx="2" fill="#fbbf24" opacity=".95"><title>Qoder CN · 12-11：100 积分</title></rect><rect x="120.4" y="6.0" width="4.9" height="66.0" rx="2" fill="#fbbf24" opacity=".95"><title>Qoder CN · 12-13：100 积分</title></rect><rect x="130.2" y="6.0" width="4.9" height="66.0" rx="2" fill="#fbbf24" opacity=".95"><title>Qoder CN · 12-14：100 积分</title></rect><rect x="140.1" y="6.0" width="4.9" height="66.0" rx="2" fill="#fbbf24" opacity=".95"><title>Qoder CN · 12-15：100 积分</title></rect><rect x="149.9" y="6.0" width="4.9" height="66.0" rx="2" fill="#60a5fa" opacity=".95"><title>Qoder CN · 12-16：100 积分</title></rect><rect x="159.7" y="6.0" width="4.9" height="66.0" rx="2" fill="#60a5fa" opacity=".95"><title>Qoder CN · 12-17：100 积分</title></rect><rect x="169.5" y="6.0" width="4.9" height="66.0" rx="2" fill="#60a5fa" opacity=".95"><title>Qoder CN · 12-18：100 积分</title></rect><text x="0" y="87" fill="#94a3b8" font-size="9.5">今天</text><text x="68.8" y="87" fill="#94a3b8" font-size="9.5" text-anchor="middle">7 天</text><text x="147.4" y="87" fill="#94a3b8" font-size="9.5" text-anchor="middle">15 天</text><text x="294.9" y="87" fill="#94a3b8" font-size="9.5" text-anchor="middle">30 天</text><text x="344" y="87" fill="#94a3b8" font-size="9.5" text-anchor="end">35 天</text></svg></div>
+  <div class="exp-foot"><span>日期未知 100</span></div>
+</article>
+<article class="exp-card" style="--accent:#60a5fa">
+  <div class="exp-head">
+    <div class="exp-title"><span class="exp-dot"></span><b>Qoder Intl</b><small>17 个到期日</small></div>
+    <div class="exp-total"><b>1,680</b><small>35 天内到期</small></div>
+  </div>
+  <div class="exp-chips"><span class="exp-chip" style="--tone:#f43f5e" title="2026-12-01 到期 80 积分（签到加购）"><b>12-01</b><i>80</i><em>今天</em></span><span class="exp-chip" style="--tone:#f43f5e" title="2026-12-02 到期 100 积分（签到加购）"><b>12-02</b><i>100</i><em>明天</em></span><span class="exp-chip" style="--tone:#f43f5e" title="2026-12-03 到期 100 积分（签到加购）"><b>12-03</b><i>100</i><em>2 天</em></span><span class="exp-chip is-more" title="其余 14 个到期日合计 1,400 积分"><b>另 14 天</b><i>1,400</i></span></div>
+  <div class="exp-chart"><svg viewBox="0 0 344 92" role="img" aria-label="Qoder Intl 到期分布"><line x1="0" y1="72" x2="344" y2="72" stroke="rgba(148,163,184,.22)"/><line x1="29.5" y1="6" x2="29.5" y2="72" stroke="rgba(148,163,184,.16)" stroke-dasharray="2 3"/><line x1="68.8" y1="6" x2="68.8" y2="72" stroke="rgba(148,163,184,.16)" stroke-dasharray="2 3"/><line x1="147.4" y1="6" x2="147.4" y2="72" stroke="rgba(148,163,184,.16)" stroke-dasharray="2 3"/><line x1="294.9" y1="6" x2="294.9" y2="72" stroke="rgba(148,163,184,.16)" stroke-dasharray="2 3"/><rect x="2.5" y="19.2" width="4.9" height="52.8" rx="2" fill="#f43f5e" opacity=".95"><title>Qoder Intl · 12-01：80 积分</title></rect><rect x="12.3" y="6.0" width="4.9" height="66.0" rx="2" fill="#f43f5e" opacity=".95"><title>Qoder Intl · 12-02：100 积分</title></rect><rect x="22.1" y="6.0" width="4.9" height="66.0" rx="2" fill="#f43f5e" opacity=".95"><title>Qoder Intl · 12-03：100 积分</title></rect><rect x="31.9" y="6.0" width="4.9" height="66.0" rx="2" fill="#fb923c" opacity=".95"><title>Qoder Intl · 12-04：100 积分</title></rect><rect x="41.8" y="6.0" width="4.9" height="66.0" rx="2" fill="#fb923c" opacity=".95"><title>Qoder Intl · 12-05：100 积分</title></rect><rect x="51.6" y="6.0" width="4.9" height="66.0" rx="2" fill="#fb923c" opacity=".95"><title>Qoder Intl · 12-06：100 积分</title></rect><rect x="61.4" y="6.0" width="4.9" height="66.0" rx="2" fill="#fb923c" opacity=".95"><title>Qoder Intl · 12-07：100 积分</title></rect><rect x="71.3" y="6.0" width="4.9" height="66.0" rx="2" fill="#fbbf24" opacity=".95"><title>Qoder Intl · 12-08：100 积分</title></rect><rect x="81.1" y="6.0" width="4.9" height="66.0" rx="2" fill="#fbbf24" opacity=".95"><title>Qoder Intl · 12-09：100 积分</title></rect><rect x="90.9" y="6.0" width="4.9" height="66.0" rx="2" fill="#fbbf24" opacity=".95"><title>Qoder Intl · 12-10：100 积分</title></rect><rect x="100.7" y="6.0" width="4.9" height="66.0" rx="2" fill="#fbbf24" opacity=".95"><title>Qoder Intl · 12-11：100 积分</title></rect><rect x="120.4" y="6.0" width="4.9" height="66.0" rx="2" fill="#fbbf24" opacity=".95"><title>Qoder Intl · 12-13：100 积分</title></rect><rect x="130.2" y="6.0" width="4.9" height="66.0" rx="2" fill="#fbbf24" opacity=".95"><title>Qoder Intl · 12-14：100 积分</title></rect><rect x="140.1" y="6.0" width="4.9" height="66.0" rx="2" fill="#fbbf24" opacity=".95"><title>Qoder Intl · 12-15：100 积分</title></rect><rect x="149.9" y="6.0" width="4.9" height="66.0" rx="2" fill="#60a5fa" opacity=".95"><title>Qoder Intl · 12-16：100 积分</title></rect><rect x="159.7" y="6.0" width="4.9" height="66.0" rx="2" fill="#60a5fa" opacity=".95"><title>Qoder Intl · 12-17：100 积分</title></rect><rect x="169.5" y="6.0" width="4.9" height="66.0" rx="2" fill="#60a5fa" opacity=".95"><title>Qoder Intl · 12-18：100 积分</title></rect><text x="0" y="87" fill="#94a3b8" font-size="9.5">今天</text><text x="68.8" y="87" fill="#94a3b8" font-size="9.5" text-anchor="middle">7 天</text><text x="147.4" y="87" fill="#94a3b8" font-size="9.5" text-anchor="middle">15 天</text><text x="294.9" y="87" fill="#94a3b8" font-size="9.5" text-anchor="middle">30 天</text><text x="344" y="87" fill="#94a3b8" font-size="9.5" text-anchor="end">35 天</text></svg></div>
+  
+</article>
+<article class="exp-card" style="--accent:#fb923c">
+  <div class="exp-head">
+    <div class="exp-title"><span class="exp-dot"></span><b>MiniMax Code</b><small>20 个到期日</small></div>
+    <div class="exp-total"><b>11,000</b><small>35 天内到期</small></div>
+  </div>
+  <div class="exp-chips"><span class="exp-chip" style="--tone:#fbbf24" title="2026-12-11 到期 400 积分（积分包）"><b>12-11</b><i>400</i><em>10 天</em></span><span class="exp-chip" style="--tone:#fbbf24" title="2026-12-12 到期 400 积分（积分包）"><b>12-12</b><i>400</i><em>11 天</em></span><span class="exp-chip" style="--tone:#fbbf24" title="2026-12-14 到期 400 积分（积分包）"><b>12-14</b><i>400</i><em>13 天</em></span><span class="exp-chip is-more" title="其余 17 个到期日合计 9,800 积分"><b>另 17 天</b><i>9,800</i></span></div>
+  <div class="exp-chart"><svg viewBox="0 0 344 92" role="img" aria-label="MiniMax Code 到期分布"><line x1="0" y1="72" x2="344" y2="72" stroke="rgba(148,163,184,.22)"/><line x1="29.5" y1="6" x2="29.5" y2="72" stroke="rgba(148,163,184,.16)" stroke-dasharray="2 3"/><line x1="68.8" y1="6" x2="68.8" y2="72" stroke="rgba(148,163,184,.16)" stroke-dasharray="2 3"/><line x1="147.4" y1="6" x2="147.4" y2="72" stroke="rgba(148,163,184,.16)" stroke-dasharray="2 3"/><line x1="294.9" y1="6" x2="294.9" y2="72" stroke="rgba(148,163,184,.16)" stroke-dasharray="2 3"/><rect x="100.7" y="45.6" width="4.9" height="26.4" rx="2" fill="#fbbf24" opacity=".95"><title>MiniMax Code · 12-11：400 积分</title></rect><rect x="110.6" y="45.6" width="4.9" height="26.4" rx="2" fill="#fbbf24" opacity=".95"><title>MiniMax Code · 12-12：400 积分</title></rect><rect x="130.2" y="45.6" width="4.9" height="26.4" rx="2" fill="#fbbf24" opacity=".95"><title>MiniMax Code · 12-14：400 积分</title></rect><rect x="140.1" y="45.6" width="4.9" height="26.4" rx="2" fill="#fbbf24" opacity=".95"><title>MiniMax Code · 12-15：400 积分</title></rect><rect x="149.9" y="45.6" width="4.9" height="26.4" rx="2" fill="#fbbf24" opacity=".95"><title>MiniMax Code · 12-16：400 积分</title></rect><rect x="159.7" y="6.0" width="4.9" height="66.0" rx="2" fill="#60a5fa" opacity=".95"><title>MiniMax Code · 12-17：1,000 积分</title></rect><rect x="169.5" y="45.6" width="4.9" height="26.4" rx="2" fill="#60a5fa" opacity=".95"><title>MiniMax Code · 12-18：400 积分</title></rect><rect x="179.4" y="45.6" width="4.9" height="26.4" rx="2" fill="#60a5fa" opacity=".95"><title>MiniMax Code · 12-19：400 积分</title></rect><rect x="189.2" y="6.0" width="4.9" height="66.0" rx="2" fill="#60a5fa" opacity=".95"><title>MiniMax Code · 12-20：1,000 积分</title></rect><rect x="199.0" y="45.6" width="4.9" height="26.4" rx="2" fill="#60a5fa" opacity=".95"><title>MiniMax Code · 12-21：400 积分</title></rect><rect x="208.9" y="45.6" width="4.9" height="26.4" rx="2" fill="#60a5fa" opacity=".95"><title>MiniMax Code · 12-22：400 积分</title></rect><rect x="218.7" y="45.6" width="4.9" height="26.4" rx="2" fill="#60a5fa" opacity=".95"><title>MiniMax Code · 12-23：400 积分</title></rect><rect x="228.5" y="6.0" width="4.9" height="66.0" rx="2" fill="#60a5fa" opacity=".95"><title>MiniMax Code · 12-24：1,000 积分</title></rect><rect x="238.3" y="45.6" width="4.9" height="26.4" rx="2" fill="#60a5fa" opacity=".95"><title>MiniMax Code · 12-25：400 积分</title></rect><rect x="248.2" y="45.6" width="4.9" height="26.4" rx="2" fill="#60a5fa" opacity=".95"><title>MiniMax Code · 12-26：400 积分</title></rect><rect x="258.0" y="6.0" width="4.9" height="66.0" rx="2" fill="#60a5fa" opacity=".95"><title>MiniMax Code · 12-27：1,000 积分</title></rect><rect x="267.8" y="45.6" width="4.9" height="26.4" rx="2" fill="#60a5fa" opacity=".95"><title>MiniMax Code · 12-28：400 积分</title></rect><rect x="277.7" y="45.6" width="4.9" height="26.4" rx="2" fill="#60a5fa" opacity=".95"><title>MiniMax Code · 12-29：400 积分</title></rect><rect x="287.5" y="45.6" width="4.9" height="26.4" rx="2" fill="#60a5fa" opacity=".95"><title>MiniMax Code · 12-30：400 积分</title></rect><rect x="297.3" y="6.0" width="4.9" height="66.0" rx="2" fill="#60a5fa" opacity=".95"><title>MiniMax Code · 12-31：1,000 积分</title></rect><text x="0" y="87" fill="#94a3b8" font-size="9.5">今天</text><text x="68.8" y="87" fill="#94a3b8" font-size="9.5" text-anchor="middle">7 天</text><text x="147.4" y="87" fill="#94a3b8" font-size="9.5" text-anchor="middle">15 天</text><text x="294.9" y="87" fill="#94a3b8" font-size="9.5" text-anchor="middle">30 天</text><text x="344" y="87" fill="#94a3b8" font-size="9.5" text-anchor="end">35 天</text></svg></div>
+  
+</article>
+<article class="exp-card" style="--accent:#f43f5e">
+  <div class="exp-head">
+    <div class="exp-title"><span class="exp-dot"></span><b>Trae CN</b><small>31 个到期日</small></div>
+    <div class="exp-total"><b>4,120.91</b><small>35 天内到期</small></div>
+  </div>
+  <div class="exp-chips"><span class="exp-chip" style="--tone:#f43f5e" title="2026-12-01 到期 420.91 积分（福利积分）"><b>12-01</b><i>420.91</i><em>今天</em></span><span class="exp-chip" style="--tone:#f43f5e" title="2026-12-02 到期 100 积分（签到奖励）"><b>12-02</b><i>100</i><em>明天</em></span><span class="exp-chip" style="--tone:#f43f5e" title="2026-12-03 到期 100 积分（签到奖励）"><b>12-03</b><i>100</i><em>2 天</em></span><span class="exp-chip is-more" title="其余 28 个到期日合计 3,500 积分"><b>另 28 天</b><i>3,500</i></span></div>
+  <div class="exp-chart"><svg viewBox="0 0 344 92" role="img" aria-label="Trae CN 到期分布"><line x1="0" y1="72" x2="344" y2="72" stroke="rgba(148,163,184,.22)"/><line x1="29.5" y1="6" x2="29.5" y2="72" stroke="rgba(148,163,184,.16)" stroke-dasharray="2 3"/><line x1="68.8" y1="6" x2="68.8" y2="72" stroke="rgba(148,163,184,.16)" stroke-dasharray="2 3"/><line x1="147.4" y1="6" x2="147.4" y2="72" stroke="rgba(148,163,184,.16)" stroke-dasharray="2 3"/><line x1="294.9" y1="6" x2="294.9" y2="72" stroke="rgba(148,163,184,.16)" stroke-dasharray="2 3"/><rect x="2.5" y="25.7" width="4.9" height="46.3" rx="2" fill="#f43f5e" opacity=".95"><title>Trae CN · 12-01：420.91 积分</title></rect><rect x="12.3" y="61.0" width="4.9" height="11.0" rx="2" fill="#f43f5e" opacity=".95"><title>Trae CN · 12-02：100 积分</title></rect><rect x="22.1" y="61.0" width="4.9" height="11.0" rx="2" fill="#f43f5e" opacity=".95"><title>Trae CN · 12-03：100 积分</title></rect><rect x="31.9" y="6.0" width="4.9" height="66.0" rx="2" fill="#fb923c" opacity=".95"><title>Trae CN · 12-04：600 积分</title></rect><rect x="41.8" y="61.0" width="4.9" height="11.0" rx="2" fill="#fb923c" opacity=".95"><title>Trae CN · 12-05：100 积分</title></rect><rect x="51.6" y="61.0" width="4.9" height="11.0" rx="2" fill="#fb923c" opacity=".95"><title>Trae CN · 12-06：100 积分</title></rect><rect x="61.4" y="61.0" width="4.9" height="11.0" rx="2" fill="#fb923c" opacity=".95"><title>Trae CN · 12-07：100 积分</title></rect><rect x="71.3" y="39.0" width="4.9" height="33.0" rx="2" fill="#fb923c" opacity=".95"><title>Trae CN · 12-08：300 积分</title></rect><rect x="81.1" y="61.0" width="4.9" height="11.0" rx="2" fill="#fbbf24" opacity=".95"><title>Trae CN · 12-09：100 积分</title></rect><rect x="90.9" y="61.0" width="4.9" height="11.0" rx="2" fill="#fbbf24" opacity=".95"><title>Trae CN · 12-10：100 积分</title></rect><rect x="100.7" y="61.0" width="4.9" height="11.0" rx="2" fill="#fbbf24" opacity=".95"><title>Trae CN · 12-11：100 积分</title></rect><rect x="110.6" y="61.0" width="4.9" height="11.0" rx="2" fill="#fbbf24" opacity=".95"><title>Trae CN · 12-12：100 积分</title></rect><rect x="120.4" y="61.0" width="4.9" height="11.0" rx="2" fill="#fbbf24" opacity=".95"><title>Trae CN · 12-13：100 积分</title></rect><rect x="140.1" y="61.0" width="4.9" height="11.0" rx="2" fill="#fbbf24" opacity=".95"><title>Trae CN · 12-15：100 积分</title></rect><rect x="149.9" y="61.0" width="4.9" height="11.0" rx="2" fill="#fbbf24" opacity=".95"><title>Trae CN · 12-16：100 积分</title></rect><rect x="159.7" y="61.0" width="4.9" height="11.0" rx="2" fill="#60a5fa" opacity=".95"><title>Trae CN · 12-17：100 积分</title></rect><rect x="169.5" y="61.0" width="4.9" height="11.0" rx="2" fill="#60a5fa" opacity=".95"><title>Trae CN · 12-18：100 积分</title></rect><rect x="179.4" y="61.0" width="4.9" height="11.0" rx="2" fill="#60a5fa" opacity=".95"><title>Trae CN · 12-19：100 积分</title></rect><rect x="189.2" y="61.0" width="4.9" height="11.0" rx="2" fill="#60a5fa" opacity=".95"><title>Trae CN · 12-20：100 积分</title></rect><rect x="199.0" y="61.0" width="4.9" height="11.0" rx="2" fill="#60a5fa" opacity=".95"><title>Trae CN · 12-21：100 积分</title></rect><rect x="208.9" y="61.0" width="4.9" height="11.0" rx="2" fill="#60a5fa" opacity=".95"><title>Trae CN · 12-22：100 积分</title></rect><rect x="218.7" y="61.0" width="4.9" height="11.0" rx="2" fill="#60a5fa" opacity=".95"><title>Trae CN · 12-23：100 积分</title></rect><rect x="228.5" y="61.0" width="4.9" height="11.0" rx="2" fill="#60a5fa" opacity=".95"><title>Trae CN · 12-24：100 积分</title></rect><rect x="238.3" y="61.0" width="4.9" height="11.0" rx="2" fill="#60a5fa" opacity=".95"><title>Trae CN · 12-25：100 积分</title></rect><rect x="248.2" y="61.0" width="4.9" height="11.0" rx="2" fill="#60a5fa" opacity=".95"><title>Trae CN · 12-26：100 积分</title></rect><rect x="258.0" y="61.0" width="4.9" height="11.0" rx="2" fill="#60a5fa" opacity=".95"><title>Trae CN · 12-27：100 积分</title></rect><rect x="267.8" y="61.0" width="4.9" height="11.0" rx="2" fill="#60a5fa" opacity=".95"><title>Trae CN · 12-28：100 积分</title></rect><rect x="277.7" y="61.0" width="4.9" height="11.0" rx="2" fill="#60a5fa" opacity=".95"><title>Trae CN · 12-29：100 积分</title></rect><rect x="287.5" y="61.0" width="4.9" height="11.0" rx="2" fill="#60a5fa" opacity=".95"><title>Trae CN · 12-30：100 积分</title></rect><rect x="297.3" y="61.0" width="4.9" height="11.0" rx="2" fill="#60a5fa" opacity=".95"><title>Trae CN · 12-31：100 积分</title></rect><rect x="307.1" y="61.0" width="4.9" height="11.0" rx="2" fill="#64748b" opacity=".95"><title>Trae CN · 01-01：100 积分</title></rect><text x="0" y="87" fill="#94a3b8" font-size="9.5">今天</text><text x="68.8" y="87" fill="#94a3b8" font-size="9.5" text-anchor="middle">7 天</text><text x="147.4" y="87" fill="#94a3b8" font-size="9.5" text-anchor="middle">15 天</text><text x="294.9" y="87" fill="#94a3b8" font-size="9.5" text-anchor="middle">30 天</text><text x="344" y="87" fill="#94a3b8" font-size="9.5" text-anchor="end">35 天</text></svg></div>
+  
+</article></div><div class="expiry-note">每个平台一张卡：左边三个最近的到期日（日期 · 积分 · 倒计时），下面一根柱是一个到期日，柱高按当日到期量，颜色按 3 / 7 / 15 / 30 天紧急度分档；超过 35 天的按平台合计写在卡片底部。Qoder 加购包按签到日志重建（领取后 30 天，先到期的先用），日志未记录的领取按"不晚于最早记录包"估算，估不出来的标注"日期未知"。</div></div>
+  </details>
+
+  <div class="section" id="credit"><h2>积分量化</h2>
+<div class="quant-head">
+  <div class="quant-total">
+    <div class="k">存量价值</div>
+    <div class="v">¥353.80–391.04</div>
+    <div class="s">按套餐单价 ±5% · 在线 5 个平台</div>
+  </div>
+  <div class="quant-mix">
+    <div class="quant-mix-top"><span>价值构成</span><span>按中值估算</span></div>
+    <div class="quant-bar"><span class="quant-seg" style="width:5.17%;background:#22c55e" title="WorkBuddy · 5.2% · ¥18.29–20.21"></span><span class="quant-seg" style="width:13.40%;background:#a78bfa" title="Qoder CN · 13.4% · ¥47.42–52.41"></span><span class="quant-seg" style="width:30.04%;background:#60a5fa" title="Qoder Intl · 30.0% · ¥106.29–117.48"></span><span class="quant-seg" style="width:20.68%;background:#fb923c" title="MiniMax Code · 20.7% · ¥73.15–80.85"></span><span class="quant-seg" style="width:30.71%;background:#f43f5e" title="Trae CN · 30.7% · ¥108.65–120.09"></span></div>
+    <div class="quant-legend"><span class="quant-legend-item"><i style="background:#22c55e"></i>WorkBuddy 5%</span><span class="quant-legend-item"><i style="background:#a78bfa"></i>Qoder CN 13%</span><span class="quant-legend-item"><i style="background:#60a5fa"></i>Qoder Intl 30%</span><span class="quant-legend-item"><i style="background:#fb923c"></i>MiniMax Code 21%</span><span class="quant-legend-item"><i style="background:#f43f5e"></i>Trae CN 31%</span></div>
+  </div>
+</div>
+<div class="table-wrap"><table class="quant-table"><thead><tr><th>平台</th><th>余额</th><th>套餐单价</th><th>存量价值</th></tr></thead><tbody><tr><td><b><span class="quant-dot" style="background:#22c55e"></span>WorkBuddy</b></td><td class="num">1,100.04</td><td class="num unit" title="套餐标准版连续包月 ¥70/4000（2000 基础 + 2000 赠送）≈¥0.0175；加量包 ¥50/1000≈¥0.05（官方套餐页未列加量包价，取自 2026-10 客户端配置分析）">¥0.0175</td><td class="num">¥18.29–20.21</td></tr><tr><td><b><span class="quant-dot" style="background:#a78bfa"></span>Qoder CN</b></td><td class="num">1,692</td><td class="num unit" title="套餐 Pro ¥59/2000≈¥0.0295；个人资源包 ¥40/1000≈¥0.04（资源包自购买日起 1 个月有效）">¥0.0295</td><td class="num">¥47.42–52.41</td></tr><tr><td><b><span class="quant-dot" style="background:#60a5fa"></span>Qoder Intl</b></td><td class="num">1,680</td><td class="num unit" title="套餐 Pro $20/2000≈$0.01≈¥0.0666；Credit Pack $20/1500≈¥0.0888（仅参考，按 1 USD≈6.66 CNY，2026-11-30）">¥0.0666</td><td class="num">¥106.29–117.48</td></tr><tr><td><b><span class="quant-dot" style="background:#fb923c"></span>MiniMax Code</b></td><td class="num">11,000</td><td class="num unit" title="签到积分 400/天、第 4/7 天 1000，到账起 30 天有效；单价 ¥7/1000 来自第三方资料（官方页未列积分包价格）">¥0.007</td><td class="num">¥73.15–80.85</td></tr><tr><td><b><span class="quant-dot" style="background:#f43f5e"></span>Trae CN</b></td><td class="num">4,620.91</td><td class="num unit" title="套餐 Pro ¥99/4000≈¥0.02475（连续包月 ¥89≈¥0.02225）；增购 ¥50/1000（31 天）≈¥0.05">¥0.02475</td><td class="num">¥108.65–120.09</td></tr><tr class="total-row"><td><b>合计</b></td><td class="num">20,092.95</td><td class="num">—</td><td class="num">¥353.80–391.04</td></tr></tbody></table></div><div class="quant-note">存量价值按当前套餐内单价折算，±5% 为价格/汇率波动带；构成按中值估算，仅用于认知；加购价不进入主区间。此区块不做到期分析。</div><details class="quant-src"><summary>口径、单价与来源</summary><div class="quant-src-body"><ul><li><b>WorkBuddy</b>：套餐标准版连续包月 ¥70/4000（2000 基础 + 2000 赠送）≈¥0.0175；加量包 ¥50/1000≈¥0.05（官方套餐页未列加量包价，取自 2026-10 客户端配置分析）；<a href="https://www.workbuddy.cn/docs/workbuddy/Plan" target="_blank" rel="noopener">WorkBuddy 套餐管理：标准版连续包月 70 元/月、4000 积分（2000 基础 + 2000 赠送），高级版 140 元/9000 积分（2026-11-30 核对）</a> · <a href="https://developer.cloud.tencent.com/article/2764047" target="_blank" rel="noopener">WorkBuddy 三档积分消耗：Fast 0.21 / Balanced 0.65 / Extreme 1.20 积分每千 token；加量包 1000 积分 50 元（2026-10-19）</a> · <a href="https://developer.cloud.tencent.com/article/2766852" target="_blank" rel="noopener">WorkBuddy 接入 DS4.1 Flash 1017：0.11x 倍率</a></li><li><b>Qoder CN</b>：套餐 Pro ¥59/2000≈¥0.0295；个人资源包 ¥40/1000≈¥0.04（资源包自购买日起 1 个月有效）；<a href="https://help.aliyun.com/zh/lingma/billing-description" target="_blank" rel="noopener">Qoder CN 计费说明：Pro ¥59/月 2000 Credits，个人资源包 ¥40/1000（2026-11-30 核对）</a> · <a href="https://docs.qoder.com/Credits" target="_blank" rel="noopener">Qoder Credits 消耗中位数：Ask ~3、Editor Agent 200K ~12、Agent Mode ~50</a></li><li><b>Qoder Intl</b>：套餐 Pro $20/2000≈$0.01≈¥0.0666；Credit Pack $20/1500≈¥0.0888（仅参考，按 1 USD≈6.66 CNY，2026-11-30）；<a href="https://docs.qoder.com/account/pricing" target="_blank" rel="noopener">Qoder Pricing：Pro $20/月 2000 Credits，Credit Pack $20/1500（2026-11-30 核对）</a> · <a href="https://docs.qoder.com/Credits" target="_blank" rel="noopener">Qoder Credits 消耗中位数：Ask ~3、Editor Agent 200K ~12、Agent Mode ~50</a></li><li><b>MiniMax Code</b>：签到积分 400/天、第 4/7 天 1000，到账起 30 天有效；单价 ¥7/1000 来自第三方资料（官方页未列积分包价格）；<a href="https://code.minimax.cn/docs/code/account/usage" target="_blank" rel="noopener">MiniMax Code 每日签到：400 积分/天，第 4/7 天 1000，签到积分 30 天有效（2026-11-30 核对）</a> · <a href="https://platform.minimax.cn/docs/m-plan/faq" target="_blank" rel="noopener">MiniMax M Plan FAQ：购买的积分包自购买日起 1 年有效</a> · <a href="https://jia.je/kb/software/coding_plan.html" target="_blank" rel="noopener">MiniMax 积分/Token 公开换算（第三方）</a></li><li><b>Trae CN</b>：套餐 Pro ¥99/4000≈¥0.02475（连续包月 ¥89≈¥0.02225）；增购 ¥50/1000（31 天）≈¥0.05；<a href="https://docs.trae.cn/ide_plans-and-billing" target="_blank" rel="noopener">Trae 套餐与计费：Pro ¥99/月 4000 积分（连续包月 ¥89），增购 ¥50/1000，31 天有效（2026-11-30 核对）</a> · <a href="https://www.trae.cn/pricing" target="_blank" rel="noopener">Trae 个人方案与定价</a> · <a href="#" target="_blank" rel="noopener">Trae 按 Token 计费实测：$10 套餐约 70–100 次深度长对话</a></li></ul><p>费率更新：2026-11-30。每月只需修改 <code>credit_rates.json</code> 的价格与日期；本区块只做认知折算，不含到期、使用顺序、个人校准或治理分析。</p></div></details></div>
+
+  <div class="section" id="tasks"><h2>任务状态</h2><div class="panel"><div class="table-wrap"><table><thead><tr><th>任务</th><th>平台</th><th>状态</th><th>上次运行</th><th>下次运行</th></tr></thead><tbody><tr><td><b>WorkBuddyAutoSignin</b></td><td>WorkBuddy</td><td>Ready</td><td>12-01 00:05</td><td>12-02 00:05</td></tr><tr><td><b>WorkBuddyGrowthPoll</b></td><td>WorkBuddy</td><td>Ready</td><td>12-01 01:00</td><td>12-01 05:00</td></tr><tr><td><b>QoderDailyCredits</b></td><td>Qoder CN</td><td>Ready</td><td>11-30 23:05</td><td>12-01 10:05</td></tr><tr><td><b>QoderIntlDailyCredits</b></td><td>Qoder Intl</td><td>Ready</td><td>11-30 23:07</td><td>12-01 10:07</td></tr><tr><td><b>MiniMaxCodeSignin</b></td><td>MiniMax Code</td><td>Ready</td><td>12-01 00:10</td><td>12-01 10:10</td></tr><tr><td><b>TraeAutoSignin</b></td><td>Trae CN</td><td>Ready</td><td>12-01 00:23</td><td>12-01 12:23</td></tr></tbody></table></div></div></div>
+  <div class="section" id="logs"><h2>日志与最近结果</h2><div class="panel"><div class="table-wrap"><table class="log-table"><thead><tr><th>平台</th><th>最后写入</th><th>最后结果</th><th>健康</th><th>说明</th></tr></thead><tbody><tr><td><b>WorkBuddy</b></td><td>12-01 00:05</td><td title="CLAIMED">已领取</td><td><span class="badge ok">正常</span></td><td class="muted"><span class="log-detail">成功领取 100 积分（连续 34 天，累计 3400 积分）</span></td></tr><tr><td><b>Qoder CN</b></td><td>11-18 12:35</td><td title="CLAIMED">已领取</td><td><span class="badge ok">正常</span></td><td class="muted"><span class="log-detail">成功领取 100 Credits（act-20261116-854），领取后 30 天有效</span></td></tr><tr><td><b>Qoder Intl</b></td><td>11-18 12:35</td><td title="CLAIMED">已领取</td><td><span class="badge ok">正常</span></td><td class="muted"><span class="log-detail">成功领取 100 Credits（act-20261116-177），领取后 30 天有效</span></td></tr><tr><td><b>MiniMax Code</b></td><td>12-01 00:10</td><td title="CLAIMED">已领取</td><td><span class="badge ok">正常</span></td><td class="muted"><span class="log-detail">成功领取 1000 积分（连签第 4 天）</span></td></tr><tr><td><b>Trae CN</b></td><td>12-01 00:23</td><td title="exit=0; refresh=no">已执行</td><td><span class="badge ok">正常</span></td><td class="muted"><span class="log-detail">—</span></td></tr></tbody></table></div></div></div>
+
+  <div class="section" id="lifecycle"><h2>生命周期</h2><div class="life"><div class="mini"><span>本地备份</span><span class="badge ok">正常</span><small>迁移前备份存在</small></div><div class="mini"><span>备份密码</span><span class="badge ok">正常</span><small>密码文件存在</small></div><div class="mini"><span>人工复核</span><span class="badge ok">正常</span><small>距离上次复核 30 天</small></div></div></div>
+
+  <div class="section" id="issues"><h2>需要关注</h2><div class="panel"><ul class="issues"><li><span class="badge warn">注意</span> <b>Qoder CN</b> 登录凭证即将过期</li><li><span class="badge warn">注意</span> <b>Trae CN</b> 登录凭证不足 7 天</li></ul></div></div>
+
+  <div class="footer">
+    <div>只读报告 · 根目录 C:\stack-root</div>
+  </div>
+
+  <details class="diag notes">
+    <summary>口径与说明（跑道 / 趋势 / 消耗）</summary>
+    <div class="diag-body notes-body"><div class="notes-block"><h3>跑道与到期治理</h3><p>跑道用最近 7 天实测日均消耗计算；无消耗样本时按 0 消耗估算到期上限。3/7/15/30 天到期是不考虑消耗的到期量，含当前周期的周期额度；周期额度按“本周期的一笔一次性包”计入到期列，并计入余额和消耗跑道（余额 ÷ 日均），但不作为到期跑道上限；各平台积分不能互相转移，总余额只作数量级参考。本区块只读，不领取、不触碰登录凭证。 需关注：WorkBuddy：有效跑道仅 1.1 天，需尽快补充或减少使用；Qoder CN：7 天内到期 592（35%）；Qoder Intl：7 天内到期 680（40%）；Trae CN：7 天内到期 1,620.91（35%）。</p></div><div class="notes-block"><h3>积分趋势</h3><p>浅色为估算回填：首次快照前的累计 used 按平台起始日到首次采样日均摊，共 227.56；起始日来自周期/发放日或到期日推算；卡片只统计实测。图表从 2026-11-02 起；消耗按快照结束日归属，无快照的日期不补点；余额折线按采样日连接。消耗与获取按包级累计计数器差分：积分包耗尽、过期或补满都不会丢掉区间；WorkBuddy / MiniMax / Trae 自 2026-11-30 起按包标识追踪。之前的记录和只有聚合值的 Qoder 仍按旧口径：used 回落且余额下降的区间按余额差估算（页面上标注为估算段），余额上升、消耗被掩盖的区间跳过；今日/近三日区块底部会给出余额实际变化，与净变化不等时显示差额。跨平台积分单位不同，汇总只作数量级参考。实测覆盖 24/30 天，估算 3 天。今日积分变化按当日 00:00 后的快照相减：使用 = 消耗增量；获取 = 新包、充值与 MiniMax 补满；跨零点样本含前一日尾段；当日无采样显示“—”。近三日按同一口径累加最近 3 个自然日（含今日），每行标注有效天数，缺失日期不计入。</p></div></div>
+  </details>
+
+  <details class="diag">
+    <summary>离线诊断日志</summary>
+    <div class="diag-body">
+      <div class="diag-bar">
+        <span>只有排错时再展开；可复制给 AI 分析。日志仅本机，不含登录凭证。</span>
+        <button type="button" class="diag-copy" onclick="copyDiag(this)">复制日志</button>
+      </div>
+      <pre id="diag-text">[2026-12-01T01:13:52.0306782+08:00] OFFLINE HEALTH root=C:\stack-root overall=WARN fail=0 warn=2
+[2026-12-01T01:13:52.0306782+08:00] TASK name=WorkBuddyAutoSignin platform=WorkBuddy state=Ready result=0 last=12-01 00:05 next=12-02 00:05 missed=0 health=OK
+[2026-12-01T01:13:52.0306782+08:00] TASK name=WorkBuddyGrowthPoll platform=WorkBuddy state=Ready result=0 last=12-01 01:00 next=12-01 05:00 missed=0 health=OK
+[2026-12-01T01:13:52.0306782+08:00] TASK name=QoderDailyCredits platform=Qoder CN state=Ready result=0 last=11-30 23:05 next=12-01 10:05 missed=0 health=OK
+[2026-12-01T01:13:52.0306782+08:00] TASK name=QoderIntlDailyCredits platform=Qoder Intl state=Ready result=0 last=11-30 23:07 next=12-01 10:07 missed=0 health=OK
+[2026-12-01T01:13:52.0306782+08:00] TASK name=MiniMaxCodeSignin platform=MiniMax Code state=Ready result=0 last=12-01 00:10 next=12-01 10:10 missed=0 health=OK
+[2026-12-01T01:13:52.0306782+08:00] TASK name=TraeAutoSignin platform=Trae CN state=Ready result=0 last=12-01 00:23 next=12-01 12:23 missed=0 health=OK
+[2026-12-01T01:13:52.0306782+08:00] TOKEN platform=WorkBuddy expiry=- days=- health=OK detail=本地凭据可读
+[2026-12-01T01:13:52.0306782+08:00] TOKEN platform=Qoder CN expiry=2026-12-01 08:13 days=0.3 health=WARN detail=登录凭证即将过期
+[2026-12-01T01:13:52.0306782+08:00] TOKEN platform=Qoder Intl expiry=2026-12-28 15:27 days=27.6 health=OK detail=登录态可读（离线快速检查）
+[2026-12-01T01:13:52.0306782+08:00] TOKEN platform=Trae CN expiry=2026-12-07 18:26 days=6.7 health=WARN detail=登录凭证不足 7 天
+[2026-12-01T01:13:52.0306782+08:00] TOKEN platform=MiniMax Code expiry=- days=- health=OK detail=auth-state=authenticated
+[2026-12-01T01:13:52.0306782+08:00] LOG platform=WorkBuddy size=42.6 KB last_write=12-01 00:05 result=CLAIMED health=OK detail=CLAIMED：成功领取 100 积分（连续 34 天，累计 3400 积分）
+[2026-12-01T01:13:52.0306782+08:00] LOG platform=Qoder CN size=4.5 KB last_write=11-18 12:35 result=CLAIMED health=OK detail=CLAIMED：成功领取 100 Credits（act-20261116-854），领取后 30 天有效
+[2026-12-01T01:13:52.0306782+08:00] LOG platform=Qoder Intl size=4.8 KB last_write=11-18 12:35 result=CLAIMED health=OK detail=CLAIMED：成功领取 100 Credits（act-20261116-177），领取后 30 天有效
+[2026-12-01T01:13:52.0306782+08:00] LOG platform=MiniMax Code size=17.7 KB last_write=12-01 00:10 result=CLAIMED health=OK detail=CLAIMED：成功领取 1000 积分（连签第 4 天）
+[2026-12-01T01:13:52.0306782+08:00] LOG platform=Trae CN size=201.6 KB last_write=12-01 00:23 result=exit=0; refresh=no health=OK detail=exit=0; refresh=no
+[2026-12-01T01:13:52.0306782+08:00] LIFECYCLE item=本地备份 health=OK detail=迁移前备份存在
+[2026-12-01T01:13:52.0306782+08:00] LIFECYCLE item=备份密码 health=OK detail=密码文件存在
+[2026-12-01T01:13:52.0306782+08:00] LIFECYCLE item=人工复核 health=OK detail=距离上次复核 30 天
+[2026-12-01T01:13:52.0306782+08:00] ISSUE level=WARN item=Qoder CN detail=登录凭证即将过期
+[2026-12-01T01:13:52.0306782+08:00] ISSUE level=WARN item=Trae CN detail=登录凭证不足 7 天
+[2026-12-01T01:13:52.0306782+08:00] ONLINE platform=WorkBuddy status=ok remaining=1100.04 detail=资源包 + 月度套餐聚合；月度包计入余额、消耗跑道和 3/7/15/30 到期列，不作到期跑道上限
+[2026-12-01T01:13:52.0306782+08:00] ONLINE platform=Qoder CN status=ok remaining=1692.0 detail=userQuota + addOnQuota 聚合；订阅按周期刷新，加购按签到日志重建逐包到期（领取后 30 天，先到期的先用）
+[2026-12-01T01:13:52.0306782+08:00] ONLINE platform=Qoder Intl status=ok remaining=1680.0 detail=userQuota + addOnQuota 聚合；订阅按周期刷新，加购按签到日志重建逐包到期（领取后 30 天，先到期的先用）
+[2026-12-01T01:13:52.0306782+08:00] ONLINE platform=MiniMax Code status=ok remaining=11000.0 detail=积分包 remaining_amount 聚合
+[2026-12-01T01:13:52.0306782+08:00] ONLINE platform=Trae CN status=ok remaining=4620.91 detail=权威余额 usage_summary；到期按积分包聚合
+
+===== LOG WorkBuddy (apps\workbuddy-auto-signin\signin.log) =====
+[2026-10-30 20:57:51] {&quot;result&quot;: &quot;ERROR&quot;, &quot;report&quot;: &quot;读取登录凭据失败（PermissionError: [Errno 13] Permission denied: &#x27;C:\stack-root&#x27;），请重新登录 WorkBuddy 桌面端&quot;, &quot;needs_attention&quot;: true}
+[2026-10-30 20:58:26] {&quot;result&quot;: &quot;ERROR&quot;, &quot;report&quot;: &quot;读取登录凭据失败（PermissionError: [Errno 13] Permission denied: &#x27;C:\stack-root&#x27;），请重新登录 WorkBuddy 桌面端&quot;, &quot;needs_attention&quot;: true}
+[2026-10-30 21:00:12] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（今日 +100，连续 2 天，累计 200 积分）；领取任务「探索优秀灵感」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「体验「资料库」」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「体验「腾讯轻量云」专家」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「体验「和平精英」主题」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「体验 WorkBuddy 「发现应用」」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「关注「腾讯 WorkBuddy」官方公众号」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「体验「无畏契约拼豆专家」」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「体验「中国电商运营专家」」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「体验「抖音策略师」」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「体验「商家宣传页与海报设计师」」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「体验「直播电商教练」」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「召唤 3 次专家团」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「和 AI 聊天 5 次」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「尝鲜热门技能」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「召唤 5 次专家」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「使用 5 个模板」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「设置自动化任务」失败：prerequisite not met: first_buddy (no buddy instance found)；领任务奖「桌面端对话1次」+credit100+energy5；领任务奖「领取一只 Buddy」+credit300+energy8；开 Buddy 盲盒 ×1（新 Buddy）；派 Buddy 去咖啡馆（2 小时后回）（能量 3，连签 2 天，本次 +共 400 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 2, &quot;total_credits&quot;: 200, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;领取任务「探索优秀灵感」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「体验「资料库」」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「体验「腾讯轻量云」专家」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「体验「和平精英」主题」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「体验 WorkBuddy 「发现应用」」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「关注「腾讯 WorkBuddy」官方公众号」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「体验「无畏契约拼豆专家」」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「体验「中国电商运营专家」」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「体验「抖音策略师」」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「体验「商家宣传页与海报设计师」」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「体验「直播电商教练」」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「召唤 3 次专家团」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「和 AI 聊天 5 次」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「尝鲜热门技能」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「召唤 5 次专家」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「使用 5 个模板」失败：prerequisite not met: first_buddy (no buddy instance found)；领取任务「设置自动化任务」失败：prerequisite not met: first_buddy (no buddy instance found)；领任务奖「桌面端对话1次」+credit100+energy5；领任务奖「领取一只 Buddy」+credit300+energy8；开 Buddy 盲盒 ×1（新 Buddy）；派 Buddy 去咖啡馆（2 小时后回）（能量 3，连签 2 天，本次 +共 400 积分）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-10-31 00:05:11] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 积分（连续 3 天，累计 300 积分）；领旅行礼物 +8 积分；领取任务「探索优秀灵感」（进度开始计）；领取任务「体验「资料库」」（进度开始计）；领取任务「体验「腾讯轻量云」专家」（进度开始计）；领取任务「体验「和平精英」主题」（进度开始计）；领取任务「体验 WorkBuddy 「发现应用」」（进度开始计）；领取任务「关注「腾讯 WorkBuddy」官方公众号」（进度开始计）；领取任务「体验「无畏契约拼豆专家」」（进度开始计）；领取任务「体验「中国电商运营专家」」（进度开始计）；领取任务「体验「抖音策略师」」（进度开始计）；领取任务「体验「商家宣传页与海报设计师」」（进度开始计）；领取任务「体验「直播电商教练」」（进度开始计）；领取任务「召唤 3 次专家团」（进度开始计）；领取任务「和 AI 聊天 5 次」（进度开始计）；领取任务「尝鲜热门技能」（进度开始计）；领取任务「召唤 5 次专家」（进度开始计）；领取任务「使用 5 个模板」（进度开始计）；领取任务「设置自动化任务」（进度开始计）；派 Buddy 去咖啡馆（3 小时后回）（能量 3，连签 2 天，本次 +共 8 积分）&quot;, &quot;credit&quot;: 100, &quot;streak_days&quot;: 3, &quot;total_credits&quot;: 300, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;领旅行礼物 +8 积分；领取任务「探索优秀灵感」（进度开始计）；领取任务「体验「资料库」」（进度开始计）；领取任务「体验「腾讯轻量云」专家」（进度开始计）；领取任务「体验「和平精英」主题」（进度开始计）；领取任务「体验 WorkBuddy 「发现应用」」（进度开始计）；领取任务「关注「腾讯 WorkBuddy」官方公众号」（进度开始计）；领取任务「体验「无畏契约拼豆专家」」（进度开始计）；领取任务「体验「中国电商运营专家」」（进度开始计）；领取任务「体验「抖音策略师」」（进度开始计）；领取任务「体验「商家宣传页与海报设计师」」（进度开始计）；领取任务「体验「直播电商教练」」（进度开始计）；领取任务「召唤 3 次专家团」（进度开始计）；领取任务「和 AI 聊天 5 次」（进度开始计）；领取任务「尝鲜热门技能」（进度开始计）；领取任务「召唤 5 次专家」（进度开始计）；领取任务「使用 5 个模板」（进度开始计）；领取任务「设置自动化任务」（进度开始计）；派 Buddy 去咖啡馆（3 小时后回）（能量 3，连签 2 天，本次 +共 8 积分）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false}
+[2026-10-31 01:00:09] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（今日 +100，连续 3 天，累计 300 积分）；Buddy 旅行中（咖啡馆，约 2.1 小时后回）；领任务奖「和 AI 聊天 5 次」+credit100+energy5；领任务奖「尝鲜热门技能」+credit100+energy5；Buddy 盲盒跳过：旅行尚未结束或礼物尚未领到（能量 13，连签 3 天，本次 +共 200 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 3, &quot;total_credits&quot;: 300, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;Buddy 旅行中（咖啡馆，约 2.1 小时后回）；领任务奖「和 AI 聊天 5 次」+credit100+energy5；领任务奖「尝鲜热门技能」+credit100+energy5；Buddy 盲盒跳过：旅行尚未结束或礼物尚未领到（能量 13，连签 3 天，本次 +共 200 积分）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-10-31 21:00:05] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（今日 +100，连续 3 天，累计 300 积分）；领旅行礼物 +7 积分；今日旅行名额已用完（能量 3，连签 3 天，本次 +共 7 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 3, &quot;total_credits&quot;: 300, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;领旅行礼物 +7 积分；今日旅行名额已用完（能量 3，连签 3 天，本次 +共 7 积分）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-01 00:05:05] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 积分（连续 4 天，累计 400 积分）&quot;, &quot;credit&quot;: 100, &quot;streak_days&quot;: 4, &quot;total_credits&quot;: 400, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;派 Buddy 去咖啡馆（1 小时后回）（能量 3，连签 0 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false}
+[2026-11-01 10:23:05] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（今日 +100，连续 4 天，累计 400 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 4, &quot;total_credits&quot;: 400, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;今日旅行名额已用完（能量 3，连签 1 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false}
+[2026-11-01 22:13:40] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（今日 +100，连续 4 天，累计 400 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 4, &quot;total_credits&quot;: 400, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;今日旅行名额已用完（能量 3，连签 1 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false}
+[2026-11-02 00:05:06] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 积分（连续 5 天，累计 500 积分）&quot;, &quot;credit&quot;: 100, &quot;streak_days&quot;: 5, &quot;total_credits&quot;: 500, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;派 Buddy 去咖啡馆（2 小时后回）（能量 3，连签 1 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false}
+[2026-11-02 14:03:47] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（今日 +100，连续 5 天，累计 500 积分）；领旅行礼物 +10 积分；今日旅行名额已用完（能量 3，连签 1 天，本次 +共 10 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 5, &quot;total_credits&quot;: 500, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;领旅行礼物 +10 积分；今日旅行名额已用完（能量 3，连签 1 天，本次 +共 10 积分）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-03 00:05:07] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 积分（连续 6 天，累计 600 积分）&quot;, &quot;credit&quot;: 100, &quot;streak_days&quot;: 6, &quot;total_credits&quot;: 600, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;派 Buddy 去咖啡馆（1 小时后回）（能量 3，连签 0 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false}
+[2026-11-03 12:51:15] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（今日 +100，连续 6 天，累计 600 积分）；领旅行礼物 +6 积分；今日旅行名额已用完（能量 3，连签 0 天，本次 +共 6 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 6, &quot;total_credits&quot;: 600, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;领旅行礼物 +6 积分；今日旅行名额已用完（能量 3，连签 0 天，本次 +共 6 积分）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-04 00:05:06] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 积分（连续 7 天，累计 700 积分）&quot;, &quot;credit&quot;: 100, &quot;streak_days&quot;: 7, &quot;total_credits&quot;: 700, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;派 Buddy 去咖啡馆（3 小时后回）（能量 3，连签 1 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false}
+[2026-11-04 13:50:37] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（今日 +100，连续 7 天，累计 700 积分）；领旅行礼物 +7 积分；今日旅行名额已用完（能量 3，连签 2 天，本次 +共 7 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 7, &quot;total_credits&quot;: 700, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;领旅行礼物 +7 积分；今日旅行名额已用完（能量 3，连签 2 天，本次 +共 7 积分）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-05 00:05:09] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 积分（连续 8 天，累计 800 积分）&quot;, &quot;credit&quot;: 100, &quot;streak_days&quot;: 8, &quot;total_credits&quot;: 800, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;派 Buddy 去咖啡馆（1 小时后回）（能量 3，连签 2 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false}
+[2026-11-05 16:22:00] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（今日 +100，连续 8 天，累计 800 积分）；领旅行礼物 +8 积分；今日旅行名额已用完（能量 3，连签 3 天，本次 +共 8 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 8, &quot;total_credits&quot;: 800, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;领旅行礼物 +8 积分；今日旅行名额已用完（能量 3，连签 3 天，本次 +共 8 积分）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-06 00:05:08] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 积分（连续 9 天，累计 900 积分）&quot;, &quot;credit&quot;: 100, &quot;streak_days&quot;: 9, &quot;total_credits&quot;: 900, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;派 Buddy 去咖啡馆（2 小时后回）（能量 3，连签 3 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false}
+[2026-11-06 18:37:14] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（今日 +100，连续 9 天，累计 900 积分）；领旅行礼物 +7 积分；今日旅行名额已用完（能量 3，连签 3 天，本次 +共 7 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 9, &quot;total_credits&quot;: 900, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;领旅行礼物 +7 积分；今日旅行名额已用完（能量 3，连签 3 天，本次 +共 7 积分）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-07 00:05:06] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 积分（连续 10 天，累计 1000 积分）&quot;, &quot;credit&quot;: 100, &quot;streak_days&quot;: 10, &quot;total_credits&quot;: 1000, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;派 Buddy 去咖啡馆（1 小时后回）（能量 3，连签 0 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false}
+[2026-11-07 10:58:15] {&quot;result&quot;: &quot;AUTH_ERROR&quot;, &quot;reason&quot;: &quot;HELPER_TIMEOUT&quot;, &quot;report&quot;: &quot;凭据处理超时，已停止子进程，请稍后重试&quot;, &quot;needs_attention&quot;: true}
+[2026-11-07 11:58:46] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（今日 +100，连续 10 天，累计 1000 积分）；领旅行礼物 +6 积分；今日旅行名额已用完（能量 3，连签 1 天，本次 +共 6 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 10, &quot;total_credits&quot;: 1000, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;领旅行礼物 +6 积分；今日旅行名额已用完（能量 3，连签 1 天，本次 +共 6 积分）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-08 00:05:06] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 积分（连续 11 天，累计 1100 积分）&quot;, &quot;credit&quot;: 100, &quot;streak_days&quot;: 11, &quot;total_credits&quot;: 1100, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;派 Buddy 去咖啡馆（2 小时后回）（能量 3，连签 1 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false}
+[2026-11-08 05:00:04] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（今日 +100，连续 11 天，累计 1100 积分）；领旅行礼物 +5 积分；今日旅行名额已用完（能量 3，连签 1 天，本次 +共 5 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 11, &quot;total_credits&quot;: 1100, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;领旅行礼物 +5 积分；今日旅行名额已用完（能量 3，连签 1 天，本次 +共 5 积分）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-09 00:05:09] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 积分（连续 12 天，累计 1200 积分）&quot;, &quot;credit&quot;: 100, &quot;streak_days&quot;: 12, &quot;total_credits&quot;: 1200, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;派 Buddy 去咖啡馆（3 小时后回）（能量 3，连签 2 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false}
+[2026-11-09 10:07:10] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（今日 +100，连续 12 天，累计 1200 积分）；领旅行礼物 +7 积分；今日旅行名额已用完（能量 3，连签 3 天，本次 +共 7 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 12, &quot;total_credits&quot;: 1200, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;领旅行礼物 +7 积分；今日旅行名额已用完（能量 3，连签 3 天，本次 +共 7 积分）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-10 00:05:08] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 积分（连续 13 天，累计 1300 积分）&quot;, &quot;credit&quot;: 100, &quot;streak_days&quot;: 13, &quot;total_credits&quot;: 1300, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;派 Buddy 去咖啡馆（3 小时后回）（能量 3，连签 3 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false}
+[2026-11-10 12:19:15] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（今日 +100，连续 13 天，累计 1300 积分）；领旅行礼物 +10 积分；今日旅行名额已用完（能量 3，连签 3 天，本次 +共 10 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 13, &quot;total_credits&quot;: 1300, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;领旅行礼物 +10 积分；今日旅行名额已用完（能量 3，连签 3 天，本次 +共 10 积分）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-10 22:49:52] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（今日 +100，连续 13 天，累计 1300 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 13, &quot;total_credits&quot;: 1300, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;今日旅行名额已用完；领取任务「分享一个技能给好友」（进度开始计）（能量 3，连签 3 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-11 00:05:07] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 积分（连续 14 天，累计 1400 积分）&quot;, &quot;credit&quot;: 100, &quot;streak_days&quot;: 14, &quot;total_credits&quot;: 1400, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;派 Buddy 去咖啡馆（3 小时后回）（能量 3，连签 0 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false}
+[2026-11-11 12:56:01] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（今日 +100，连续 14 天，累计 1400 积分）；领旅行礼物 +5 积分；今日旅行名额已用完（能量 3，连签 0 天，本次 +共 5 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 14, &quot;total_credits&quot;: 1400, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;领旅行礼物 +5 积分；今日旅行名额已用完（能量 3，连签 0 天，本次 +共 5 积分）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-12 00:05:08] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 积分（连续 15 天，累计 1500 积分）&quot;, &quot;credit&quot;: 100, &quot;streak_days&quot;: 15, &quot;total_credits&quot;: 1500, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;派 Buddy 去咖啡馆（2 小时后回）（能量 3，连签 1 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false}
+[2026-11-12 07:36:35] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（今日 +100，连续 15 天，累计 1500 积分）；领旅行礼物 +7 积分；今日旅行名额已用完（能量 3，连签 1 天，本次 +共 7 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 15, &quot;total_credits&quot;: 1500, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;领旅行礼物 +7 积分；今日旅行名额已用完（能量 3，连签 1 天，本次 +共 7 积分）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-13 20:08:48] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（服务端判定已领取）（今日 +100，连续 15 天，累计 1500 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 15, &quot;total_credits&quot;: 1500, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;派 Buddy 去咖啡馆（4 小时后回）（能量 3，连签 0 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false}
+[2026-11-13 20:08:49] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 积分（连续 16 天，累计 1600 积分）；服务端拒绝此操作（HTTP 403），请检查账号权限或活动条件；不能据此判断登录过期&quot;, &quot;credit&quot;: 100, &quot;streak_days&quot;: 16, &quot;total_credits&quot;: 1600, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;服务端拒绝此操作（HTTP 403），请检查账号权限或活动条件；不能据此判断登录过期&quot;, &quot;growth_result&quot;: &quot;FORBIDDEN&quot;, &quot;needs_attention&quot;: true, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-14 00:05:07] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 积分（连续 17 天，累计 1700 积分）&quot;, &quot;credit&quot;: 100, &quot;streak_days&quot;: 17, &quot;total_credits&quot;: 1700, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;Buddy 旅行中（咖啡馆，约 4 分钟后回）；Buddy 盲盒跳过：旅行尚未结束或礼物尚未领到（能量 3，连签 0 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false}
+[2026-11-14 01:00:09] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（今日 +100，连续 17 天，累计 1700 积分）；领旅行礼物 +10 积分；派 Buddy 去咖啡馆（4 小时后回）（能量 3，连签 0 天，本次 +共 10 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 17, &quot;total_credits&quot;: 1700, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;领旅行礼物 +10 积分；派 Buddy 去咖啡馆（4 小时后回）（能量 3，连签 0 天，本次 +共 10 积分）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-14 09:00:06] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（今日 +100，连续 17 天，累计 1700 积分）；领旅行礼物失败：grant credits failed；Buddy 盲盒跳过：旅行尚未结束或礼物尚未领到（能量 3，连签 0 天）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 17, &quot;total_credits&quot;: 1700, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;领旅行礼物失败：grant credits failed；Buddy 盲盒跳过：旅行尚未结束或礼物尚未领到（能量 3，连签 0 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: true, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-15 00:05:06] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 积分（连续 18 天，累计 1800 积分）&quot;, &quot;credit&quot;: 100, &quot;streak_days&quot;: 18, &quot;total_credits&quot;: 1800, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;派 Buddy 去咖啡馆（3 小时后回）（能量 3，连签 1 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false}
+[2026-11-15 05:00:05] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（今日 +100，连续 18 天，累计 1800 积分）；领旅行礼物 +10 积分；今日旅行名额已用完（能量 3，连签 2 天，本次 +共 10 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 18, &quot;total_credits&quot;: 1800, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;领旅行礼物 +10 积分；今日旅行名额已用完（能量 3，连签 2 天，本次 +共 10 积分）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-16 13:00:06] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（服务端判定已领取）（今日 +100，连续 18 天，累计 1800 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 18, &quot;total_credits&quot;: 1800, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;派 Buddy 去咖啡馆（4 小时后回）（能量 3，连签 2 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false}
+[2026-11-16 13:00:07] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 积分（连续 19 天，累计 1900 积分）；服务端拒绝此操作（HTTP 403），请检查账号权限或活动条件；不能据此判断登录过期&quot;, &quot;credit&quot;: 100, &quot;streak_days&quot;: 19, &quot;total_credits&quot;: 1900, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;服务端拒绝此操作（HTTP 403），请检查账号权限或活动条件；不能据此判断登录过期&quot;, &quot;growth_result&quot;: &quot;FORBIDDEN&quot;, &quot;needs_attention&quot;: true, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-16 15:05:42] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（今日 +100，连续 19 天，累计 1900 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 19, &quot;total_credits&quot;: 1900, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;Buddy 旅行中（咖啡馆，约 1.9 小时后回）；Buddy 盲盒跳过：旅行尚未结束或礼物尚未领到（能量 3，连签 2 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-16 17:57:47] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（今日 +100，连续 19 天，累计 1900 积分）；领旅行礼物 +10 积分；今日旅行名额已用完（能量 3，连签 3 天，本次 +共 10 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 19, &quot;total_credits&quot;: 1900, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;领旅行礼物 +10 积分；今日旅行名额已用完（能量 3，连签 3 天，本次 +共 10 积分）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-17 00:05:08] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 积分（连续 20 天，累计 2000 积分）&quot;, &quot;credit&quot;: 100, &quot;streak_days&quot;: 20, &quot;total_credits&quot;: 2000, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;派 Buddy 去咖啡馆（4 小时后回）（能量 3，连签 3 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false}
+[2026-11-17 12:12:18] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（今日 +100，连续 20 天，累计 2000 积分）；领旅行礼物 +7 积分；今日旅行名额已用完（能量 3，连签 3 天，本次 +共 7 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 20, &quot;total_credits&quot;: 2000, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;领旅行礼物 +7 积分；今日旅行名额已用完（能量 3，连签 3 天，本次 +共 7 积分）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-18 12:38:15] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（服务端判定已领取）（今日 +100，连续 20 天，累计 2000 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 20, &quot;total_credits&quot;: 2000, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;派 Buddy 去咖啡馆（4 小时后回）（能量 3，连签 4 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false}
+[2026-11-18 12:38:16] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 积分（连续 21 天，累计 2100 积分）&quot;, &quot;credit&quot;: 100, &quot;streak_days&quot;: 21, &quot;total_credits&quot;: 2100, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;派 Buddy 跳过：Buddy 已在旅行中（能量 3，连签 4 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-18 18:37:05] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（今日 +100，连续 21 天，累计 2100 积分）；领旅行礼物 +6 积分；今日旅行名额已用完（能量 3，连签 4 天，本次 +共 6 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 21, &quot;total_credits&quot;: 2100, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;领旅行礼物 +6 积分；今日旅行名额已用完（能量 3，连签 4 天，本次 +共 6 积分）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-19 12:48:49] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（服务端判定已领取）（今日 +100，连续 21 天，累计 2100 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 21, &quot;total_credits&quot;: 2100, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;派 Buddy 去咖啡馆（4 小时后回）（能量 3，连签 0 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-19 12:48:49] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 积分（连续 22 天，累计 2200 积分）&quot;, &quot;credit&quot;: 100, &quot;streak_days&quot;: 22, &quot;total_credits&quot;: 2200, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;派 Buddy 跳过：Buddy 已在旅行中（能量 3，连签 0 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false}
+[2026-11-19 17:00:04] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（今日 +100，连续 22 天，累计 2200 积分）；领旅行礼物 +8 积分；今日旅行名额已用完（能量 3，连签 1 天，本次 +共 8 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 22, &quot;total_credits&quot;: 2200, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;领旅行礼物 +8 积分；今日旅行名额已用完（能量 3，连签 1 天，本次 +共 8 积分）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-20 10:27:45] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（服务端判定已领取）（今日 +100，连续 22 天，累计 2200 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 22, &quot;total_credits&quot;: 2200, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;派 Buddy 去咖啡馆（1 小时后回）（能量 3，连签 1 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-20 10:27:46] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 积分（连续 23 天，累计 2300 积分）&quot;, &quot;credit&quot;: 100, &quot;streak_days&quot;: 23, &quot;total_credits&quot;: 2300, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;派 Buddy 跳过：Buddy 已在旅行中（能量 3，连签 1 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false}
+[2026-11-20 13:00:06] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（今日 +100，连续 23 天，累计 2300 积分）；领旅行礼物 +9 积分；今日旅行名额已用完（能量 3，连签 1 天，本次 +共 9 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 23, &quot;total_credits&quot;: 2300, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;领旅行礼物 +9 积分；今日旅行名额已用完（能量 3，连签 1 天，本次 +共 9 积分）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-21 00:05:08] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 积分（连续 24 天，累计 2400 积分）&quot;, &quot;credit&quot;: 100, &quot;streak_days&quot;: 24, &quot;total_credits&quot;: 2400, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;派 Buddy 去咖啡馆（4 小时后回）（能量 3，连签 2 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false}
+[2026-11-21 23:10:30] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（今日 +100，连续 24 天，累计 2400 积分）；领旅行礼物 +5 积分；今日旅行名额已用完（能量 3，连签 2 天，本次 +共 5 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 24, &quot;total_credits&quot;: 2400, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;领旅行礼物 +5 积分；今日旅行名额已用完（能量 3，连签 2 天，本次 +共 5 积分）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-22 00:05:06] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 积分（连续 25 天，累计 2500 积分）&quot;, &quot;credit&quot;: 100, &quot;streak_days&quot;: 25, &quot;total_credits&quot;: 2500, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;派 Buddy 去咖啡馆（1 小时后回）（能量 3，连签 0 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false}
+[2026-11-22 14:43:42] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（今日 +100，连续 25 天，累计 2500 积分）；领旅行礼物 +9 积分；今日旅行名额已用完（能量 3，连签 0 天，本次 +共 9 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 25, &quot;total_credits&quot;: 2500, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;领旅行礼物 +9 积分；今日旅行名额已用完（能量 3，连签 0 天，本次 +共 9 积分）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-23 00:05:08] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 积分（连续 26 天，累计 2600 积分）&quot;, &quot;credit&quot;: 100, &quot;streak_days&quot;: 26, &quot;total_credits&quot;: 2600, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;派 Buddy 去咖啡馆（1 小时后回）（能量 3，连签 0 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false}
+[2026-11-23 12:45:54] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（今日 +100，连续 26 天，累计 2600 积分）；领旅行礼物 +7 积分；今日旅行名额已用完（能量 3，连签 0 天，本次 +共 7 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 26, &quot;total_credits&quot;: 2600, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;领旅行礼物 +7 积分；今日旅行名额已用完（能量 3，连签 0 天，本次 +共 7 积分）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-24 14:09:36] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（服务端判定已领取）（今日 +100，连续 26 天，累计 2600 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 26, &quot;total_credits&quot;: 2600, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;派 Buddy 去异人之下（3 小时后回）（能量 3，连签 1 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false}
+[2026-11-24 14:09:36] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 积分（连续 27 天，累计 2700 积分）&quot;, &quot;credit&quot;: 100, &quot;streak_days&quot;: 27, &quot;total_credits&quot;: 2700, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;派 Buddy 跳过：Buddy 已在旅行中（能量 3，连签 1 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-24 18:32:23] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（今日 +100，连续 27 天，累计 2700 积分）；领旅行礼物 +7 积分；今日旅行名额已用完（能量 3，连签 2 天，本次 +共 7 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 27, &quot;total_credits&quot;: 2700, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;领旅行礼物 +7 积分；今日旅行名额已用完（能量 3，连签 2 天，本次 +共 7 积分）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-25 00:05:06] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 积分（连续 28 天，累计 2800 积分）&quot;, &quot;credit&quot;: 100, &quot;streak_days&quot;: 28, &quot;total_credits&quot;: 2800, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;派 Buddy 去异人之下（4 小时后回）（能量 3，连签 2 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false}
+[2026-11-25 07:51:26] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（今日 +100，连续 28 天，累计 2800 积分）；领旅行礼物 +10 积分；今日旅行名额已用完（能量 3，连签 3 天，本次 +共 10 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 28, &quot;total_credits&quot;: 2800, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;领旅行礼物 +10 积分；今日旅行名额已用完（能量 3，连签 3 天，本次 +共 10 积分）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-26 00:05:06] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 积分（连续 29 天，累计 2900 积分）&quot;, &quot;credit&quot;: 100, &quot;streak_days&quot;: 29, &quot;total_credits&quot;: 2900, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;派 Buddy 去异人之下（4 小时后回）（能量 3，连签 3 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false}
+[2026-11-26 14:56:43] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（今日 +100，连续 29 天，累计 2900 积分）；领旅行礼物 +6 积分；今日旅行名额已用完（能量 3，连签 4 天，本次 +共 6 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 29, &quot;total_credits&quot;: 2900, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;领旅行礼物 +6 积分；今日旅行名额已用完（能量 3，连签 4 天，本次 +共 6 积分）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-26 22:34:34] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（今日 +100，连续 29 天，累计 2900 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 29, &quot;total_credits&quot;: 2900, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;今日旅行名额已用完（能量 3，连签 4 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;growth_credits&quot;: 0, &quot;credits_gained&quot;: 0, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-26 22:35:39] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（今日 +100，连续 29 天，累计 2900 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 29, &quot;total_credits&quot;: 2900, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;今日旅行名额已用完（能量 3，连签 4 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;growth_credits&quot;: 0, &quot;credits_gained&quot;: 0, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-27 00:05:06] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 积分（连续 30 天，累计 3000 积分）&quot;, &quot;credit&quot;: 100, &quot;streak_days&quot;: 30, &quot;total_credits&quot;: 3000, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;派 Buddy 去异人之下（4 小时后回）（能量 3，连签 4 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;growth_credits&quot;: 0, &quot;credits_gained&quot;: 100, &quot;needs_attention&quot;: false}
+[2026-11-27 08:13:12] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（今日 +100，连续 30 天，累计 3000 积分）；领旅行礼物 +7 积分；今日旅行名额已用完（能量 3，连签 5 天，本次 +共 7 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 30, &quot;total_credits&quot;: 3000, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;领旅行礼物 +7 积分；今日旅行名额已用完（能量 3，连签 5 天，本次 +共 7 积分）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;growth_credits&quot;: 7, &quot;credits_gained&quot;: 7, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-28 00:05:06] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 积分（连续 31 天，累计 3100 积分）&quot;, &quot;credit&quot;: 100, &quot;streak_days&quot;: 31, &quot;total_credits&quot;: 3100, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;派 Buddy 去异人之下（4 小时后回）（能量 3，连签 5 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;growth_credits&quot;: 0, &quot;credits_gained&quot;: 100, &quot;needs_attention&quot;: false}
+[2026-11-28 12:34:12] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（今日 +100，连续 31 天，累计 3100 积分）；领旅行礼物 +8 积分；今日旅行名额已用完（能量 3，连签 5 天，本次 +共 8 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 31, &quot;total_credits&quot;: 3100, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;领旅行礼物 +8 积分；今日旅行名额已用完（能量 3，连签 5 天，本次 +共 8 积分）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;growth_credits&quot;: 8, &quot;credits_gained&quot;: 8, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-29 00:05:07] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 积分（连续 32 天，累计 3200 积分）&quot;, &quot;credit&quot;: 100, &quot;streak_days&quot;: 32, &quot;total_credits&quot;: 3200, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;派 Buddy 去异人之下（4 小时后回）（能量 3，连签 6 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;growth_credits&quot;: 0, &quot;credits_gained&quot;: 100, &quot;needs_attention&quot;: false}
+[2026-11-29 15:30:55] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（今日 +100，连续 32 天，累计 3200 积分）；领旅行礼物 +6 积分；今日旅行名额已用完（能量 3，连签 6 天，本次 +共 6 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 32, &quot;total_credits&quot;: 3200, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;领旅行礼物 +6 积分；今日旅行名额已用完（能量 3，连签 6 天，本次 +共 6 积分）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;growth_credits&quot;: 6, &quot;credits_gained&quot;: 6, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-29 17:00:06] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（今日 +100，连续 32 天，累计 3200 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 32, &quot;total_credits&quot;: 3200, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;今日旅行名额已用完；连登兑换「入门」（+2 能量 +1 补登卡 +1 次抽奖）；开盲盒获得：10 积分（能量 5，连签 7 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;growth_credits&quot;: 0, &quot;credits_gained&quot;: 0, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-29 21:00:07] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（今日 +100，连续 32 天，累计 3200 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 32, &quot;total_credits&quot;: 3200, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;今日旅行名额已用完；补登 2026-11-22（剩 0 张卡）（能量 5，连签 8 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;growth_credits&quot;: 0, &quot;credits_gained&quot;: 0, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-11-30 00:05:06] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 积分（连续 33 天，累计 3300 积分）&quot;, &quot;credit&quot;: 100, &quot;streak_days&quot;: 33, &quot;total_credits&quot;: 3300, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;派 Buddy 去异人之下（4 小时后回）（能量 5，连签 9 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;growth_credits&quot;: 0, &quot;credits_gained&quot;: 100, &quot;needs_attention&quot;: false}
+[2026-11-30 10:02:10] {&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（今日 +100，连续 33 天，累计 3300 积分）；领旅行礼物 +9 积分；今日旅行名额已用完（能量 5，连签 9 天，本次 +共 9 积分）&quot;, &quot;today_credit&quot;: 100, &quot;streak_days&quot;: 33, &quot;total_credits&quot;: 3300, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;领旅行礼物 +9 积分；今日旅行名额已用完（能量 5，连签 9 天，本次 +共 9 积分）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;growth_credits&quot;: 9, &quot;credits_gained&quot;: 9, &quot;needs_attention&quot;: false, &quot;trigger&quot;: &quot;poll&quot;}
+[2026-12-01 00:05:06] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 积分（连续 34 天，累计 3400 积分）&quot;, &quot;credit&quot;: 100, &quot;streak_days&quot;: 34, &quot;total_credits&quot;: 3400, &quot;is_streak_day&quot;: false, &quot;next_streak_day&quot;: 0, &quot;growth&quot;: &quot;派 Buddy 去异人之下（4 小时后回）（能量 5，连签 0 天）&quot;, &quot;growth_result&quot;: &quot;GROWTH&quot;, &quot;growth_credits&quot;: 0, &quot;credits_gained&quot;: 100, &quot;needs_attention&quot;: false}
+
+===== LOG Qoder CN (wrappers\qoder-cn\qoder_cn_signin.log) =====
+[2026-11-01 11:05:04] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 Credits（act-20261101-511），领取后 30 天有效&quot;, &quot;needs_attention&quot;: false, &quot;http&quot;: 200, &quot;campaign&quot;: &quot;act-20261101-511&quot;, &quot;credits&quot;: 100, &quot;token_expires_at&quot;: &quot;2026-12-01T00:13:43Z&quot;}
+[2026-11-02 13:56:07] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 Credits（act-20261102-840），领取后 30 天有效&quot;, &quot;needs_attention&quot;: false, &quot;http&quot;: 200, &quot;campaign&quot;: &quot;act-20261102-840&quot;, &quot;credits&quot;: 100, &quot;token_expires_at&quot;: &quot;2026-12-01T00:13:43Z&quot;}
+[2026-11-03 12:45:39] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 Credits（act-20261102-349），领取后 30 天有效&quot;, &quot;needs_attention&quot;: false, &quot;http&quot;: 200, &quot;campaign&quot;: &quot;act-20261102-349&quot;, &quot;credits&quot;: 100, &quot;token_expires_at&quot;: &quot;2026-12-01T00:13:43Z&quot;}
+[2026-11-04 13:47:52] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 Credits（act-20261102-176），领取后 30 天有效&quot;, &quot;needs_attention&quot;: false, &quot;http&quot;: 200, &quot;campaign&quot;: &quot;act-20261102-176&quot;, &quot;credits&quot;: 100, &quot;token_expires_at&quot;: &quot;2026-12-01T00:13:43Z&quot;}
+[2026-11-05 16:16:43] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 Credits（act-20261102-067），领取后 30 天有效&quot;, &quot;needs_attention&quot;: false, &quot;http&quot;: 200, &quot;campaign&quot;: &quot;act-20261102-067&quot;, &quot;credits&quot;: 100, &quot;token_expires_at&quot;: &quot;2026-12-01T00:13:43Z&quot;}
+[2026-11-06 18:32:17] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 Credits（act-20261102-969），领取后 30 天有效&quot;, &quot;needs_attention&quot;: false, &quot;http&quot;: 200, &quot;campaign&quot;: &quot;act-20261102-969&quot;, &quot;credits&quot;: 100, &quot;token_expires_at&quot;: &quot;2026-12-01T00:13:43Z&quot;}
+[2026-11-07 11:01:31] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 Credits（act-20261102-761），领取后 30 天有效&quot;, &quot;needs_attention&quot;: false, &quot;http&quot;: 200, &quot;campaign&quot;: &quot;act-20261102-761&quot;, &quot;credits&quot;: 100, &quot;token_expires_at&quot;: &quot;2026-12-01T00:13:43Z&quot;}
+[2026-11-08 11:05:04] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 Credits（act-20261108-326），领取后 30 天有效&quot;, &quot;needs_attention&quot;: false, &quot;http&quot;: 200, &quot;campaign&quot;: &quot;act-20261108-326&quot;, &quot;credits&quot;: 100, &quot;token_expires_at&quot;: &quot;2026-12-01T00:13:43Z&quot;}
+[2026-11-09 10:05:04] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 Credits（act-20261108-259），领取后 30 天有效&quot;, &quot;needs_attention&quot;: false, &quot;http&quot;: 200, &quot;campaign&quot;: &quot;act-20261108-259&quot;, &quot;credits&quot;: 100, &quot;token_expires_at&quot;: &quot;2026-12-01T00:13:43Z&quot;}
+[2026-11-10 12:09:44] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 Credits（act-20261109-380），领取后 30 天有效&quot;, &quot;needs_attention&quot;: false, &quot;http&quot;: 200, &quot;campaign&quot;: &quot;act-20261109-380&quot;, &quot;credits&quot;: 100, &quot;token_expires_at&quot;: &quot;2026-12-01T00:13:43Z&quot;}
+[2026-11-11 12:53:48] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 Credits（act-20261109-549），领取后 30 天有效&quot;, &quot;needs_attention&quot;: false, &quot;http&quot;: 200, &quot;campaign&quot;: &quot;act-20261109-549&quot;, &quot;credits&quot;: 100, &quot;token_expires_at&quot;: &quot;2026-12-01T00:13:43Z&quot;}
+[2026-11-13 20:02:42] {&quot;result&quot;: &quot;NETWORK&quot;, &quot;report&quot;: &quot;网络请求失败：&lt;urlopen error [Errno 11001] getaddrinfo failed&gt;&quot;, &quot;needs_attention&quot;: true, &quot;http&quot;: 0, &quot;token_expires_at&quot;: &quot;2026-12-01T00:13:43Z&quot;}
+[2026-11-13 20:08:25] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 Credits（act-20261109-618），领取后 30 天有效&quot;, &quot;needs_attention&quot;: false, &quot;http&quot;: 200, &quot;campaign&quot;: &quot;act-20261109-618&quot;, &quot;credits&quot;: 100, &quot;token_expires_at&quot;: &quot;2026-12-01T00:13:43Z&quot;}
+[2026-11-14 10:05:04] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 Credits（act-20261109-678），领取后 30 天有效&quot;, &quot;needs_attention&quot;: false, &quot;http&quot;: 200, &quot;campaign&quot;: &quot;act-20261109-678&quot;, &quot;credits&quot;: 100, &quot;token_expires_at&quot;: &quot;2026-12-01T00:13:43Z&quot;}
+[2026-11-15 10:05:04] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 Credits（act-20261109-952），领取后 30 天有效&quot;, &quot;needs_attention&quot;: false, &quot;http&quot;: 200, &quot;campaign&quot;: &quot;act-20261109-952&quot;, &quot;credits&quot;: 100, &quot;token_expires_at&quot;: &quot;2026-12-01T00:13:43Z&quot;}
+[2026-11-16 12:58:16] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 Credits（act-20261116-448），领取后 30 天有效&quot;, &quot;needs_attention&quot;: false, &quot;http&quot;: 200, &quot;campaign&quot;: &quot;act-20261116-448&quot;, &quot;credits&quot;: 100, &quot;token_expires_at&quot;: &quot;2026-12-01T00:13:43Z&quot;}
+[2026-11-17 12:09:58] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 Credits（act-20261116-239），领取后 30 天有效&quot;, &quot;needs_attention&quot;: false, &quot;http&quot;: 200, &quot;campaign&quot;: &quot;act-20261116-239&quot;, &quot;credits&quot;: 100, &quot;token_expires_at&quot;: &quot;2026-12-01T00:13:43Z&quot;}
+[2026-11-18 12:35:25] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 Credits（act-20261116-854），领取后 30 天有效&quot;, &quot;needs_attention&quot;: false, &quot;http&quot;: 200, &quot;campaign&quot;: &quot;act-20261116-854&quot;, &quot;credits&quot;: 100, &quot;token_expires_at&quot;: &quot;2026-12-01T00:13:43Z&quot;}
+
+===== LOG Qoder Intl (wrappers\qoder-intl\qoder_intl_signin.log) =====
+[2026-11-01 11:07:03] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 Credits（act-20261101-825），领取后 30 天有效&quot;, &quot;needs_attention&quot;: false, &quot;http&quot;: 200, &quot;campaign&quot;: &quot;act-20261101-825&quot;, &quot;credits&quot;: 100, &quot;token_expires_at&quot;: &quot;2026-11-28T08:27:43Z&quot;}
+[2026-11-02 13:56:07] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 Credits（act-20261102-691），领取后 30 天有效&quot;, &quot;needs_attention&quot;: false, &quot;http&quot;: 200, &quot;campaign&quot;: &quot;act-20261102-691&quot;, &quot;credits&quot;: 100, &quot;token_expires_at&quot;: &quot;2026-11-28T08:27:43Z&quot;}
+[2026-11-03 12:45:39] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 Credits（act-20261102-734），领取后 30 天有效&quot;, &quot;needs_attention&quot;: false, &quot;http&quot;: 200, &quot;campaign&quot;: &quot;act-20261102-734&quot;, &quot;credits&quot;: 100, &quot;token_expires_at&quot;: &quot;2026-11-28T08:27:43Z&quot;}
+[2026-11-04 13:47:53] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 Credits（act-20261102-503），领取后 30 天有效&quot;, &quot;needs_attention&quot;: false, &quot;http&quot;: 200, &quot;campaign&quot;: &quot;act-20261102-503&quot;, &quot;credits&quot;: 100, &quot;token_expires_at&quot;: &quot;2026-11-28T08:27:43Z&quot;}
+[2026-11-05 16:16:44] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 Credits（act-20261102-287），领取后 30 天有效&quot;, &quot;needs_attention&quot;: false, &quot;http&quot;: 200, &quot;campaign&quot;: &quot;act-20261102-287&quot;, &quot;credits&quot;: 100, &quot;token_expires_at&quot;: &quot;2026-11-28T08:27:43Z&quot;}
+[2026-11-06 18:32:17] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 Credits（act-20261102-999），领取后 30 天有效&quot;, &quot;needs_attention&quot;: false, &quot;http&quot;: 200, &quot;campaign&quot;: &quot;act-20261102-999&quot;, &quot;credits&quot;: 100, &quot;token_expires_at&quot;: &quot;2026-11-28T08:27:43Z&quot;}
+[2026-11-07 11:01:31] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 Credits（act-20261102-087），领取后 30 天有效&quot;, &quot;needs_attention&quot;: false, &quot;http&quot;: 200, &quot;campaign&quot;: &quot;act-20261102-087&quot;, &quot;credits&quot;: 100, &quot;token_expires_at&quot;: &quot;2026-11-28T08:27:43Z&quot;}
+[2026-11-08 10:07:03] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 Credits（act-20261102-428），领取后 30 天有效&quot;, &quot;needs_attention&quot;: false, &quot;http&quot;: 200, &quot;campaign&quot;: &quot;act-20261102-428&quot;, &quot;credits&quot;: 100, &quot;token_expires_at&quot;: &quot;2026-11-28T08:27:43Z&quot;}
+[2026-11-09 10:07:04] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 Credits（act-20261109-079），领取后 30 天有效&quot;, &quot;needs_attention&quot;: false, &quot;http&quot;: 200, &quot;campaign&quot;: &quot;act-20261109-079&quot;, &quot;credits&quot;: 100, &quot;token_expires_at&quot;: &quot;2026-11-28T08:27:43Z&quot;}
+[2026-11-10 12:09:44] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 Credits（act-20261109-955），领取后 30 天有效&quot;, &quot;needs_attention&quot;: false, &quot;http&quot;: 200, &quot;campaign&quot;: &quot;act-20261109-955&quot;, &quot;credits&quot;: 100, &quot;token_expires_at&quot;: &quot;2026-11-28T08:27:43Z&quot;}
+[2026-11-10 22:43:29] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 2000 Credits（act-20261110-699），领取后 3 天有效&quot;, &quot;needs_attention&quot;: false, &quot;http&quot;: 200, &quot;campaign&quot;: &quot;act-20261110-699&quot;, &quot;credits&quot;: 2000, &quot;token_expires_at&quot;: &quot;2026-11-28T08:27:43Z&quot;}
+[2026-11-11 12:53:48] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 Credits（act-20261109-060），领取后 30 天有效&quot;, &quot;needs_attention&quot;: false, &quot;http&quot;: 200, &quot;campaign&quot;: &quot;act-20261109-060&quot;, &quot;credits&quot;: 100, &quot;token_expires_at&quot;: &quot;2026-11-28T08:27:43Z&quot;}
+[2026-11-13 20:02:42] {&quot;result&quot;: &quot;NETWORK&quot;, &quot;report&quot;: &quot;网络请求失败：&lt;urlopen error [Errno 11001] getaddrinfo failed&gt;&quot;, &quot;needs_attention&quot;: true, &quot;http&quot;: 0, &quot;token_expires_at&quot;: &quot;2026-11-28T08:27:43Z&quot;}
+[2026-11-13 20:08:25] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 Credits（act-20261109-708），领取后 30 天有效&quot;, &quot;needs_attention&quot;: false, &quot;http&quot;: 200, &quot;campaign&quot;: &quot;act-20261109-708&quot;, &quot;credits&quot;: 100, &quot;token_expires_at&quot;: &quot;2026-11-28T08:27:43Z&quot;}
+[2026-11-14 10:07:04] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 Credits（act-20261109-936），领取后 30 天有效&quot;, &quot;needs_attention&quot;: false, &quot;http&quot;: 200, &quot;campaign&quot;: &quot;act-20261109-936&quot;, &quot;credits&quot;: 100, &quot;token_expires_at&quot;: &quot;2026-11-28T08:27:43Z&quot;}
+[2026-11-15 10:07:04] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 Credits（act-20261109-344），领取后 30 天有效&quot;, &quot;needs_attention&quot;: false, &quot;http&quot;: 200, &quot;campaign&quot;: &quot;act-20261109-344&quot;, &quot;credits&quot;: 100, &quot;token_expires_at&quot;: &quot;2026-11-28T08:27:43Z&quot;}
+[2026-11-16 12:58:16] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 Credits（act-20261109-580），领取后 30 天有效&quot;, &quot;needs_attention&quot;: false, &quot;http&quot;: 200, &quot;campaign&quot;: &quot;act-20261109-580&quot;, &quot;credits&quot;: 100, &quot;token_expires_at&quot;: &quot;2026-11-28T08:27:43Z&quot;}
+[2026-11-17 12:09:58] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 Credits（act-20261116-930），领取后 30 天有效&quot;, &quot;needs_attention&quot;: false, &quot;http&quot;: 200, &quot;campaign&quot;: &quot;act-20261116-930&quot;, &quot;credits&quot;: 100, &quot;token_expires_at&quot;: &quot;2026-11-28T08:27:43Z&quot;}
+[2026-11-18 12:35:25] {&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 100 Credits（act-20261116-177），领取后 30 天有效&quot;, &quot;needs_attention&quot;: false, &quot;http&quot;: 200, &quot;campaign&quot;: &quot;act-20261116-177&quot;, &quot;credits&quot;: 100, &quot;token_expires_at&quot;: &quot;2026-11-28T08:27:43Z&quot;}
+
+===== LOG MiniMax Code (wrappers\minimax\minimax_code_signin.log) =====
+{&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（连签第 5 天）&quot;, &quot;day_no&quot;: 5, &quot;points&quot;: 400}
+
+===== 2026-11-25 08:19:33 =====
+{&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（连签第 5 天）&quot;, &quot;day_no&quot;: 5, &quot;points&quot;: 400}
+
+===== 2026-11-25 10:06:27 =====
+{&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（连签第 5 天）&quot;, &quot;day_no&quot;: 5, &quot;points&quot;: 400}
+
+===== 2026-11-25 10:10:01 =====
+{&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（连签第 5 天）&quot;, &quot;day_no&quot;: 5, &quot;points&quot;: 400}
+
+===== 2026-11-25 14:17:19 =====
+{&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（连签第 5 天）&quot;, &quot;day_no&quot;: 5, &quot;points&quot;: 400}
+
+===== 2026-11-25 16:54:57 =====
+{&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（连签第 5 天）&quot;, &quot;day_no&quot;: 5, &quot;points&quot;: 400}
+
+===== 2026-11-25 17:11:52 =====
+{&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（连签第 5 天）&quot;, &quot;day_no&quot;: 5, &quot;points&quot;: 400}
+
+===== 2026-11-25 18:10:01 =====
+{&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（连签第 5 天）&quot;, &quot;day_no&quot;: 5, &quot;points&quot;: 400}
+
+===== 2026-11-26 00:10:02 =====
+{&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 400 积分（连签第 6 天）&quot;, &quot;day_no&quot;: 6, &quot;points&quot;: 400}
+
+===== 2026-11-26 14:53:11 =====
+{&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（连签第 6 天）&quot;, &quot;day_no&quot;: 6, &quot;points&quot;: 400}
+
+===== 2026-11-26 14:56:34 =====
+{&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（连签第 6 天）&quot;, &quot;day_no&quot;: 6, &quot;points&quot;: 400}
+
+===== 2026-11-26 18:10:01 =====
+{&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（连签第 6 天）&quot;, &quot;day_no&quot;: 6, &quot;points&quot;: 400}
+
+===== 2026-11-27 00:10:01 =====
+{&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 1000 积分（连签第 7 天）&quot;, &quot;day_no&quot;: 7, &quot;points&quot;: 1000}
+
+===== 2026-11-27 08:08:46 =====
+{&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（连签第 7 天）&quot;, &quot;day_no&quot;: 7, &quot;points&quot;: 1000}
+
+===== 2026-11-27 10:21:23 =====
+{&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（连签第 7 天）&quot;, &quot;day_no&quot;: 7, &quot;points&quot;: 1000}
+
+===== 2026-11-27 18:10:01 =====
+{&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（连签第 7 天）&quot;, &quot;day_no&quot;: 7, &quot;points&quot;: 1000}
+
+===== 2026-11-28 00:10:01 =====
+{&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 400 积分（连签第 1 天）&quot;, &quot;day_no&quot;: 1, &quot;points&quot;: 400}
+
+===== 2026-11-28 12:31:38 =====
+{&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（连签第 1 天）&quot;, &quot;day_no&quot;: 1, &quot;points&quot;: 400}
+
+===== 2026-11-28 12:34:06 =====
+{&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（连签第 1 天）&quot;, &quot;day_no&quot;: 1, &quot;points&quot;: 400}
+
+===== 2026-11-28 13:38:03 =====
+{&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（连签第 1 天）&quot;, &quot;day_no&quot;: 1, &quot;points&quot;: 400}
+
+===== 2026-11-28 18:10:01 =====
+{&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（连签第 1 天）&quot;, &quot;day_no&quot;: 1, &quot;points&quot;: 400}
+
+===== 2026-11-28 23:39:17 =====
+{&quot;result&quot;: &quot;NETWORK&quot;, &quot;report&quot;: &quot;网络不可达，签到跳过（&lt;urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。&gt;）&quot;}
+
+===== 2026-11-29 00:10:01 =====
+{&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 400 积分（连签第 2 天）&quot;, &quot;day_no&quot;: 2, &quot;points&quot;: 400}
+
+===== 2026-11-29 15:20:13 =====
+{&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（连签第 2 天）&quot;, &quot;day_no&quot;: 2, &quot;points&quot;: 400}
+
+===== 2026-11-29 15:23:27 =====
+{&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（连签第 2 天）&quot;, &quot;day_no&quot;: 2, &quot;points&quot;: 400}
+
+===== 2026-11-29 18:30:35 =====
+{&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（连签第 2 天）&quot;, &quot;day_no&quot;: 2, &quot;points&quot;: 400}
+
+===== 2026-11-29 18:36:28 =====
+{&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（连签第 2 天）&quot;, &quot;day_no&quot;: 2, &quot;points&quot;: 400}
+
+===== 2026-11-29 18:51:37 =====
+{&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（连签第 2 天）&quot;, &quot;day_no&quot;: 2, &quot;points&quot;: 400}
+
+===== 2026-11-30 00:02:58 =====
+{&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 400 积分（连签第 3 天）&quot;, &quot;day_no&quot;: 3, &quot;points&quot;: 400}
+
+===== 2026-11-30 00:10:01 =====
+{&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（连签第 3 天）&quot;, &quot;day_no&quot;: 3, &quot;points&quot;: 400}
+
+===== 2026-11-30 09:59:12 =====
+{&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（连签第 3 天）&quot;, &quot;day_no&quot;: 3, &quot;points&quot;: 400}
+
+===== 2026-11-30 10:10:01 =====
+{&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（连签第 3 天）&quot;, &quot;day_no&quot;: 3, &quot;points&quot;: 400}
+
+===== 2026-11-30 18:10:01 =====
+{&quot;result&quot;: &quot;ALREADY&quot;, &quot;report&quot;: &quot;今日已签过（连签第 3 天）&quot;, &quot;day_no&quot;: 3, &quot;points&quot;: 400}
+
+===== 2026-12-01 00:10:01 =====
+{&quot;result&quot;: &quot;CLAIMED&quot;, &quot;report&quot;: &quot;成功领取 1000 积分（连签第 4 天）&quot;, &quot;day_no&quot;: 4, &quot;points&quot;: 1000}
+
+===== LOG Trae CN (wrappers\trae\trae_signin.log) =====
+║ 🕒 启动时间: 2026-11-30 00:23:01                   ║
+║ 👥 账号数量: 1                                     ║
+╚════════════════════════════════════════════════════╝
+☑️  [用户REDACTED] 今日已签到，跳过
+✅ 全部账号今日均已完成，无需请求接口
+
+╔════════════════════════════════════════════════════╗
+║ 🏁 Trae SOLO 签到完成                              ║
+║ ✅ 成功 0  ☑️ 已签 1  ⏳ 待重试 0  ❌ 失败 0          ║
+║ 🕒 结束时间: 2026-11-30 00:23:01                   ║
+╚════════════════════════════════════════════════════╝
+☑️ [已签到] 用户REDACTED：今日已完成（2026-11-30 00:02:59），跳过请求
+config_token_sync=no
+trae exit=0 refresh_token_changed=no log=C:\stack-root
+
+===== 2026-11-30 09:59:12 scheduled =====
+🔁 [缓存] 已用上次续期的 token 覆盖 1 个账号
+
+╔════════════════════════════════════════════════════╗
+║ 🤖 Trae SOLO 每日签到脚本（多账号）                ║
+║ 🕒 启动时间: 2026-11-30 09:59:13                   ║
+║ 👥 账号数量: 1                                     ║
+╚════════════════════════════════════════════════════╝
+☑️  [用户REDACTED] 今日已签到，跳过
+✅ 全部账号今日均已完成，无需请求接口
+
+╔════════════════════════════════════════════════════╗
+║ 🏁 Trae SOLO 签到完成                              ║
+║ ✅ 成功 0  ☑️ 已签 1  ⏳ 待重试 0  ❌ 失败 0          ║
+║ 🕒 结束时间: 2026-11-30 09:59:13                   ║
+╚════════════════════════════════════════════════════╝
+☑️ [已签到] 用户REDACTED：今日已完成（2026-11-30 00:02:59），跳过请求
+config_token_sync=no
+trae exit=0 refresh_token_changed=no log=C:\stack-root
+
+===== 2026-11-30 12:23:01 scheduled =====
+🔁 [缓存] 已用上次续期的 token 覆盖 1 个账号
+
+╔════════════════════════════════════════════════════╗
+║ 🤖 Trae SOLO 每日签到脚本（多账号）                ║
+║ 🕒 启动时间: 2026-11-30 12:23:01                   ║
+║ 👥 账号数量: 1                                     ║
+╚════════════════════════════════════════════════════╝
+☑️  [用户REDACTED] 今日已签到，跳过
+✅ 全部账号今日均已完成，无需请求接口
+
+╔════════════════════════════════════════════════════╗
+║ 🏁 Trae SOLO 签到完成                              ║
+║ ✅ 成功 0  ☑️ 已签 1  ⏳ 待重试 0  ❌ 失败 0          ║
+║ 🕒 结束时间: 2026-11-30 12:23:01                   ║
+╚════════════════════════════════════════════════════╝
+☑️ [已签到] 用户REDACTED：今日已完成（2026-11-30 00:02:59），跳过请求
+config_token_sync=no
+trae exit=0 refresh_token_changed=no log=C:\stack-root
+
+===== 2026-11-30 18:23:01 scheduled =====
+🔁 [缓存] 已用上次续期的 token 覆盖 1 个账号
+
+╔════════════════════════════════════════════════════╗
+║ 🤖 Trae SOLO 每日签到脚本（多账号）                ║
+║ 🕒 启动时间: 2026-11-30 18:23:01                   ║
+║ 👥 账号数量: 1                                     ║
+╚════════════════════════════════════════════════════╝
+☑️  [用户REDACTED] 今日已签到，跳过
+✅ 全部账号今日均已完成，无需请求接口
+
+╔════════════════════════════════════════════════════╗
+║ 🏁 Trae SOLO 签到完成                              ║
+║ ✅ 成功 0  ☑️ 已签 1  ⏳ 待重试 0  ❌ 失败 0          ║
+║ 🕒 结束时间: 2026-11-30 18:23:01                   ║
+╚════════════════════════════════════════════════════╝
+☑️ [已签到] 用户REDACTED：今日已完成（2026-11-30 00:02:59），跳过请求
+config_token_sync=no
+trae exit=0 refresh_token_changed=no log=C:\stack-root
+
+===== 2026-12-01 00:23:01 scheduled =====
+🔁 [缓存] 已用上次续期的 token 覆盖 1 个账号
+
+╔════════════════════════════════════════════════════╗
+║ 🤖 Trae SOLO 每日签到脚本（多账号）                ║
+║ 🕒 启动时间: 2026-12-01 00:23:01                   ║
+║ 👥 账号数量: 1                                     ║
+╚════════════════════════════════════════════════════╝
+🎲 [错峰] 随机等待 6 秒再请求…
+📱 [设备号] 用户REDACTED: REDACTED
+
+┌────────────────────────────────────────────────────┐
+│ 📡 用户REDACTED 签到状态查询                    │
+└────────────────────────────────────────────────────┘
+📊 [状态] 今日已签: False   积分: 100   开放: True
+🎉 [结果] 签到成功（已回查确认）
+
+╔════════════════════════════════════════════════════╗
+║ 🏁 Trae SOLO 签到完成                              ║
+║ ✅ 成功 1  ☑️ 已签 0  ⏳ 待重试 0  ❌ 失败 0          ║
+║ 🕒 结束时间: 2026-12-01 00:23:08                   ║
+╚════════════════════════════════════════════════════╝
+✅ [签到成功] 用户REDACTED：签到成功，当前余额 4,762.24
+config_token_sync=no
+trae exit=0 refresh_token_changed=no log=C:\stack-root</pre>
+    </div>
+  </details>
+</div>
+<script>
+function copyDiag(btn){
+  var pre=document.getElementById('diag-text');
+  if(!pre){return;}
+  var text=pre.textContent;
+  function done(){btn.textContent='已复制';setTimeout(function(){btn.textContent='复制日志';},1500);}
+  function fallback(){
+    var range=document.createRange();range.selectNodeContents(pre);
+    var sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);
+    try{document.execCommand('copy');done();}catch(e){window.prompt('请手动复制日志',text);}
+  }
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done).catch(fallback);}
+  else{fallback();}
+}
+function openFold(id){
+  var el=id&&document.getElementById(id);
+  if(el&&el.tagName==='DETAILS'){el.open=true;}
+}
+document.addEventListener('click',function(e){
+  var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+  if(a){openFold(a.getAttribute('href').slice(1));}
+});
+if(location.hash){openFold(location.hash.slice(1));}
+window.addEventListener('hashchange',function(){openFold(location.hash.slice(1));});
+</script>
+</body>
+</html>

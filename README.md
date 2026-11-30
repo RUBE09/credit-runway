@@ -7,6 +7,7 @@
 ## 看看示例
 
 - 生成好的示例报告：[examples/demo-report.html](examples/demo-report.html)（全部为脱敏示例数据，双击即可查看）
+- 输入契约：[schema/](schema/)（health / online / usage-history / pack-state 四份 JSON Schema）与 [docs/adapter-contract.md](docs/adapter-contract.md)（采集器职责、只读边界与平台条款免责）
 
 ## 三条命令
 
@@ -35,6 +36,12 @@ python tools\import_data.py --reports C:\path\to\monitoring\reports
 - `.pack-state.json`：包级追踪状态（可选，用于“累计消耗”）。
 
 `stack.json` 定义平台、任务、阈值与跑道轴——照着现有结构改即可适配你自己的平台集。
+
+快照自检（零依赖）：
+
+```powershell
+python tools\validate.py schema\online.schema.json examples\online.json
+```
 
 ## 许可与免责
 

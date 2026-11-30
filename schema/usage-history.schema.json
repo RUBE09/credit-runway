@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://credit-runway.invalid/schema/usage-history.schema.json",
+  "title": "usage history record",
+  "description": "消耗历史单条记录（JSONL 每行一条）。字段以 examples/usage-history.jsonl 实测为准；v 为行内 schema 版本，legacy 行无 v。",
+  "type": "object",
+  "required": ["generated_at", "platforms"],
+  "properties": {
+    "v": {"type": "integer", "enum": [2]},
+    "generated_at": {"type": "string"},
+    "platforms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["platform", "remaining", "used", "total", "expire_at"],
+        "properties": {
+          "platform": {"type": "string"},
+          "remaining": {"type": "number"},
+          "used": {"type": "number"},
+          "total": {"type": "number"},
+          "expire_at": {"type": ["string", "null"]},
+          "used_cum": {"type": "number"},
+          "granted_cum": {"type": "number"}
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "v": 2,
+      "generated_at": "2026-12-01T01:13:51+08:00",
+      "platforms": [
+        {
+          "platform": "WorkBuddy",
+          "remaining": 1100.04,
+          "used": 55.96,
+          "total": 1156.0,
+          "expire_at": "2026-12-26 00:05",
+          "used_cum": 2521.96,
+          "granted_cum": 609.0
+        }
+      ]
+    }
+  ]
+}

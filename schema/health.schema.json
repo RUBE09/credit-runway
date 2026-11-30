@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://credit-runway.invalid/schema/health.schema.json",
+  "title": "health snapshot",
+  "description": "健康检查快照。字段以 examples/health.json 实测为准；logs[].Tail 为导入器可选内联项（引擎缺省时改读日志文件）。",
+  "type": "object",
+  "required": ["generated_at", "overall", "fail_count", "warn_count", "root",
+               "tasks", "tokens", "logs", "checks", "lifecycle"],
+  "properties": {
+    "generated_at": {"type": "string"},
+    "overall": {"type": "string", "enum": ["OK", "WARN", "FAIL", "INFO"]},
+    "fail_count": {"type": "integer"},
+    "warn_count": {"type": "integer"},
+    "root": {"type": "string"},
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["Task", "Platform", "State", "LastRun", "Result", "NextRun",
+                     "Missed", "Status"],
+        "properties": {
+          "Task": {"type": "string"},
+          "Platform": {"type": "string"},
+          "State": {"type": "string"},
+          "LastRun": {"type": "string"},
+          "Result": {"type": "string"},
+          "NextRun": {"type": "string"},
+          "Missed": {"type": "string"},
+          "Status": {"type": "string", "enum": ["OK", "WARN", "FAIL", "INFO"]}
+        }
+      }
+    },
+    "tokens": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["Platform", "Expiry", "Days", "Status", "Detail"],
+        "properties": {
+          "Platform": {"type": "string"},
+          "Expiry": {"type": "string"},
+          "Days": {"type": "string"},
+          "Status": {"type": "string", "enum": ["OK", "WARN", "FAIL", "INFO"]},
+          "Detail": {"type": "string"}
+        }
+      }
+    },
+    "logs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["Platform", "Path", "Size", "LastWrite", "LastResult",
+                     "Status", "Detail"],
+        "properties": {
+          "Platform": {"type": "string"},
+          "Path": {"type": "string"},
+          "Size": {"type": "string"},
+          "LastWrite": {"type": "string"},
+          "LastResult": {"type": "string"},
+          "Status": {"type": "string", "enum": ["OK", "WARN", "FAIL", "INFO"]},
+          "Detail": {"type": "string"},
+          "Tail": {"type": "string"}
+        }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["Category", "Item", "Status", "Detail"],
+        "properties": {
+          "Category": {"type": "string"},
+          "Item": {"type": "string"},
+          "Status": {"type": "string", "enum": ["OK", "WARN", "FAIL", "INFO"]},
+          "Detail": {"type": "string"}
+        }
+      }
+    },
+    "lifecycle": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["Item", "Status", "Detail"],
+        "properties": {
+          "Item": {"type": "string"},
+          "Status": {"type": "string", "enum": ["OK", "WARN", "FAIL", "INFO"]},
+          "Detail": {"type": "string"}
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "generated_at": "2026-12-01T01:13:51+08:00",
+      "overall": "WARN",
+      "fail_count": 0,
+      "warn_count": 1,
+      "root": "C:\\stack-root",
+      "tasks": [
+        {
+          "Task": "WorkBuddyAutoSignin",
+          "Platform": "WorkBuddy",
+          "State": "Ready",
+          "LastRun": "2026-12-01 00:05:06",
+          "Result": "0",
+          "NextRun": "2026-12-02 00:05:00",
+          "Missed": "0",
+          "Status": "OK"
+        }
+      ],
+      "tokens": [
+        {
+          "Platform": "Qoder CN",
+          "Expiry": "2026-12-01 08:13",
+          "Days": "0.3",
+          "Status": "WARN",
+          "Detail": "剩余 0.3 天"
+        }
+      ],
+      "logs": [
+        {
+          "Platform": "WorkBuddy",
+          "Path": "apps/workbuddy-auto-signin/signin.log",
+          "Size": "43 KB",
+          "LastWrite": "2026-12-01 00:05",
+          "LastResult": "CLAIMED",
+          "Status": "OK",
+          "Detail": ""
+        }
+      ],
+      "checks": [
+        {
+          "Category": "task",
+          "Item": "WorkBuddyAutoSignin",
+          "Status": "OK",
+          "Detail": "Ready"
+        }
+      ],
+      "lifecycle": [
+        {
+          "Item": "stack.json",
+          "Status": "OK",
+          "Detail": "配置可解析"
+        }
+      ]
+    }
+  ]
+}

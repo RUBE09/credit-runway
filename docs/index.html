@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>credit-runway · 积分跑道与到期治理报告引擎</title>
+<style>
+  :root{--bg:#080b14;--panel:#0f172a;--line:rgba(148,163,184,.16);--text:#e5e7eb;--muted:#94a3b8;--accent:#60a5fa}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:radial-gradient(1200px 600px at 20% -10%,rgba(96,165,250,.18),transparent),var(--bg);color:var(--text);font:16px/1.7 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
+  main{max-width:640px;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:40px 36px}
+  h1{margin:0 0 8px;font-size:28px;letter-spacing:.5px}
+  .muted{color:var(--muted);font-size:14px}
+  .btn{display:inline-block;margin:18px 0 6px;padding:12px 22px;border-radius:10px;background:var(--accent);color:#0b1220;font-weight:600;text-decoration:none}
+  .btn:hover{filter:brightness(1.08)}
+  a{color:var(--accent)}
+  code{background:rgba(148,163,184,.12);padding:1px 6px;border-radius:6px;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+  <h1>credit-runway</h1>
+  <p>积分跑道与到期治理的<strong>只读报告引擎</strong>：把一份本地快照渲染成自包含的 HTML 报告——平台卡片、余额与跑道、3 / 7 / 15 / 30 天到期、积分趋势与量化。</p>
+  <p>只读边界：不代签到、不接触凭据、不发起网络请求。</p>
+  <a class="btn" href="./demo-report.html">查看示例报告</a>
+  <p class="muted">示例数据全部脱敏，由 <code>examples/</code> 快照渲染；采集契约见仓库 <code>schema/</code> 与 <code>docs/adapter-contract.md</code>。仓库：<a href="https://github.com/RUBE09/credit-runway">RUBE09/credit-runway</a></p>
+</main>
+</body>
+</html>
