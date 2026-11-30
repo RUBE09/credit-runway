@@ -3,369 +3,369 @@
  "platforms": {
   "WorkBuddy": {
    "cumulative_used": 2521.96,
-   "cumulative_granted": 609.0,
+   "cumulative_granted": 617.0,
    "packs": {
     "pack-0002": {
-     "used": 8.0,
+     "used": 100.0,
      "remaining": 0.0,
-     "expire_at": "2026-11-30 01:03",
+     "expire_at": "2026-11-30 01:06",
      "active": false
     },
     "pack-0003": {
-     "used": 100.0,
+     "used": 10.0,
      "remaining": 0.0,
      "expire_at": "2026-11-30 01:06",
      "active": false
     },
     "pack-0004": {
-     "used": 10.0,
+     "used": 100.0,
      "remaining": 0.0,
-     "expire_at": "2026-11-30 01:06",
+     "expire_at": "2026-11-30 01:08",
      "active": false
     },
     "pack-0005": {
-     "used": 100.0,
+     "used": 6.0,
      "remaining": 0.0,
      "expire_at": "2026-11-30 01:08",
      "active": false
     },
     "pack-0006": {
-     "used": 6.0,
+     "used": 100.0,
      "remaining": 0.0,
-     "expire_at": "2026-11-30 01:08",
+     "expire_at": "2026-11-30 01:09",
      "active": false
     },
     "pack-0007": {
-     "used": 100.0,
+     "used": 7.0,
      "remaining": 0.0,
      "expire_at": "2026-11-30 01:09",
      "active": false
     },
     "pack-0008": {
-     "used": 7.0,
+     "used": 100.0,
      "remaining": 0.0,
-     "expire_at": "2026-11-30 01:09",
+     "expire_at": "2026-11-30 01:12",
      "active": false
     },
     "pack-0009": {
-     "used": 100.0,
+     "used": 8.0,
      "remaining": 0.0,
      "expire_at": "2026-11-30 01:12",
      "active": false
     },
     "pack-0010": {
-     "used": 8.0,
+     "used": 100.0,
      "remaining": 0.0,
-     "expire_at": "2026-11-30 01:12",
+     "expire_at": "2026-11-30 01:16",
      "active": false
     },
     "pack-0011": {
-     "used": 100.0,
+     "used": 7.0,
      "remaining": 0.0,
      "expire_at": "2026-11-30 01:16",
      "active": false
     },
     "pack-0012": {
-     "used": 7.0,
+     "used": 100.0,
      "remaining": 0.0,
-     "expire_at": "2026-11-30 01:16",
+     "expire_at": "2026-11-30 01:18",
      "active": false
     },
     "pack-0013": {
-     "used": 100.0,
+     "used": 6.0,
      "remaining": 0.0,
      "expire_at": "2026-11-30 01:18",
      "active": false
     },
     "pack-0014": {
-     "used": 6.0,
-     "remaining": 0.0,
-     "expire_at": "2026-11-30 01:18",
-     "active": false
-    },
-    "pack-0015": {
      "used": 100.0,
      "remaining": 0.0,
      "expire_at": "2026-11-30 01:19",
      "active": false
     },
-    "pack-0016": {
+    "pack-0015": {
      "used": 5.0,
      "remaining": 0.0,
      "expire_at": "2026-11-30 01:19",
      "active": false
     },
-    "pack-0017": {
+    "pack-0062": {
+     "used": 0.0,
+     "remaining": 8.0,
+     "expire_at": "2026-12-08 05:00",
+     "active": true
+    },
+    "pack-0016": {
      "used": 100.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:21",
+     "active": false
+    },
+    "pack-0017": {
+     "used": 7.0,
      "remaining": 0.0,
      "expire_at": "2026-11-30 01:21",
      "active": false
     },
     "pack-0018": {
-     "used": 7.0,
+     "used": 100.0,
      "remaining": 0.0,
-     "expire_at": "2026-11-30 01:21",
+     "expire_at": "2026-11-30 01:23",
      "active": false
     },
     "pack-0019": {
-     "used": 100.0,
+     "used": 10.0,
      "remaining": 0.0,
      "expire_at": "2026-11-30 01:23",
      "active": false
     },
     "pack-0020": {
-     "used": 10.0,
+     "used": 100.0,
      "remaining": 0.0,
-     "expire_at": "2026-11-30 01:23",
+     "expire_at": "2026-11-30 01:31",
      "active": false
     },
     "pack-0021": {
-     "used": 100.0,
+     "used": 5.0,
      "remaining": 0.0,
      "expire_at": "2026-11-30 01:31",
      "active": false
     },
     "pack-0022": {
-     "used": 5.0,
+     "used": 100.0,
      "remaining": 0.0,
-     "expire_at": "2026-11-30 01:31",
+     "expire_at": "2026-11-30 01:33",
      "active": false
     },
     "pack-0023": {
-     "used": 100.0,
+     "used": 7.0,
      "remaining": 0.0,
      "expire_at": "2026-11-30 01:33",
      "active": false
     },
     "pack-0024": {
-     "used": 7.0,
-     "remaining": 0.0,
-     "expire_at": "2026-11-30 01:33",
-     "active": false
-    },
-    "pack-0025": {
      "used": 100.0,
      "remaining": 0.0,
      "expire_at": "2026-11-30 01:34",
      "active": false
     },
-    "pack-0026": {
+    "pack-0025": {
      "used": 100.0,
      "remaining": 0.0,
      "expire_at": "2026-11-30 01:41",
      "active": false
     },
-    "pack-0027": {
+    "pack-0026": {
      "used": 10.0,
      "remaining": 0.0,
      "expire_at": "2026-11-30 01:41",
      "active": false
     },
-    "pack-0029": {
+    "pack-0028": {
      "used": 100.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:42",
+     "active": false
+    },
+    "pack-0029": {
+     "used": 10.0,
      "remaining": 0.0,
      "expire_at": "2026-11-30 01:42",
      "active": false
     },
     "pack-0030": {
-     "used": 10.0,
+     "used": 100.0,
      "remaining": 0.0,
-     "expire_at": "2026-11-30 01:42",
+     "expire_at": "2026-11-30 01:43",
      "active": false
     },
     "pack-0031": {
-     "used": 100.0,
+     "used": 10.0,
      "remaining": 0.0,
      "expire_at": "2026-11-30 01:43",
      "active": false
     },
     "pack-0032": {
-     "used": 10.0,
+     "used": 100.0,
      "remaining": 0.0,
-     "expire_at": "2026-11-30 01:43",
+     "expire_at": "2026-11-30 01:47",
      "active": false
     },
     "pack-0033": {
-     "used": 100.0,
+     "used": 7.0,
      "remaining": 0.0,
      "expire_at": "2026-11-30 01:47",
      "active": false
     },
     "pack-0034": {
-     "used": 7.0,
-     "remaining": 0.0,
-     "expire_at": "2026-11-30 01:47",
-     "active": false
-    },
-    "pack-0035": {
      "used": 100.0,
      "remaining": 0.0,
      "expire_at": "2026-11-30 01:49",
      "active": false
     },
-    "pack-0036": {
+    "pack-0035": {
      "used": 6.0,
      "remaining": 0.0,
      "expire_at": "2026-11-30 01:49",
      "active": false
     },
-    "pack-0037": {
+    "pack-0036": {
      "used": 100.0,
      "remaining": 0.0,
      "expire_at": "2026-11-30 01:50",
      "active": false
     },
-    "pack-0038": {
+    "pack-0037": {
      "used": 8.0,
      "remaining": 0.0,
      "expire_at": "2026-11-30 01:50",
      "active": false
     },
-    "pack-0039": {
+    "pack-0038": {
      "used": 100.0,
      "remaining": 0.0,
      "expire_at": "2026-11-30 01:51",
      "active": false
     },
-    "pack-0040": {
+    "pack-0039": {
      "used": 9.0,
      "remaining": 0.0,
      "expire_at": "2026-11-30 01:52",
      "active": false
     },
-    "pack-0041": {
+    "pack-0040": {
      "used": 100.0,
      "remaining": 0.0,
      "expire_at": "2026-11-30 01:54",
      "active": false
     },
-    "pack-0042": {
+    "pack-0041": {
      "used": 5.0,
      "remaining": 0.0,
      "expire_at": "2026-11-30 01:54",
      "active": false
     },
-    "pack-0043": {
+    "pack-0042": {
      "used": 100.0,
      "remaining": 0.0,
      "expire_at": "2026-11-30 01:55",
      "active": false
     },
-    "pack-0044": {
+    "pack-0043": {
      "used": 9.0,
      "remaining": 0.0,
      "expire_at": "2026-11-30 01:55",
      "active": false
     },
-    "pack-0045": {
+    "pack-0044": {
      "used": 100.0,
+     "remaining": 0.0,
+     "expire_at": "2026-11-30 01:57",
+     "active": false
+    },
+    "pack-0045": {
+     "used": 7.0,
      "remaining": 0.0,
      "expire_at": "2026-11-30 01:57",
      "active": false
     },
     "pack-0046": {
-     "used": 7.0,
+     "used": 100.0,
      "remaining": 0.0,
-     "expire_at": "2026-11-30 01:57",
+     "expire_at": "2026-11-30 01:59",
      "active": false
     },
     "pack-0047": {
-     "used": 100.0,
+     "used": 7.0,
      "remaining": 0.0,
      "expire_at": "2026-11-30 01:59",
      "active": false
     },
     "pack-0048": {
-     "used": 7.0,
-     "remaining": 0.0,
-     "expire_at": "2026-11-30 01:59",
-     "active": false
-    },
-    "pack-0049": {
      "used": 100.0,
      "remaining": 0.0,
      "expire_at": "2026-11-30 02:00",
      "active": false
     },
-    "pack-0050": {
+    "pack-0049": {
      "used": 10.0,
      "remaining": 0.0,
      "expire_at": "2026-11-30 02:00",
      "active": false
     },
-    "pack-0051": {
+    "pack-0050": {
      "used": 55.95999992,
      "remaining": 44.04000008,
      "expire_at": "2026-12-26 00:05",
      "active": true
     },
-    "pack-0052": {
+    "pack-0051": {
      "used": 0.0,
      "remaining": 6.0,
      "expire_at": "2026-12-26 14:56",
      "active": true
     },
-    "pack-0053": {
+    "pack-0052": {
      "used": 0.0,
      "remaining": 100.0,
      "expire_at": "2026-12-27 00:05",
      "active": true
     },
-    "pack-0054": {
+    "pack-0053": {
      "used": 0.0,
      "remaining": 7.0,
      "expire_at": "2026-12-27 08:13",
      "active": true
     },
-    "pack-0055": {
+    "pack-0054": {
      "used": 0.0,
      "remaining": 100.0,
      "expire_at": "2026-12-28 00:05",
      "active": true
     },
-    "pack-0056": {
+    "pack-0055": {
      "used": 0.0,
      "remaining": 8.0,
      "expire_at": "2026-12-28 12:34",
      "active": true
     },
-    "pack-0057": {
+    "pack-0056": {
      "used": 0.0,
      "remaining": 100.0,
      "expire_at": "2026-12-29 00:05",
      "active": true
     },
-    "pack-0058": {
+    "pack-0057": {
      "used": 0.0,
      "remaining": 6.0,
      "expire_at": "2026-12-29 15:30",
      "active": true
     },
-    "pack-0059": {
+    "pack-0058": {
      "used": 0.0,
      "remaining": 10.0,
      "expire_at": "2026-12-29 17:00",
      "active": true
     },
-    "pack-0060": {
+    "pack-0059": {
      "used": 0.0,
      "remaining": 100.0,
      "expire_at": "2026-12-31 00:05",
      "active": true
     },
-    "pack-0061": {
+    "pack-0060": {
      "used": 0.0,
      "remaining": 9.0,
      "expire_at": "2026-12-31 10:02",
      "active": true
     },
-    "pack-0062": {
+    "pack-0061": {
      "used": 0.0,
      "remaining": 100.0,
      "expire_at": "2027-01-01 00:05",
      "active": true
     },
-    "pack-0028": {
+    "pack-0027": {
      "used": 0.0,
      "remaining": 10.0,
      "expire_at": "2027-11-14 01:05",
@@ -506,18 +506,12 @@
    }
   },
   "Trae CN": {
-   "cumulative_used": 2179.094,
+   "cumulative_used": 2647.7064,
    "cumulative_granted": 600.0,
    "packs": {
-    "福利积分|1796134555|500.0": {
-     "used": 79.094,
-     "remaining": 420.906,
-     "expire_at": "2026-12-01 22:15",
-     "active": true
-    },
     "签到奖励|1796147580|100.0": {
-     "used": 0.0,
-     "remaining": 100.0,
+     "used": 47.7064,
+     "remaining": 52.2936,
      "expire_at": "2026-12-02 01:53",
      "active": true
     },
@@ -716,5 +710,5 @@
    }
   }
  },
- "updated_at": "2026-12-01T01:13:51+08:00"
+ "updated_at": "2026-12-01T05:05:51+08:00"
 }

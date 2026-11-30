@@ -1,149 +1,149 @@
 {
-  "generated_at": "2026-12-01T01:13:51+08:00",
+  "generated_at": "2026-12-01T05:05:51+08:00",
   "online": true,
   "platforms": [
     {
       "platform": "WorkBuddy",
       "status": "ok",
-      "remaining": 1100.04,
+      "remaining": 1108.04,
       "used": 55.96,
-      "total": 1156.0,
+      "total": 1164.0,
       "expiring": 0.0,
-      "expire_at": "2026-12-26 00:05",
+      "expire_at": "2026-12-08 05:00",
       "source": "get-user-resource",
       "detail": "资源包 + 月度套餐聚合；月度包计入余额、消耗跑道和 3/7/15/30 到期列，不作到期跑道上限",
       "packs": [
         {
           "label": "包 #1",
           "kind": "一次性包",
+          "remaining": 8.0,
+          "used": 0.0,
+          "total": 8.0,
+          "start_at": "2026-12-01 05:00",
+          "expire_at": "2026-12-08 05:00",
+          "days_left": 7.0,
+          "count_for_expiry": true
+        },
+        {
+          "label": "包 #2",
+          "kind": "一次性包",
           "remaining": 44.04,
           "used": 55.96,
           "total": 100.0,
           "start_at": "2026-11-26 00:05",
           "expire_at": "2026-12-26 00:05",
-          "days_left": 25.0,
+          "days_left": 24.8,
           "count_for_expiry": true
         },
         {
-          "label": "包 #2",
+          "label": "包 #3",
           "kind": "一次性包",
           "remaining": 6.0,
           "used": 0.0,
           "total": 6.0,
           "start_at": "2026-11-26 14:56",
           "expire_at": "2026-12-26 14:56",
-          "days_left": 25.6,
+          "days_left": 25.4,
           "count_for_expiry": true
         },
         {
-          "label": "包 #3",
+          "label": "包 #4",
           "kind": "一次性包",
           "remaining": 100.0,
           "used": 0.0,
           "total": 100.0,
           "start_at": "2026-11-27 00:05",
           "expire_at": "2026-12-27 00:05",
-          "days_left": 26.0,
+          "days_left": 25.8,
           "count_for_expiry": true
         },
         {
-          "label": "包 #4",
+          "label": "包 #5",
           "kind": "一次性包",
           "remaining": 7.0,
           "used": 0.0,
           "total": 7.0,
           "start_at": "2026-11-27 08:13",
           "expire_at": "2026-12-27 08:13",
-          "days_left": 26.3,
+          "days_left": 26.1,
           "count_for_expiry": true
         },
         {
-          "label": "包 #5",
+          "label": "包 #6",
           "kind": "一次性包",
           "remaining": 100.0,
           "used": 0.0,
           "total": 100.0,
           "start_at": "2026-11-28 00:05",
           "expire_at": "2026-12-28 00:05",
-          "days_left": 27.0,
+          "days_left": 26.8,
           "count_for_expiry": true
         },
         {
-          "label": "包 #6",
+          "label": "包 #7",
           "kind": "一次性包",
           "remaining": 8.0,
           "used": 0.0,
           "total": 8.0,
           "start_at": "2026-11-28 12:34",
           "expire_at": "2026-12-28 12:34",
-          "days_left": 27.5,
+          "days_left": 27.3,
           "count_for_expiry": true
         },
         {
-          "label": "包 #7",
+          "label": "包 #8",
           "kind": "一次性包",
           "remaining": 100.0,
           "used": 0.0,
           "total": 100.0,
           "start_at": "2026-11-29 00:05",
           "expire_at": "2026-12-29 00:05",
-          "days_left": 28.0,
+          "days_left": 27.8,
           "count_for_expiry": true
         },
         {
-          "label": "包 #8",
+          "label": "包 #9",
           "kind": "一次性包",
           "remaining": 6.0,
           "used": 0.0,
           "total": 6.0,
           "start_at": "2026-11-29 15:30",
           "expire_at": "2026-12-29 15:30",
-          "days_left": 28.6,
+          "days_left": 28.4,
           "count_for_expiry": true
         },
         {
-          "label": "包 #9",
+          "label": "包 #10",
           "kind": "一次性包",
           "remaining": 10.0,
           "used": 0.0,
           "total": 10.0,
           "start_at": "2026-11-29 17:00",
           "expire_at": "2026-12-29 17:00",
-          "days_left": 28.7,
+          "days_left": 28.5,
           "count_for_expiry": true
         },
         {
-          "label": "包 #10",
+          "label": "包 #11",
           "kind": "一次性包",
           "remaining": 100.0,
           "used": 0.0,
           "total": 100.0,
           "start_at": "2026-11-30 00:05",
           "expire_at": "2026-12-31 00:05",
-          "days_left": 30.0,
+          "days_left": 29.8,
           "count_for_expiry": true
         },
         {
-          "label": "包 #11",
+          "label": "包 #12",
           "kind": "一次性包",
           "remaining": 9.0,
           "used": 0.0,
           "total": 9.0,
           "start_at": "2026-11-30 10:02",
           "expire_at": "2026-12-31 10:02",
-          "days_left": 30.4,
+          "days_left": 30.2,
           "count_for_expiry": true
-        },
-        {
-          "label": "包 #12",
-          "kind": "月度包",
-          "remaining": 500.0,
-          "used": 0.0,
-          "total": 500.0,
-          "start_at": "2026-12-01 00:00",
-          "expire_at": "2026-12-31 23:59",
-          "days_left": 30.9,
-          "count_for_expiry": false
         },
         {
           "label": "包 #13",
@@ -153,31 +153,44 @@
           "total": 100.0,
           "start_at": "2026-12-01 00:05",
           "expire_at": "2027-01-01 00:05",
-          "days_left": 31.0,
+          "days_left": 30.8,
           "count_for_expiry": true
         },
         {
           "label": "包 #14",
+          "kind": "月度包",
+          "remaining": 500.0,
+          "used": 0.0,
+          "total": 500.0,
+          "start_at": "2026-12-01 00:00",
+          "expire_at": "2026-12-31 23:59",
+          "days_left": 30.8,
+          "count_for_expiry": false
+        },
+        {
+          "label": "包 #15",
           "kind": "一次性包",
           "remaining": 10.0,
           "used": 0.0,
           "total": 10.0,
           "start_at": "2026-11-14 01:05",
           "expire_at": "2027-11-14 01:05",
-          "days_left": 348.0,
+          "days_left": 347.8,
           "count_for_expiry": true
         }
       ],
       "used_cum": 2521.96,
-      "granted_cum": 609.0,
+      "granted_cum": 617.0,
       "delta": {
         "consumption": 0.0,
-        "granted": 0.0,
+        "granted": 8.0,
         "refill": 0.0,
         "waste": 0.0,
         "assumed_consumed": 0,
         "cold_start": false
-      }
+      },
+      "used_unexpired": 55.96,
+      "total_unexpired": 1164.0
     },
     {
       "platform": "Qoder CN",
@@ -209,7 +222,7 @@
           "total": 100.0,
           "start_at": "2026-11-02 13:56",
           "expire_at": "2026-12-02 13:56",
-          "days_left": 1.5,
+          "days_left": 1.4,
           "count_for_expiry": true
         },
         {
@@ -220,7 +233,7 @@
           "total": 100.0,
           "start_at": "2026-11-03 12:45",
           "expire_at": "2026-12-03 12:45",
-          "days_left": 2.5,
+          "days_left": 2.3,
           "count_for_expiry": true
         },
         {
@@ -231,7 +244,7 @@
           "total": 100.0,
           "start_at": "2026-11-04 13:47",
           "expire_at": "2026-12-04 13:47",
-          "days_left": 3.5,
+          "days_left": 3.4,
           "count_for_expiry": true
         },
         {
@@ -242,7 +255,7 @@
           "total": 100.0,
           "start_at": "2026-11-05 16:16",
           "expire_at": "2026-12-05 16:16",
-          "days_left": 4.6,
+          "days_left": 4.5,
           "count_for_expiry": true
         },
         {
@@ -253,7 +266,7 @@
           "total": 100.0,
           "start_at": "2026-11-06 18:32",
           "expire_at": "2026-12-06 18:32",
-          "days_left": 5.7,
+          "days_left": 5.6,
           "count_for_expiry": true
         },
         {
@@ -264,7 +277,7 @@
           "total": 100.0,
           "start_at": "2026-11-07 11:01",
           "expire_at": "2026-12-07 11:01",
-          "days_left": 6.4,
+          "days_left": 6.2,
           "count_for_expiry": true
         },
         {
@@ -275,7 +288,7 @@
           "total": 100.0,
           "start_at": "2026-11-08 11:05",
           "expire_at": "2026-12-08 11:05",
-          "days_left": 7.4,
+          "days_left": 7.2,
           "count_for_expiry": true
         },
         {
@@ -286,7 +299,7 @@
           "total": 100.0,
           "start_at": "2026-11-09 10:05",
           "expire_at": "2026-12-09 10:05",
-          "days_left": 8.4,
+          "days_left": 8.2,
           "count_for_expiry": true
         },
         {
@@ -297,7 +310,7 @@
           "total": 100.0,
           "start_at": "2026-11-10 12:09",
           "expire_at": "2026-12-10 12:09",
-          "days_left": 9.5,
+          "days_left": 9.3,
           "count_for_expiry": true
         },
         {
@@ -308,7 +321,7 @@
           "total": 100.0,
           "start_at": "2026-11-11 12:53",
           "expire_at": "2026-12-11 12:53",
-          "days_left": 10.5,
+          "days_left": 10.3,
           "count_for_expiry": true
         },
         {
@@ -319,7 +332,7 @@
           "total": 100.0,
           "start_at": "2026-11-13 20:08",
           "expire_at": "2026-12-13 20:08",
-          "days_left": 12.8,
+          "days_left": 12.6,
           "count_for_expiry": true
         },
         {
@@ -330,7 +343,7 @@
           "total": 100.0,
           "start_at": "2026-11-14 10:05",
           "expire_at": "2026-12-14 10:05",
-          "days_left": 13.4,
+          "days_left": 13.2,
           "count_for_expiry": true
         },
         {
@@ -341,7 +354,7 @@
           "total": 100.0,
           "start_at": "2026-11-15 10:05",
           "expire_at": "2026-12-15 10:05",
-          "days_left": 14.4,
+          "days_left": 14.2,
           "count_for_expiry": true
         },
         {
@@ -352,7 +365,7 @@
           "total": 100.0,
           "start_at": "2026-11-16 12:58",
           "expire_at": "2026-12-16 12:58",
-          "days_left": 15.5,
+          "days_left": 15.3,
           "count_for_expiry": true
         },
         {
@@ -363,7 +376,7 @@
           "total": 100.0,
           "start_at": "2026-11-17 12:09",
           "expire_at": "2026-12-17 12:09",
-          "days_left": 16.5,
+          "days_left": 16.3,
           "count_for_expiry": true
         },
         {
@@ -374,7 +387,7 @@
           "total": 100.0,
           "start_at": "2026-11-18 12:35",
           "expire_at": "2026-12-18 12:35",
-          "days_left": 17.5,
+          "days_left": 17.3,
           "count_for_expiry": true
         },
         {
@@ -388,15 +401,17 @@
           "days_left": 30.0,
           "count_for_expiry": true
         }
-      ]
+      ],
+      "used_unexpired": null,
+      "total_unexpired": null
     },
     {
       "platform": "Qoder Intl",
       "status": "ok",
-      "remaining": 1680.0,
-      "used": 20.0,
+      "remaining": 1646.0,
+      "used": 54.0,
       "total": 1700.0,
-      "expiring": 280.0,
+      "expiring": 246.0,
       "expire_at": null,
       "source": "/sash/api/v2/me/usage",
       "detail": "userQuota + addOnQuota 聚合；订阅按周期刷新，加购按签到日志重建逐包到期（领取后 30 天，先到期的先用）",
@@ -415,12 +430,12 @@
         {
           "label": "加购 11-01 11:07",
           "kind": "签到加购 · 领取后 30 天",
-          "remaining": 80.0,
-          "used": 20.0,
+          "remaining": 46.0,
+          "used": 54.0,
           "total": 100.0,
           "start_at": "2026-11-01 11:07",
           "expire_at": "2026-12-01 11:07",
-          "days_left": 0.4,
+          "days_left": 0.3,
           "count_for_expiry": true
         },
         {
@@ -431,7 +446,7 @@
           "total": 100.0,
           "start_at": "2026-11-02 13:56",
           "expire_at": "2026-12-02 13:56",
-          "days_left": 1.5,
+          "days_left": 1.4,
           "count_for_expiry": true
         },
         {
@@ -442,7 +457,7 @@
           "total": 100.0,
           "start_at": "2026-11-03 12:45",
           "expire_at": "2026-12-03 12:45",
-          "days_left": 2.5,
+          "days_left": 2.3,
           "count_for_expiry": true
         },
         {
@@ -453,7 +468,7 @@
           "total": 100.0,
           "start_at": "2026-11-04 13:47",
           "expire_at": "2026-12-04 13:47",
-          "days_left": 3.5,
+          "days_left": 3.4,
           "count_for_expiry": true
         },
         {
@@ -464,7 +479,7 @@
           "total": 100.0,
           "start_at": "2026-11-05 16:16",
           "expire_at": "2026-12-05 16:16",
-          "days_left": 4.6,
+          "days_left": 4.5,
           "count_for_expiry": true
         },
         {
@@ -475,7 +490,7 @@
           "total": 100.0,
           "start_at": "2026-11-06 18:32",
           "expire_at": "2026-12-06 18:32",
-          "days_left": 5.7,
+          "days_left": 5.6,
           "count_for_expiry": true
         },
         {
@@ -486,7 +501,7 @@
           "total": 100.0,
           "start_at": "2026-11-07 11:01",
           "expire_at": "2026-12-07 11:01",
-          "days_left": 6.4,
+          "days_left": 6.2,
           "count_for_expiry": true
         },
         {
@@ -497,7 +512,7 @@
           "total": 100.0,
           "start_at": "2026-11-08 10:07",
           "expire_at": "2026-12-08 10:07",
-          "days_left": 7.4,
+          "days_left": 7.2,
           "count_for_expiry": true
         },
         {
@@ -508,7 +523,7 @@
           "total": 100.0,
           "start_at": "2026-11-09 10:07",
           "expire_at": "2026-12-09 10:07",
-          "days_left": 8.4,
+          "days_left": 8.2,
           "count_for_expiry": true
         },
         {
@@ -519,7 +534,7 @@
           "total": 100.0,
           "start_at": "2026-11-10 12:09",
           "expire_at": "2026-12-10 12:09",
-          "days_left": 9.5,
+          "days_left": 9.3,
           "count_for_expiry": true
         },
         {
@@ -530,7 +545,7 @@
           "total": 100.0,
           "start_at": "2026-11-11 12:53",
           "expire_at": "2026-12-11 12:53",
-          "days_left": 10.5,
+          "days_left": 10.3,
           "count_for_expiry": true
         },
         {
@@ -541,7 +556,7 @@
           "total": 100.0,
           "start_at": "2026-11-13 20:08",
           "expire_at": "2026-12-13 20:08",
-          "days_left": 12.8,
+          "days_left": 12.6,
           "count_for_expiry": true
         },
         {
@@ -552,7 +567,7 @@
           "total": 100.0,
           "start_at": "2026-11-14 10:07",
           "expire_at": "2026-12-14 10:07",
-          "days_left": 13.4,
+          "days_left": 13.2,
           "count_for_expiry": true
         },
         {
@@ -563,7 +578,7 @@
           "total": 100.0,
           "start_at": "2026-11-15 10:07",
           "expire_at": "2026-12-15 10:07",
-          "days_left": 14.4,
+          "days_left": 14.2,
           "count_for_expiry": true
         },
         {
@@ -574,7 +589,7 @@
           "total": 100.0,
           "start_at": "2026-11-16 12:58",
           "expire_at": "2026-12-16 12:58",
-          "days_left": 15.5,
+          "days_left": 15.3,
           "count_for_expiry": true
         },
         {
@@ -585,7 +600,7 @@
           "total": 100.0,
           "start_at": "2026-11-17 12:09",
           "expire_at": "2026-12-17 12:09",
-          "days_left": 16.5,
+          "days_left": 16.3,
           "count_for_expiry": true
         },
         {
@@ -596,10 +611,12 @@
           "total": 100.0,
           "start_at": "2026-11-18 12:35",
           "expire_at": "2026-12-18 12:35",
-          "days_left": 17.5,
+          "days_left": 17.3,
           "count_for_expiry": true
         }
-      ]
+      ],
+      "used_unexpired": null,
+      "total_unexpired": null
     },
     {
       "platform": "MiniMax Code",
@@ -620,7 +637,7 @@
           "total": 400.0,
           "start_at": "2026-11-11 00:10",
           "expire_at": "2026-12-11 00:00",
-          "days_left": 9.9,
+          "days_left": 9.8,
           "count_for_expiry": true
         },
         {
@@ -631,7 +648,7 @@
           "total": 400.0,
           "start_at": "2026-11-12 00:10",
           "expire_at": "2026-12-12 00:00",
-          "days_left": 10.9,
+          "days_left": 10.8,
           "count_for_expiry": true
         },
         {
@@ -642,7 +659,7 @@
           "total": 400.0,
           "start_at": "2026-11-14 00:10",
           "expire_at": "2026-12-14 00:00",
-          "days_left": 12.9,
+          "days_left": 12.8,
           "count_for_expiry": true
         },
         {
@@ -653,7 +670,7 @@
           "total": 400.0,
           "start_at": "2026-11-15 00:10",
           "expire_at": "2026-12-15 00:00",
-          "days_left": 13.9,
+          "days_left": 13.8,
           "count_for_expiry": true
         },
         {
@@ -664,7 +681,7 @@
           "total": 400.0,
           "start_at": "2026-11-16 12:58",
           "expire_at": "2026-12-16 00:00",
-          "days_left": 14.9,
+          "days_left": 14.8,
           "count_for_expiry": true
         },
         {
@@ -675,7 +692,7 @@
           "total": 1000.0,
           "start_at": "2026-11-17 12:09",
           "expire_at": "2026-12-17 00:00",
-          "days_left": 15.9,
+          "days_left": 15.8,
           "count_for_expiry": true
         },
         {
@@ -686,7 +703,7 @@
           "total": 400.0,
           "start_at": "2026-11-18 12:35",
           "expire_at": "2026-12-18 00:00",
-          "days_left": 16.9,
+          "days_left": 16.8,
           "count_for_expiry": true
         },
         {
@@ -697,7 +714,7 @@
           "total": 400.0,
           "start_at": "2026-11-19 12:45",
           "expire_at": "2026-12-19 00:00",
-          "days_left": 17.9,
+          "days_left": 17.8,
           "count_for_expiry": true
         },
         {
@@ -708,7 +725,7 @@
           "total": 1000.0,
           "start_at": "2026-11-20 00:54",
           "expire_at": "2026-12-20 00:00",
-          "days_left": 18.9,
+          "days_left": 18.8,
           "count_for_expiry": true
         },
         {
@@ -719,7 +736,7 @@
           "total": 400.0,
           "start_at": "2026-11-21 23:09",
           "expire_at": "2026-12-21 00:00",
-          "days_left": 19.9,
+          "days_left": 19.8,
           "count_for_expiry": true
         },
         {
@@ -730,7 +747,7 @@
           "total": 400.0,
           "start_at": "2026-11-22 00:10",
           "expire_at": "2026-12-22 00:00",
-          "days_left": 20.9,
+          "days_left": 20.8,
           "count_for_expiry": true
         },
         {
@@ -741,7 +758,7 @@
           "total": 400.0,
           "start_at": "2026-11-23 00:10",
           "expire_at": "2026-12-23 00:00",
-          "days_left": 21.9,
+          "days_left": 21.8,
           "count_for_expiry": true
         },
         {
@@ -752,7 +769,7 @@
           "total": 1000.0,
           "start_at": "2026-11-24 14:05",
           "expire_at": "2026-12-24 00:00",
-          "days_left": 22.9,
+          "days_left": 22.8,
           "count_for_expiry": true
         },
         {
@@ -763,7 +780,7 @@
           "total": 400.0,
           "start_at": "2026-11-25 00:10",
           "expire_at": "2026-12-25 00:00",
-          "days_left": 23.9,
+          "days_left": 23.8,
           "count_for_expiry": true
         },
         {
@@ -774,7 +791,7 @@
           "total": 400.0,
           "start_at": "2026-11-26 00:10",
           "expire_at": "2026-12-26 00:00",
-          "days_left": 24.9,
+          "days_left": 24.8,
           "count_for_expiry": true
         },
         {
@@ -785,7 +802,7 @@
           "total": 1000.0,
           "start_at": "2026-11-27 00:10",
           "expire_at": "2026-12-27 00:00",
-          "days_left": 25.9,
+          "days_left": 25.8,
           "count_for_expiry": true
         },
         {
@@ -796,7 +813,7 @@
           "total": 400.0,
           "start_at": "2026-11-28 00:10",
           "expire_at": "2026-12-28 00:00",
-          "days_left": 26.9,
+          "days_left": 26.8,
           "count_for_expiry": true
         },
         {
@@ -807,7 +824,7 @@
           "total": 400.0,
           "start_at": "2026-11-29 00:10",
           "expire_at": "2026-12-29 00:00",
-          "days_left": 27.9,
+          "days_left": 27.8,
           "count_for_expiry": true
         },
         {
@@ -818,7 +835,7 @@
           "total": 400.0,
           "start_at": "2026-11-30 00:02",
           "expire_at": "2026-12-30 00:00",
-          "days_left": 28.9,
+          "days_left": 28.8,
           "count_for_expiry": true
         },
         {
@@ -829,7 +846,7 @@
           "total": 1000.0,
           "start_at": "2026-12-01 00:10",
           "expire_at": "2026-12-31 00:00",
-          "days_left": 29.9,
+          "days_left": 29.8,
           "count_for_expiry": true
         }
       ],
@@ -842,27 +859,29 @@
         "waste": 0.0,
         "assumed_consumed": 0,
         "cold_start": false
-      }
+      },
+      "used_unexpired": 0.0,
+      "total_unexpired": 11000.0
     },
     {
       "platform": "Trae CN",
       "status": "ok",
-      "remaining": 4620.91,
-      "used": 2179.09,
+      "remaining": 4152.29,
+      "used": 2647.71,
       "total": 6800.0,
-      "expiring": 620.91,
-      "expire_at": "2026-12-01 22:15",
+      "expiring": 152.29,
+      "expire_at": "2026-12-02 01:53",
       "source": "trae usage_summary",
       "detail": "权威余额 usage_summary；到期按积分包聚合",
       "packs": [
         {
           "label": "包 #1",
-          "kind": "福利积分",
-          "remaining": 420.91,
-          "used": 79.09,
-          "total": 500.0,
-          "start_at": "2026-10-31 22:15",
-          "expire_at": "2026-12-01 22:15",
+          "kind": "签到奖励",
+          "remaining": 52.29,
+          "used": 47.71,
+          "total": 100.0,
+          "start_at": "2026-11-01 01:53",
+          "expire_at": "2026-12-02 01:53",
           "days_left": 0.9,
           "count_for_expiry": true
         },
@@ -872,9 +891,9 @@
           "remaining": 100.0,
           "used": 0.0,
           "total": 100.0,
-          "start_at": "2026-11-01 01:53",
-          "expire_at": "2026-12-02 01:53",
-          "days_left": 1.0,
+          "start_at": "2026-11-02 00:23",
+          "expire_at": "2026-12-03 00:23",
+          "days_left": 1.8,
           "count_for_expiry": true
         },
         {
@@ -883,31 +902,31 @@
           "remaining": 100.0,
           "used": 0.0,
           "total": 100.0,
-          "start_at": "2026-11-02 00:23",
-          "expire_at": "2026-12-03 00:23",
-          "days_left": 2.0,
+          "start_at": "2026-11-03 12:45",
+          "expire_at": "2026-12-04 12:45",
+          "days_left": 3.3,
           "count_for_expiry": true
         },
         {
           "label": "包 #4",
-          "kind": "签到奖励",
-          "remaining": 100.0,
-          "used": 0.0,
-          "total": 100.0,
-          "start_at": "2026-11-03 12:45",
-          "expire_at": "2026-12-04 12:45",
-          "days_left": 3.5,
-          "count_for_expiry": true
-        },
-        {
-          "label": "包 #5",
           "kind": "福利积分",
           "remaining": 500.0,
           "used": 0.0,
           "total": 500.0,
           "start_at": "2026-11-03 13:41",
           "expire_at": "2026-12-04 13:41",
-          "days_left": 3.5,
+          "days_left": 3.4,
+          "count_for_expiry": true
+        },
+        {
+          "label": "包 #5",
+          "kind": "签到奖励",
+          "remaining": 100.0,
+          "used": 0.0,
+          "total": 100.0,
+          "start_at": "2026-11-04 00:23",
+          "expire_at": "2026-12-05 00:23",
+          "days_left": 3.8,
           "count_for_expiry": true
         },
         {
@@ -916,9 +935,9 @@
           "remaining": 100.0,
           "used": 0.0,
           "total": 100.0,
-          "start_at": "2026-11-04 00:23",
-          "expire_at": "2026-12-05 00:23",
-          "days_left": 4.0,
+          "start_at": "2026-11-05 00:23",
+          "expire_at": "2026-12-06 00:23",
+          "days_left": 4.8,
           "count_for_expiry": true
         },
         {
@@ -927,9 +946,9 @@
           "remaining": 100.0,
           "used": 0.0,
           "total": 100.0,
-          "start_at": "2026-11-05 00:23",
-          "expire_at": "2026-12-06 00:23",
-          "days_left": 5.0,
+          "start_at": "2026-11-06 00:23",
+          "expire_at": "2026-12-07 00:23",
+          "days_left": 5.8,
           "count_for_expiry": true
         },
         {
@@ -938,31 +957,31 @@
           "remaining": 100.0,
           "used": 0.0,
           "total": 100.0,
-          "start_at": "2026-11-06 00:23",
-          "expire_at": "2026-12-07 00:23",
-          "days_left": 6.0,
+          "start_at": "2026-11-07 00:23",
+          "expire_at": "2026-12-08 00:23",
+          "days_left": 6.8,
           "count_for_expiry": true
         },
         {
           "label": "包 #9",
-          "kind": "签到奖励",
-          "remaining": 100.0,
-          "used": 0.0,
-          "total": 100.0,
-          "start_at": "2026-11-07 00:23",
-          "expire_at": "2026-12-08 00:23",
-          "days_left": 7.0,
-          "count_for_expiry": true
-        },
-        {
-          "label": "包 #10",
           "kind": "福利积分",
           "remaining": 200.0,
           "used": 0.0,
           "total": 200.0,
           "start_at": "2026-11-07 12:10",
           "expire_at": "2026-12-08 12:10",
-          "days_left": 7.5,
+          "days_left": 7.3,
+          "count_for_expiry": true
+        },
+        {
+          "label": "包 #10",
+          "kind": "签到奖励",
+          "remaining": 100.0,
+          "used": 0.0,
+          "total": 100.0,
+          "start_at": "2026-11-08 00:23",
+          "expire_at": "2026-12-09 00:23",
+          "days_left": 7.8,
           "count_for_expiry": true
         },
         {
@@ -971,9 +990,9 @@
           "remaining": 100.0,
           "used": 0.0,
           "total": 100.0,
-          "start_at": "2026-11-08 00:23",
-          "expire_at": "2026-12-09 00:23",
-          "days_left": 8.0,
+          "start_at": "2026-11-09 00:23",
+          "expire_at": "2026-12-10 00:23",
+          "days_left": 8.8,
           "count_for_expiry": true
         },
         {
@@ -982,9 +1001,9 @@
           "remaining": 100.0,
           "used": 0.0,
           "total": 100.0,
-          "start_at": "2026-11-09 00:23",
-          "expire_at": "2026-12-10 00:23",
-          "days_left": 9.0,
+          "start_at": "2026-11-10 00:23",
+          "expire_at": "2026-12-11 00:23",
+          "days_left": 9.8,
           "count_for_expiry": true
         },
         {
@@ -993,9 +1012,9 @@
           "remaining": 100.0,
           "used": 0.0,
           "total": 100.0,
-          "start_at": "2026-11-10 00:23",
-          "expire_at": "2026-12-11 00:23",
-          "days_left": 10.0,
+          "start_at": "2026-11-11 00:23",
+          "expire_at": "2026-12-12 00:23",
+          "days_left": 10.8,
           "count_for_expiry": true
         },
         {
@@ -1004,9 +1023,9 @@
           "remaining": 100.0,
           "used": 0.0,
           "total": 100.0,
-          "start_at": "2026-11-11 00:23",
-          "expire_at": "2026-12-12 00:23",
-          "days_left": 11.0,
+          "start_at": "2026-11-12 00:23",
+          "expire_at": "2026-12-13 00:23",
+          "days_left": 11.8,
           "count_for_expiry": true
         },
         {
@@ -1015,9 +1034,9 @@
           "remaining": 100.0,
           "used": 0.0,
           "total": 100.0,
-          "start_at": "2026-11-12 00:23",
-          "expire_at": "2026-12-13 00:23",
-          "days_left": 12.0,
+          "start_at": "2026-11-14 00:23",
+          "expire_at": "2026-12-15 00:23",
+          "days_left": 13.8,
           "count_for_expiry": true
         },
         {
@@ -1026,9 +1045,9 @@
           "remaining": 100.0,
           "used": 0.0,
           "total": 100.0,
-          "start_at": "2026-11-14 00:23",
-          "expire_at": "2026-12-15 00:23",
-          "days_left": 14.0,
+          "start_at": "2026-11-15 00:23",
+          "expire_at": "2026-12-16 00:23",
+          "days_left": 14.8,
           "count_for_expiry": true
         },
         {
@@ -1037,9 +1056,9 @@
           "remaining": 100.0,
           "used": 0.0,
           "total": 100.0,
-          "start_at": "2026-11-15 00:23",
-          "expire_at": "2026-12-16 00:23",
-          "days_left": 15.0,
+          "start_at": "2026-11-16 12:58",
+          "expire_at": "2026-12-17 12:58",
+          "days_left": 16.3,
           "count_for_expiry": true
         },
         {
@@ -1048,9 +1067,9 @@
           "remaining": 100.0,
           "used": 0.0,
           "total": 100.0,
-          "start_at": "2026-11-16 12:58",
-          "expire_at": "2026-12-17 12:58",
-          "days_left": 16.5,
+          "start_at": "2026-11-17 12:09",
+          "expire_at": "2026-12-18 12:09",
+          "days_left": 17.3,
           "count_for_expiry": true
         },
         {
@@ -1059,9 +1078,9 @@
           "remaining": 100.0,
           "used": 0.0,
           "total": 100.0,
-          "start_at": "2026-11-17 12:09",
-          "expire_at": "2026-12-18 12:09",
-          "days_left": 17.5,
+          "start_at": "2026-11-18 12:35",
+          "expire_at": "2026-12-19 12:35",
+          "days_left": 18.3,
           "count_for_expiry": true
         },
         {
@@ -1070,9 +1089,9 @@
           "remaining": 100.0,
           "used": 0.0,
           "total": 100.0,
-          "start_at": "2026-11-18 12:35",
-          "expire_at": "2026-12-19 12:35",
-          "days_left": 18.5,
+          "start_at": "2026-11-19 12:45",
+          "expire_at": "2026-12-20 12:45",
+          "days_left": 19.3,
           "count_for_expiry": true
         },
         {
@@ -1081,9 +1100,9 @@
           "remaining": 100.0,
           "used": 0.0,
           "total": 100.0,
-          "start_at": "2026-11-19 12:45",
-          "expire_at": "2026-12-20 12:45",
-          "days_left": 19.5,
+          "start_at": "2026-11-20 10:07",
+          "expire_at": "2026-12-21 10:07",
+          "days_left": 20.2,
           "count_for_expiry": true
         },
         {
@@ -1092,9 +1111,9 @@
           "remaining": 100.0,
           "used": 0.0,
           "total": 100.0,
-          "start_at": "2026-11-20 10:07",
-          "expire_at": "2026-12-21 10:07",
-          "days_left": 20.4,
+          "start_at": "2026-11-21 23:09",
+          "expire_at": "2026-12-22 23:09",
+          "days_left": 21.8,
           "count_for_expiry": true
         },
         {
@@ -1103,9 +1122,9 @@
           "remaining": 100.0,
           "used": 0.0,
           "total": 100.0,
-          "start_at": "2026-11-21 23:09",
-          "expire_at": "2026-12-22 23:09",
-          "days_left": 21.9,
+          "start_at": "2026-11-22 14:37",
+          "expire_at": "2026-12-23 14:37",
+          "days_left": 22.4,
           "count_for_expiry": true
         },
         {
@@ -1114,9 +1133,9 @@
           "remaining": 100.0,
           "used": 0.0,
           "total": 100.0,
-          "start_at": "2026-11-22 14:37",
-          "expire_at": "2026-12-23 14:37",
-          "days_left": 22.6,
+          "start_at": "2026-11-23 12:41",
+          "expire_at": "2026-12-24 12:41",
+          "days_left": 23.3,
           "count_for_expiry": true
         },
         {
@@ -1125,9 +1144,9 @@
           "remaining": 100.0,
           "used": 0.0,
           "total": 100.0,
-          "start_at": "2026-11-23 12:41",
-          "expire_at": "2026-12-24 12:41",
-          "days_left": 23.5,
+          "start_at": "2026-11-24 14:05",
+          "expire_at": "2026-12-25 14:05",
+          "days_left": 24.4,
           "count_for_expiry": true
         },
         {
@@ -1136,9 +1155,9 @@
           "remaining": 100.0,
           "used": 0.0,
           "total": 100.0,
-          "start_at": "2026-11-24 14:05",
-          "expire_at": "2026-12-25 14:05",
-          "days_left": 24.5,
+          "start_at": "2026-11-25 00:23",
+          "expire_at": "2026-12-26 00:23",
+          "days_left": 24.8,
           "count_for_expiry": true
         },
         {
@@ -1147,9 +1166,9 @@
           "remaining": 100.0,
           "used": 0.0,
           "total": 100.0,
-          "start_at": "2026-11-25 00:23",
-          "expire_at": "2026-12-26 00:23",
-          "days_left": 25.0,
+          "start_at": "2026-11-26 00:23",
+          "expire_at": "2026-12-27 00:23",
+          "days_left": 25.8,
           "count_for_expiry": true
         },
         {
@@ -1158,9 +1177,9 @@
           "remaining": 100.0,
           "used": 0.0,
           "total": 100.0,
-          "start_at": "2026-11-26 00:23",
-          "expire_at": "2026-12-27 00:23",
-          "days_left": 26.0,
+          "start_at": "2026-11-27 00:23",
+          "expire_at": "2026-12-28 00:23",
+          "days_left": 26.8,
           "count_for_expiry": true
         },
         {
@@ -1169,9 +1188,9 @@
           "remaining": 100.0,
           "used": 0.0,
           "total": 100.0,
-          "start_at": "2026-11-27 00:23",
-          "expire_at": "2026-12-28 00:23",
-          "days_left": 27.0,
+          "start_at": "2026-11-28 12:31",
+          "expire_at": "2026-12-29 12:31",
+          "days_left": 28.3,
           "count_for_expiry": true
         },
         {
@@ -1180,9 +1199,9 @@
           "remaining": 100.0,
           "used": 0.0,
           "total": 100.0,
-          "start_at": "2026-11-28 12:31",
-          "expire_at": "2026-12-29 12:31",
-          "days_left": 28.5,
+          "start_at": "2026-11-29 15:23",
+          "expire_at": "2026-12-30 15:23",
+          "days_left": 29.4,
           "count_for_expiry": true
         },
         {
@@ -1191,55 +1210,46 @@
           "remaining": 100.0,
           "used": 0.0,
           "total": 100.0,
-          "start_at": "2026-11-29 15:23",
-          "expire_at": "2026-12-30 15:23",
-          "days_left": 29.6,
+          "start_at": "2026-11-30 00:02",
+          "expire_at": "2026-12-31 00:02",
+          "days_left": 29.8,
           "count_for_expiry": true
         },
         {
           "label": "包 #32",
-          "kind": "签到奖励",
-          "remaining": 100.0,
-          "used": 0.0,
-          "total": 100.0,
-          "start_at": "2026-11-30 00:02",
-          "expire_at": "2026-12-31 00:02",
-          "days_left": 30.0,
-          "count_for_expiry": true
-        },
-        {
-          "label": "包 #33",
           "kind": "积分包",
           "remaining": 500.0,
           "used": 0.0,
           "total": 500.0,
           "start_at": "2026-11-30 23:59",
           "expire_at": "2026-12-31 23:59",
-          "days_left": 30.9,
+          "days_left": 30.8,
           "count_for_expiry": false
         },
         {
-          "label": "包 #34",
+          "label": "包 #33",
           "kind": "签到奖励",
           "remaining": 100.0,
           "used": 0.0,
           "total": 100.0,
           "start_at": "2026-12-01 00:23",
           "expire_at": "2027-01-01 00:23",
-          "days_left": 31.0,
+          "days_left": 30.8,
           "count_for_expiry": true
         }
       ],
-      "used_cum": 2179.094,
+      "used_cum": 2647.7064,
       "granted_cum": 600.0,
       "delta": {
-        "consumption": 99.7948,
+        "consumption": 42.624,
         "granted": 0.0,
         "refill": 0.0,
         "waste": 0.0,
-        "assumed_consumed": 1,
+        "assumed_consumed": 0,
         "cold_start": false
-      }
+      },
+      "used_unexpired": 47.71,
+      "total_unexpired": 4200.0
     }
   ]
 }

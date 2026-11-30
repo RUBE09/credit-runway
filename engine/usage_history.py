@@ -215,6 +215,46 @@ def _series(history):
     return series
 
 
+def total_consumption(history=None):
+    """全量历史差分累计（估算），供报告"累计已用"使用，不采用平台自报值。
+
+    逐区间使用与 summarize 相同的 `_interval_detail` 口径：
+    - 追踪期（两端都有 used_cum）：用计数器增量，精确；
+    - 更早的 legacy 区间：Δused 与余额差取大者，标记为估算；
+    - 无法判断的区间（used 回落且余额未降）跳过。
+    返回 {平台: {"total", "intervals", "estimated_intervals", "start"}}，
+    start 为该平台最早一条快照的日期（YYYY-MM-DD）。
+    """
+    series = _series(history)
+    out = {}
+    for name, points in series.items():
+        deduped = []
+        for point in points:
+            if deduped and deduped[-1][0] == point[0]:
+                deduped[-1] = point
+            else:
+                deduped.append(point)
+        if not deduped:
+            continue
+        total = 0.0
+        intervals = 0
+        estimated = 0
+        for p0, p1 in zip(deduped, deduped[1:]):
+            consumption, _, trusted, estimated_interval, _ = _interval_detail(p0, p1)
+            if not trusted:
+                continue
+            total += consumption
+            intervals += 1
+            estimated += 1 if estimated_interval else 0
+        out[name] = {
+            "total": round(total, 2),
+            "intervals": intervals,
+            "estimated_intervals": estimated,
+            "start": deduped[0][0].strftime("%Y-%m-%d"),
+        }
+    return out
+
+
 def summarize(platforms, history=None, generated_at=None, now=None):
     """Return per-platform cumulative and interval consumption stats."""
     now = now or datetime.now(TZ_CN)

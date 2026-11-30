@@ -45,6 +45,8 @@
           },
           "used_cum": {"type": "number"},
           "granted_cum": {"type": "number"},
+          "used_unexpired": {"type": ["number", "null"]},
+          "total_unexpired": {"type": ["number", "null"]},
           "delta": {
             "type": "object",
             "required": ["consumption", "granted", "refill", "waste",

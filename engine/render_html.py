@@ -746,8 +746,16 @@ def card_html(platform, health):
     online_ok = online.get("status") == "ok"
     online_label = "在线" if online_ok else "未查询"
     credit = fmt_num(online.get("remaining")) if online_ok else "—"
-    used = fmt_num(online.get("used")) if online_ok else "—"
-    total = fmt_num(online.get("total")) if online_ok else "—"
+    # 包内已用 / 有效包总额：只认“未过期队列”（含已用完未过期的包）。
+    # 平台无包级队列（字段为 null）显示 —；字段缺失（旧快照）才回退旧口径。
+    if online_ok and "used_unexpired" in online:
+        used = fmt_num(online.get("used_unexpired")) if online.get("used_unexpired") is not None else "—"
+        total = fmt_num(online.get("total_unexpired")) if online.get("total_unexpired") is not None else "—"
+        scope_note = "未过期口径（含已用完未过期的包），不含已过期"
+    else:
+        used = fmt_num(online.get("used")) if online_ok else "—"
+        total = fmt_num(online.get("total")) if online_ok else "—"
+        scope_note = "旧快照：当前有效包口径" if online_ok else ""
     pct = ""
     try:
         if online_ok and online.get("total"):
@@ -781,9 +789,12 @@ def card_html(platform, health):
     online_note = ""
     if not online_ok:
         online_note = '<div class="note">%s</div>' % esc(online.get("detail") or "本次未查询在线额度")
-    # F-5：卡片上的“已用/总额”只是当前有效包的口径（包用完就离开有效列表），
-    # 不是累计消耗；累计值由 pack_state 按包追踪，Qoder 只有聚合值拿不到。
-    cumulative = "—" if not online_ok else fmt_num(online.get("used_cum"))
+    # 累计已用：本栈历史快照全量差分累计（估算；追踪期精确、更早估算），
+    # 含已过期/已用完的包；不展示平台自报的 used 口径。
+    history_total = (health.get("_history_total") or {}).get(platform["name"]) or {}
+    cumulative = "—" if history_total.get("total") is None else fmt_num(history_total["total"])
+    cum_start = history_total.get("start")
+    cum_note = ("自 %s 起 · 历史差分估算" % cum_start) if cum_start else "无历史快照"
     token_days = token.get("Days")
     token_detail = token.get("Detail") or ""
     if token_days not in (None, "-", ""):
@@ -811,12 +822,13 @@ def card_html(platform, health):
   </div>
   <div class="expiry-slot">{expiry_note}</div>
   {pct}
-  <div class="facts">
+  <div class="facts" title="{scope_note}">
     <div><span>包内已用</span><b>{used}</b></div>
     <div><span>有效包总额</span><b>{total}</b></div>
   </div>
   <div class="line" style="margin-top:12px"><span>额度到期</span><b>{expire}</b></div>
-  <div class="line"><span>累计消耗（追踪以来）</span><b>{cumulative}</b></div>
+  <div class="line" title="{cum_note}"><span>累计已用（估算）</span><b>{cumulative}</b></div>
+  <div class="subtle" style="text-align:right;margin-top:-6px">{cum_note}</div>
   <div class="divider"></div>
   <div class="line"><span>登录凭证</span><b>{token_detail}</b></div>
   <div class="line"><span>最近日志</span><b>{log_result}</b></div>
@@ -835,7 +847,9 @@ def card_html(platform, health):
         pct=pct,
         used=esc(used),
         total=esc(total),
+        scope_note=esc(scope_note),
         cumulative=esc(cumulative),
+        cum_note=esc(cum_note),
         expire=esc(expiry_label(online) if online_ok else "—"),
         token_detail=esc(token_detail),
         log_result=esc(truncate(log_result_text(log_result), 42)),
@@ -1344,11 +1358,13 @@ def main():
             health["_online"], history, generated_at=generated_at, days=3)
         health["_period_stats"] = usage_history.period_compare(
             health["_online"], history, generated_at=generated_at, windows=(7, 30))
+        health["_history_total"] = usage_history.total_consumption(history)
     except Exception:
         health["_usage_stats"] = {}
         health["_usage_daily"] = {}
         health["_window_stats"] = {}
         health["_period_stats"] = {}
+        health["_history_total"] = {}
     try:
         health["_runway"] = runway.analyze(
             health["_online"], health.get("_usage_stats"))

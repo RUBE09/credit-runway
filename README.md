@@ -33,7 +33,7 @@ python tools\import_data.py --reports C:\path\to\monitoring\reports
 - `.health.json`：任务、凭证到期、日志摘要的整体健康检查结果；
 - `.online.json`：各平台在线额度、积分包与到期时间；
 - `.usage-history.jsonl`：按时间追加的余额 / 消耗快照（可选，缺省时趋势区降级）；
-- `.pack-state.json`：包级追踪状态（可选，用于“累计消耗”）。
+- `.pack-state.json`：包级追踪状态（可选；采集侧用它写入 `used_cum` 精确计数器，报告的“累计已用”估算与趋势差分都会用到）。
 
 `stack.json` 定义平台、任务、阈值与跑道轴——照着现有结构改即可适配你自己的平台集。
 

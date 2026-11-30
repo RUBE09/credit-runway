@@ -32,7 +32,7 @@ python tools\validate.py schema\online.schema.json 你的.online.json
 
 <!-- fields:online.schema.json
 $: generated_at online platforms
-$.platforms[]: platform status remaining used total expiring expire_at source detail packs used_cum granted_cum delta
+$.platforms[]: platform status remaining used total expiring expire_at source detail packs used_cum granted_cum used_unexpired total_unexpired delta
 $.platforms[].packs[]: label kind remaining used total start_at expire_at days_left count_for_expiry
 $.platforms[].delta: consumption granted refill waste assumed_consumed cold_start
 -->
@@ -41,7 +41,10 @@ $.platforms[].delta: consumption granted refill waste assumed_consumed cold_star
 - 时间为字符串 `YYYY-MM-DD HH:MM`（本地时区）；未知时间用 `null`。
 - 数值单位是积分；禁止 NaN / Infinity。
 - `packs` 为该平台当前可见积分包；没有包时给空数组。
-- `used_cum` / `granted_cum` / `delta` 为包级追踪的累计口径，可选；缺失时报告不显示“累计消耗”。
+- `used_unexpired` / `total_unexpired` 为“未过期队列”的已用与总额（含已用完但未过期的包，已过期包整体出队）；无包级 id 的平台（如 Qoder 聚合口径）显式给 `null`，报告显示“—”，**不要用平台聚合值冒充**。
+- `used` / `total` 保留平台侧原值，仅作兼容字段；报告优先用 `used_unexpired` / `total_unexpired`，只有字段缺失的旧快照才回退到它们。
+- `used_cum` / `granted_cum` / `delta` 为包级追踪的累计口径，可选；报告的趋势区间差分使用它们。
+- 报告的“累计已用（估算）”由引擎用 `usage-history` 全量差分计算，**不展示任何平台自报累计值**；`used` 只是其中一种输入。
 
 健康快照的字段契约（采集器同样要满足）：
 
@@ -71,7 +74,7 @@ $.platforms{}.packs{}: used remaining expire_at active
 -->
 
 - `v` 为行内 schema 版本（当前 `2`），legacy 行可以没有 `v`。
-- `pack-state.json` 可整体缺省；缺省时报告不显示“累计消耗”。
+- `pack-state.json` 可整体缺省；缺省时 `used_cum` 不可用，累计与趋势的对应区间退回余额差估算。
 
 ## 3. 只读与凭据安全
 

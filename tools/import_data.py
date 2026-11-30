@@ -14,6 +14,8 @@
 - 每条日志最后 100 行（与报告“离线诊断”同口径）内联到 logs[].Tail，写入前清洗：
   Windows 用户目录路径、用户<数字>、15-17 位连续数字（设备/账号 ID 掩码为 REDACTED）；
 - .pack-state.json 的 codebuddy-* 包 ID 按排序合成化为 pack-0001 起（幂等映射）；
+- .online.json 重写：按快照时刻从 .pack-state.json 计算“未过期队列”的
+  used_unexpired / total_unexpired（含已用完未过期的包）；无包级数据的平台显式 null；
 - 写盘后再做一次隐私扫描（用户目录 / 邮箱 / 15-17 位数字串 / 机器名前缀），命中即失败。
 
 幂等：同一输入重复运行，输出字节一致。本工具不联网、不读取任何凭据。
@@ -23,6 +25,7 @@ import argparse
 import json
 import re
 import sys
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -112,6 +115,44 @@ def build_pack_state(reports):
     return state, len(mapping)
 
 
+def _parse_minute(value):
+    try:
+        return datetime.strptime(str(value), "%Y-%m-%d %H:%M")
+    except (TypeError, ValueError):
+        return None
+
+
+def _cohort_fields(platform_state, reference):
+    """未过期队列（含已用完未过期）的 (used, total)，以快照时刻为界。"""
+    if not isinstance(platform_state, dict):
+        return None, None
+    used = 0.0
+    total = 0.0
+    for pack in (platform_state.get("packs") or {}).values():
+        expiry = _parse_minute(pack.get("expire_at"))
+        if expiry is not None and expiry <= reference:
+            continue
+        pack_used = float(pack.get("used") or 0)
+        used += pack_used
+        total += pack_used + float(pack.get("remaining") or 0)
+    return round(used, 2), round(total, 2)
+
+
+def inject_cohort(online, state):
+    """给 online 行补 used_unexpired / total_unexpired（无包级数据的平台显式 null）。"""
+    try:
+        reference = datetime.fromisoformat(
+            str(online.get("generated_at")).replace("Z", "+00:00")).replace(tzinfo=None)
+    except (TypeError, ValueError):
+        return online
+    platforms = state.get("platforms") or {}
+    for row in online.get("platforms") or []:
+        used, total = _cohort_fields(platforms.get(row.get("platform")), reference)
+        row["used_unexpired"] = used
+        row["total_unexpired"] = total
+    return online
+
+
 def scan_outputs(out_dir):
     hits = []
     for path in sorted(out_dir.glob("*")):
@@ -146,15 +187,19 @@ def main(argv=None):
     print("health.json       <- .health.json（root/路径 -> %s；内联 %d 条日志末尾 %d 行）"
           % (PLACEHOLDER_ROOT, inlined, TAIL_LINES))
 
-    data = (reports / ".online.json").read_bytes()
-    (out_dir / "online.json").write_bytes(data)
-    print("online.json       <- .online.json（原样复制，%d 字节）" % len(data))
-
     data = (reports / ".usage-history.jsonl").read_bytes()
     (out_dir / "usage-history.jsonl").write_bytes(data)
     print("usage-history.jsonl <- .usage-history.jsonl（原样复制，%d 字节）" % len(data))
 
     state, mapped = build_pack_state(reports)
+    online = json.loads((reports / ".online.json").read_text(encoding="utf-8-sig"))
+    online = scrub_json(online)
+    online = inject_cohort(online, state)
+    (out_dir / "online.json").write_text(
+        json.dumps(online, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8", newline="\n")
+    print("online.json       <- .online.json（重写：注入未过期队列 used_unexpired/total_unexpired）")
+
     (out_dir / "pack-state.json").write_text(
         json.dumps(state, ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8", newline="\n")
